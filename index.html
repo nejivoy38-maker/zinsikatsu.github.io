@@ -1278,16 +1278,20 @@
   }
   .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-  /* Sound Toggle, Real Load-Speed Badge, Live Business Try-On Phone, Final CTA */
-  .nav-right { display: flex; align-items: center; gap: 8px; }
+  /* Floating Minimal Sound Toggle (top-right, zero top bar clutter) */
   .sound-btn {
-    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-    display: grid; place-items: center; font-size: 15px; flex-shrink: 0;
-    transition: border-color 0.2s, transform 0.15s, background 0.2s;
+    position: fixed; top: 16px; right: 16px; z-index: 1000;
+    width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    display: grid; place-items: center; font-size: 16px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+    transition: border-color 0.2s, transform 0.18s var(--ease), background 0.2s, opacity 0.2s;
   }
-  .sound-btn:hover { border-color: var(--accent); transform: scale(1.06); }
-  .sound-btn.muted { opacity: 0.55; }
+  .sound-btn:hover { border-color: var(--accent); transform: scale(1.07); }
+  .sound-btn.muted { opacity: 0.6; }
+  @media (max-width: 640px) {
+    .sound-btn { top: 12px; right: 12px; width: 38px; height: 38px; font-size: 15px; }
+  }
 
   /* Final High-Conversion Closing Banner */
   .final-cta {
@@ -1631,7 +1635,7 @@
     will-change: transform;
   }
   .intro-splash.run .intro-fill {
-    animation: introBarRun 3.4s linear forwards;
+    animation: introBarRun 5.8s linear forwards;
   }
   @keyframes introBarRun {
     from { transform: translate3d(0, 0, 0) scaleX(0); }
@@ -1972,25 +1976,13 @@
      Kills GPU blur readbacks, SVG grain overdraw & CPU repaints
      while preserving the full flagship aesthetic across all 4 moods
      ========================================================= */
-  .sec { contain: layout style; scroll-margin-top: 108px; }
+  .sec { contain: layout style; scroll-margin-top: 24px; }
 
-  /* VK accent button & Header VK pill */
-  .nav-vk {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 8px 13px; border-radius: 999px; text-decoration: none;
-    background: rgba(0, 119, 255, 0.14); color: #3b9eff;
-    border: 1px solid rgba(0, 119, 255, 0.38);
-    font-weight: 800; font-size: 12.5px; white-space: nowrap;
-    transition: transform 0.2s var(--ease), background 0.2s, color 0.2s;
-  }
-  .nav-vk:hover { background: #0077ff; color: #fff; transform: translateY(-1px); }
-  html[data-mood="eco"] .nav-vk,
-  html[data-mood="swiss"] .nav-vk { color: #0066dd; background: rgba(0, 119, 255, 0.1); }
-  html[data-mood="eco"] .nav-vk:hover,
-  html[data-mood="swiss"] .nav-vk:hover { color: #fff; background: #0077ff; }
+  .soc-ico { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+  .btn-main { gap: 9px; }
 
   .btn-vk {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
     padding: 13px 20px; border-radius: 14px; text-decoration: none; cursor: pointer;
     background: rgba(0, 119, 255, 0.14); color: #4aa3ff;
     border: 1px solid rgba(0, 119, 255, 0.42);
@@ -2002,31 +1994,6 @@
   html[data-mood="swiss"] .btn-vk { color: #0066dd; background: rgba(0, 119, 255, 0.09); }
   html[data-mood="eco"] .btn-vk:hover,
   html[data-mood="swiss"] .btn-vk:hover { color: #fff; background: #0077ff; }
-
-  /* Mobile Quick-Jump Nav Bar (shown under header on <= 960px) */
-  .mob-quick-nav {
-    display: none;
-    max-width: 1180px; margin: 7px auto 0;
-    padding: 6px 8px; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--border);
-    justify-content: space-between; align-items: center; gap: 4px;
-    overflow-x: auto; scrollbar-width: none;
-  }
-  .mob-quick-nav::-webkit-scrollbar { display: none; }
-  .mob-quick-nav a {
-    flex: 1 0 auto; text-align: center; text-decoration: none;
-    padding: 6px 10px; border-radius: 999px;
-    font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap;
-    transition: color 0.18s, background 0.18s;
-  }
-  .mob-quick-nav a:hover,
-  .mob-quick-nav a.mq-hot {
-    color: var(--accent); background: var(--accent-soft);
-  }
-  @media (max-width: 960px) {
-    .mob-quick-nav { display: flex; }
-    .sec { scroll-margin-top: 132px; }
-  }
 
   /* Lab Tabs Scroll Affordance on Mobile */
   .lab-tabs-wrap { position: relative; }
@@ -2045,40 +2012,32 @@
     }
   }
 
-  /* Dual Floating Contact Dock (TG + VK) — Sleek & Non-Blocking on Phones */
+  /* Official Brand Circular Floating Contact Dock (VK + Telegram) */
   .fab-dock {
     position: fixed; right: 16px; bottom: 16px; z-index: 900;
-    display: inline-flex; align-items: center; gap: 8px;
+    display: inline-flex; align-items: center; gap: 10px;
   }
-  .fab-dock .fab { position: static; }
-  .fab-vk {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 13px 16px; border-radius: 999px; text-decoration: none;
-    background: #0077ff; color: #fff; font-weight: 800; font-size: 13.5px;
-    box-shadow: 0 10px 24px rgba(0, 119, 255, 0.34);
+  .fab-ico {
+    width: 50px; height: 50px; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; color: #fff;
     transition: transform 0.22s var(--ease), filter 0.2s;
   }
-  .fab-vk:hover { transform: translateY(-3px) scale(1.03); filter: brightness(1.08); }
+  .fab-ico svg { width: 27px; height: 27px; display: block; }
+  .fab-ico.vk {
+    background: #0077ff;
+    box-shadow: 0 10px 24px rgba(0, 119, 255, 0.36);
+  }
+  .fab-ico.tg {
+    background: #2aabee;
+    box-shadow: 0 10px 24px rgba(42, 171, 238, 0.36);
+  }
+  .fab-ico:hover { transform: translateY(-3px) scale(1.07); filter: brightness(1.08); }
   @media (max-width: 640px) {
-    .nav-bar { padding: 8px 12px; gap: 6px; }
-    .nav-cta { padding: 7px 11px; font-size: 12px; }
-    .nav-vk { padding: 7px 10px; font-size: 12px; }
-    .sound-btn { width: 32px; height: 32px; font-size: 13.5px; }
-    .fab-dock { right: 12px; bottom: 12px; gap: 6px; }
-    .fab-dock .fab, .fab-vk { padding: 10px 13px; font-size: 12.5px; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
-    .fab-dock .fab .fab-long { display: none; }
-    .fab-dock .fab .fab-short { display: inline; }
-    footer { padding-bottom: 84px !important; }
+    .fab-dock { right: 12px; bottom: 12px; gap: 8px; }
+    .fab-ico { width: 44px; height: 44px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32); }
+    .fab-ico svg { width: 24px; height: 24px; }
+    footer { padding-bottom: 76px !important; }
   }
-  @media (max-width: 420px) {
-    .nav-bar { padding: 7px 10px; }
-    .brand-name { font-size: 14px; }
-    .nav-right { gap: 5px; }
-    .nav-cta { padding: 6px 9px; font-size: 11.5px; gap: 5px; }
-    .nav-vk { padding: 6px 8px; font-size: 11.5px; }
-    .sound-btn { width: 29px; height: 29px; font-size: 12.5px; }
-  }
-  .fab-short { display: none; }
 
   .intro-splash { cursor: pointer; }
 
@@ -2269,43 +2228,7 @@
 <div class="hero-aurora" aria-hidden="true"><i class="ha-1"></i><i class="ha-2"></i></div>
 <div class="film-grain" aria-hidden="true"></div>
 
-<header>
-  <div class="nav-bar">
-    <a class="brand" href="#top">
-      <img data-media="avatar" alt="zinsikatsu">
-      <span class="brand-name">zinsikatsu</span>
-    </a>
-
-    <div class="mood-switcher" id="hdrMoodSwitcher" aria-label="Смена стиля всего сайта">
-      <button class="mood-btn active" data-set-mood="cyber">⚡ Кибер</button>
-      <button class="mood-btn" data-set-mood="sport">🔥 Спорт</button>
-      <button class="mood-btn" data-set-mood="eco">🌿 Эко</button>
-      <button class="mood-btn" data-set-mood="swiss">📐 Инженер</button>
-    </div>
-
-    <nav class="nav-links">
-      <a href="#lab">5 граней</a>
-      <a href="#capabilities">Возможности</a>
-      <a href="#compare">Выгода</a>
-      <a href="#configurator">Заказать</a>
-    </nav>
-
-    <div class="nav-right">
-      <button class="sound-btn" id="soundBtn" type="button" title="Тактильные звуки интерфейса: ВКЛ" aria-label="Звук интерфейса">🔊</button>
-      <a class="nav-vk" id="hdrVk" href="https://vk.ru/zinsikatsu" target="_blank" rel="noopener">ВК</a>
-      <a class="nav-cta" id="hdrTg" href="https://t.me/fonys123" target="_blank" rel="noopener">
-        <span class="pulse-dot"></span>
-        @fonys123
-      </a>
-    </div>
-  </div>
-  <nav class="mob-quick-nav" aria-label="Быстрый переход по разделам">
-    <a href="#lab">Примеры</a>
-    <a href="#capabilities">Возможности</a>
-    <a href="#configurator" class="mq-hot">Цены от 3 000 ₽</a>
-    <a href="#faq">Вопросы</a>
-  </nav>
-</header>
+<button class="sound-btn" id="soundBtn" type="button" title="Тактильные звуки интерфейса: ВКЛ" aria-label="Звук интерфейса">🔊</button>
 
 <main class="wrap" id="top">
   <section class="hero">
@@ -2346,7 +2269,7 @@
           </div>
         </div>
         <div class="hud-stats">
-          <div class="hud-cell"><small>Контакт напрямую</small><strong>Telegram @fonys123 · ВК</strong></div>
+          <div class="hud-cell"><small>Формат работы</small><strong>Лично от автора · без студии</strong></div>
           <div class="hud-cell"><small>Без риска</small><strong>Оплата после превью</strong></div>
           <div class="hud-cell"><small>Спектр</small><strong>Сайты · Сервисы · Боты</strong></div>
           <div class="hud-cell"><small>Цена и хостинг</small><strong>От 3 000 ₽ · 0 ₽/мес</strong></div>
@@ -2972,31 +2895,25 @@
 
         <div class="tg-preview">
           <div class="tg-preview-head">
-            <span>СООБЩЕНИЕ В TELEGRAM (@fonys123)</span>
+            <span>ТЕКСТ ЗАЯВКИ</span>
             <button id="copyCfgBtn" type="button" style="background:none;border:none;color:var(--accent);font-weight:800;font-size:11.5px;cursor:pointer;">Копировать</button>
           </div>
           <div class="tg-preview-body" id="cfgMsg"></div>
         </div>
 
         <a class="btn-main" id="sendCfgBtn" href="https://t.me/fonys123" target="_blank" rel="noopener" style="width:100%;">
-          Получить бесплатный черновик в Telegram →
+          <svg class="soc-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+          Отправить заявку в Telegram
         </a>
 
         <a class="btn-vk" id="sendVkBtn" href="https://vk.ru/zinsikatsu" target="_blank" rel="noopener" style="width:100%; margin-top:8px;">
-          Написать во ВКонтакте (заявка скопируется сама) →
+          <svg class="soc-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.716 16.56c-5.468 0-8.587-3.75-8.716-9.99h2.74c.09 4.58 2.11 6.52 3.71 6.92V6.57h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.01h-2.84c-.61-1.9-2.13-3.37-4.15-3.57v3.57h-.3z"/></svg>
+          Написать во ВКонтакте
         </a>
 
         <div class="risk-seal">
           <b>🛡️</b>
           <div><strong>Нулевой риск:</strong> сначала открываете живой сайт с телефона и тестируете все кнопки. Оплата — только если результат реально нравится.</div>
-        </div>
-
-        <div class="direct-card">
-          <img data-media="avatar" alt="zinsikatsu">
-          <div>
-            <strong>Отвечаю лично за 5–15 минут в Telegram и ВК</strong>
-            <span>Без менеджеров и навязывания — просто напишите в @fonys123 или vk.ru/zinsikatsu, и завтра покажу ваш черновик.</span>
-          </div>
         </div>
       </div>
     </div>
@@ -3035,9 +2952,14 @@
         <p>Никаких долгих созвонов и сложных брифов. Не понравится черновик — вы ничего не платите.</p>
       </div>
       <div class="final-cta-btns">
-        <a class="btn-main" id="finalTgBtn" href="https://t.me/fonys123" target="_blank" rel="noopener">Написать в Telegram (@fonys123) →</a>
-        <a class="btn-vk" id="finalVkBtn" href="https://vk.ru/zinsikatsu" target="_blank" rel="noopener">Написать во ВКонтакте →</a>
-        <button class="btn-sec" id="finalCopyBtn" type="button">Скопировать @fonys123</button>
+        <a class="btn-main" id="finalTgBtn" href="https://t.me/fonys123" target="_blank" rel="noopener">
+          <svg class="soc-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+          Написать в Telegram
+        </a>
+        <a class="btn-vk" id="finalVkBtn" href="https://vk.ru/zinsikatsu" target="_blank" rel="noopener">
+          <svg class="soc-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.716 16.56c-5.468 0-8.587-3.75-8.716-9.99h2.74c.09 4.58 2.11 6.52 3.71 6.92V6.57h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.01h-2.84c-.61-1.9-2.13-3.37-4.15-3.57v3.57h-.3z"/></svg>
+          Написать во ВКонтакте
+        </a>
       </div>
     </div>
   </section>
@@ -3046,10 +2968,16 @@
 <footer class="wrap">
   <div class="footer-main">
     <div>© 2026 <strong>zinsikatsu.ru</strong> · Разработка сайтов, калькуляторов, мини-сервисов и Telegram-ботов</div>
-    <div>
-      Прямая связь: <a id="ftrTg" href="https://t.me/fonys123" target="_blank" rel="noopener" style="color:var(--accent); font-weight:800; text-decoration:none;">Telegram @fonys123</a>
-      · <a id="ftrVk" href="https://vk.ru/zinsikatsu" target="_blank" rel="noopener" style="color:#3b9eff; font-weight:800; text-decoration:none;">ВК vk.ru/zinsikatsu</a>
-      <button class="intro-replay-btn" id="introReplayBtn" type="button">↺ Повторить заставку</button>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <a id="ftrTg" href="https://t.me/fonys123" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; color:#2aabee; font-weight:800; text-decoration:none;">
+        <svg class="soc-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+        Telegram
+      </a>
+      <a id="ftrVk" href="https://vk.ru/zinsikatsu" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; color:#3b9eff; font-weight:800; text-decoration:none;">
+        <svg class="soc-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.716 16.56c-5.468 0-8.587-3.75-8.716-9.99h2.74c.09 4.58 2.11 6.52 3.71 6.92V6.57h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.01h-2.84c-.61-1.9-2.13-3.37-4.15-3.57v3.57h-.3z"/></svg>
+        ВКонтакте
+      </a>
+      <button class="intro-replay-btn" id="introReplayBtn" type="button" style="margin-left:0;">↺ Повторить заставку</button>
     </div>
   </div>
   <div class="footer-legal">
@@ -3057,12 +2985,12 @@
   </div>
 </footer>
 
-<div class="fab-dock" aria-label="Быстрая связь">
-  <a class="fab-vk" id="fabVk" href="https://vk.ru/zinsikatsu" target="_blank" rel="noopener">ВК</a>
-  <a class="fab" id="fabTg" href="https://t.me/fonys123" target="_blank" rel="noopener">
-    <span class="pulse-dot" style="background:#fff;"></span>
-    <span class="fab-long" id="fabLabel">Написать @fonys123</span>
-    <span class="fab-short">Telegram</span>
+<div class="fab-dock" aria-label="Связаться">
+  <a class="fab-ico vk" id="fabVk" href="https://vk.ru/zinsikatsu" target="_blank" rel="noopener" title="Написать во ВКонтакте" aria-label="ВКонтакте">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.716 16.56c-5.468 0-8.587-3.75-8.716-9.99h2.74c.09 4.58 2.11 6.52 3.71 6.92V6.57h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.01h-2.84c-.61-1.9-2.13-3.37-4.15-3.57v3.57h-.3z"/></svg>
+  </a>
+  <a class="fab-ico tg" id="fabTg" href="https://t.me/fonys123" target="_blank" rel="noopener" title="Написать в Telegram" aria-label="Telegram">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.2 4.8L3.6 10.8c-1.06.43-1.05 1.02-.19 1.29l4 1.25 9.27-5.85c.44-.27.84-.12.51.17l-7.51 6.78-.28 4.13c.41 0 .59-.19.81-.41l1.95-1.89 4.05 2.99c.75.41 1.28.2 1.47-.69l2.66-12.52c.27-1.09-.42-1.58-1.14-1.24z"/></svg>
   </a>
 </div>
 <div class="toast" id="toast"></div>
@@ -3175,10 +3103,10 @@ let onIntroCanvasWake = null;
       if (closed) return;
       splash.classList.add("run");
       setStep(0);
-      timers.push(setTimeout(() => setStep(1), 850));
-      timers.push(setTimeout(() => setStep(2), 1700));
-      timers.push(setTimeout(() => setStep(3), 2550));
-      timers.push(setTimeout(() => closeIntro(false), 3400));
+      timers.push(setTimeout(() => setStep(1), 1450));
+      timers.push(setTimeout(() => setStep(2), 2900));
+      timers.push(setTimeout(() => setStep(3), 4350));
+      timers.push(setTimeout(() => closeIntro(false), 5800));
     }));
   }
 
@@ -3346,13 +3274,9 @@ function animateMoney(el, target) {
   requestAnimationFrame(tick);
 }
 
-const siteHeader = document.querySelector("header");
 const scrollBarEl = document.getElementById("scrollBar");
-const hdrMoodEl = document.getElementById("hdrMoodSwitcher");
-const fabLblEl = document.getElementById("fabLabel");
 let cachedScrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 let scrollTicking = false;
-let wasHdrScrolled = false, wasMoodShown = false, wasFabDeep = false;
 
 function refreshScrollMax() {
   cachedScrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -3362,25 +3286,9 @@ window.addEventListener("load", refreshScrollMax, { passive: true });
 
 function applyScrollUi() {
   scrollTicking = false;
-  const sy = window.scrollY;
   if (scrollBarEl) {
-    const p = Math.max(0, Math.min(1, sy / cachedScrollMax));
+    const p = Math.max(0, Math.min(1, window.scrollY / cachedScrollMax));
     scrollBarEl.style.transform = `scaleX(${p.toFixed(4)})`;
-  }
-  const sc = sy > 24;
-  if (sc !== wasHdrScrolled) {
-    wasHdrScrolled = sc;
-    if (siteHeader) siteHeader.classList.toggle("scrolled", sc);
-  }
-  const ms = sy > 420;
-  if (ms !== wasMoodShown) {
-    wasMoodShown = ms;
-    if (hdrMoodEl) hdrMoodEl.classList.toggle("shown", ms);
-  }
-  const fd = sy > 1400;
-  if (fd !== wasFabDeep) {
-    wasFabDeep = fd;
-    if (fabLblEl) fabLblEl.textContent = fd ? "Бесплатный черновик · @fonys123" : "Написать @fonys123";
   }
 }
 
@@ -4589,9 +4497,10 @@ function updateConfig() {
   document.getElementById("cfgMsg").textContent = msg;
   const link = tgLink(msg);
   document.getElementById("sendCfgBtn").href = link;
-  document.getElementById("hdrTg").href = link;
-  document.getElementById("ftrTg").href = link;
-  document.getElementById("fabTg").href = link;
+  const ftrTg = document.getElementById("ftrTg");
+  if (ftrTg) ftrTg.href = link;
+  const fabTg = document.getElementById("fabTg");
+  if (fabTg) fabTg.href = link;
   const ftg = document.getElementById("finalTgBtn");
   if (ftg) ftg.href = link;
 }
@@ -4620,14 +4529,7 @@ function copyText(txt, okMsg) {
   }
 }
 
-// Final Copy @fonys123 Button + Subtle UI Click Delegation
-const finalCopyBtn = document.getElementById("finalCopyBtn");
-if (finalCopyBtn) {
-  finalCopyBtn.addEventListener("click", () => {
-    playSfx("copy");
-    copyText("@" + MY_CONFIG.telegram, "Ник @fonys123 скопирован!");
-  });
-}
+// Subtle UI Click Delegation
 document.addEventListener("click", e => {
   if (e.target.closest(".lab-tab, .preset-btn, .mc-niche-btn, .led-chip, .tg-ibtn, .tg-mode, .sim-mode-btn, .sim-burst-btn, .faq-q")) {
     playSfx("click");
@@ -4719,5 +4621,5 @@ document.querySelectorAll(".faq-q").forEach(q => {
 updateMiniCalc();
 updateConfig();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62474a8ffc26a4d',t:'MTc5NTk4NTEyMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62474a8ffc26a4d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62483508ece6a4d',t:'MTc5NTk4NTcyMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62483508ece6a4d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
