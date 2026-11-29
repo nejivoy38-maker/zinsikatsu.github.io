@@ -1646,6 +1646,334 @@
     transition: color 0.18s;
   }
   .intro-replay-btn:hover { color: var(--accent); }
+
+  /* =========================================================
+     AWWWARDS / APPLE-GRADE MASTERPIECE VISUAL ELEVATION LAYER
+     (100% GPU-accelerated, 0 external deps, 4-mood harmonious)
+     ========================================================= */
+  @property --holo-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  /* 1. Atmospheric Hero Aurora Curtains (pure radial GPU drift, 0 blur cost) */
+  .hero-aurora {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh;
+    z-index: 0; pointer-events: none; overflow: hidden; contain: strict;
+    opacity: 0.92;
+    transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body.intro-lock .hero-aurora { opacity: 0 !important; }
+  .hero-aurora i {
+    position: absolute; border-radius: 50%; will-change: transform;
+  }
+  .hero-aurora .ha-1 {
+    top: -24vmax; left: -10vmax; width: 76vmax; height: 54vmax;
+    background: radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 64%);
+    animation: auroraDriftA 16s ease-in-out infinite alternate;
+  }
+  .hero-aurora .ha-2 {
+    top: -12vmax; right: -16vmax; width: 68vmax; height: 52vmax;
+    background: radial-gradient(ellipse at center, rgba(255, 159, 28, 0.13) 0%, transparent 66%);
+    animation: auroraDriftB 21s ease-in-out infinite alternate;
+  }
+  html[data-mood="sport"] .hero-aurora .ha-2 {
+    background: radial-gradient(ellipse at center, rgba(255, 176, 32, 0.14) 0%, transparent 66%);
+  }
+  html[data-mood="eco"] .hero-aurora .ha-2 {
+    background: radial-gradient(ellipse at center, rgba(201, 109, 75, 0.12) 0%, transparent 66%);
+  }
+  html[data-mood="swiss"] .hero-aurora .ha-2 {
+    background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.10) 0%, transparent 66%);
+  }
+  @keyframes auroraDriftA {
+    0% { transform: translate3d(-3%, -2%, 0) scale(1) rotate(-6deg); }
+    100% { transform: translate3d(7%, 5%, 0) scale(1.12) rotate(5deg); }
+  }
+  @keyframes auroraDriftB {
+    0% { transform: translate3d(4%, 2%, 0) scale(1.04) rotate(4deg); }
+    100% { transform: translate3d(-6%, 8%, 0) scale(0.94) rotate(-6deg); }
+  }
+
+  /* 2. Ultra-Light Editorial Film Grain (kills OLED gradient banding, tactile luxury) */
+  .film-grain {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh;
+    z-index: 1; pointer-events: none; contain: strict;
+    opacity: 0.026;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 128px 128px;
+  }
+  html[data-mood="eco"] .film-grain,
+  html[data-mood="swiss"] .film-grain { opacity: 0.018; }
+
+  /* 3. Floating Glass Dock Header Elevation on Scroll */
+  header .nav-bar {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease, border-radius 0.4s;
+  }
+  header.scrolled .nav-bar {
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), 0 0 0 1px var(--border-hi), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  html[data-mood="eco"] header .nav-bar,
+  html[data-mood="swiss"] header .nav-bar {
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .brand img {
+    box-shadow: 0 0 0 1.5px var(--accent), 0 0 16px var(--accent-soft);
+  }
+
+  /* 4. Liquid Prismatic Hero Headline + Luminous Eyebrow + Apple Glass Sheen Buttons */
+  .eyebrow {
+    box-shadow: 0 8px 26px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    letter-spacing: 0.01em;
+  }
+  .grad-word {
+    background: linear-gradient(100deg, var(--accent) 0%, #e0f7ff 28%, var(--accent-2) 56%, var(--accent) 100%);
+    background-size: 230% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: prismFlow 6.5s ease-in-out infinite;
+  }
+  html[data-mood="eco"] .grad-word {
+    background: linear-gradient(100deg, #1f5c4d 0%, #c96d4b 48%, #2c584c 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  html[data-mood="swiss"] .grad-word {
+    background: linear-gradient(100deg, #1652f0 0%, #0ea5e9 46%, #f59e0b 78%, #1652f0 100%);
+    background-size: 230% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  @keyframes prismFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .btn-main {
+    position: relative; overflow: hidden;
+    box-shadow: 0 12px 30px -6px var(--accent-soft), 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.22s ease;
+  }
+  .btn-main::after {
+    content: ""; position: absolute; top: -20%; left: -75%; width: 46%; height: 140%;
+    background: linear-gradient(105deg, transparent 15%, rgba(255, 255, 255, 0.48) 50%, transparent 85%);
+    transform: skewX(-22deg) translate3d(0, 0, 0);
+    pointer-events: none;
+    animation: btnSheen 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .btn-main:hover {
+    box-shadow: 0 18px 38px -4px var(--accent-soft), 0 0 24px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    filter: brightness(1.06);
+  }
+  .btn-main:hover::after { animation-duration: 1.4s; }
+  @keyframes btnSheen {
+    0%, 62% { transform: skewX(-22deg) translate3d(0, 0, 0); opacity: 0; }
+    66% { opacity: 1; }
+    100% { transform: skewX(-22deg) translate3d(420%, 0, 0); opacity: 0; }
+  }
+  .btn-sec {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 18px rgba(0, 0, 0, 0.16);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s, box-shadow 0.24s, background 0.24s;
+  }
+  .btn-sec:hover {
+    border-color: var(--accent);
+    box-shadow: 0 10px 26px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  /* 5. 3D Hologram Reactor Identity Card + Orbiting Prismatic Rim + Satellite Sparks */
+  .holo-card {
+    box-shadow: var(--shadow), 0 0 60px -16px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .holo-card::after,
+  .cmp-card.win::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+    background: conic-gradient(from var(--holo-angle), transparent 14%, var(--accent) 34%, rgba(255, 255, 255, 0.85) 42%, var(--accent-2) 52%, transparent 72%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none; opacity: 0.72;
+    animation: holoSpin 7.5s linear infinite;
+  }
+  html[data-mood="swiss"] .holo-card::after,
+  html[data-mood="swiss"] .cmp-card.win::after { opacity: 0.45; }
+  @keyframes holoSpin { to { --holo-angle: 360deg; } }
+
+  .orbit-core {
+    position: absolute; inset: -18px; border-radius: 50%; z-index: 0; pointer-events: none;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 66%);
+    animation: corePulse 4.2s ease-in-out infinite alternate;
+  }
+  @keyframes corePulse {
+    0% { transform: scale(0.92); opacity: 0.65; }
+    100% { transform: scale(1.12); opacity: 1; }
+  }
+  .orbit-spark {
+    position: absolute; top: -4px; left: 50%; margin-left: -4px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 12px 3px var(--accent), 0 0 22px 5px var(--accent);
+  }
+  .orbit-spark.s2 {
+    top: auto; bottom: -3.5px; width: 7px; height: 7px;
+    background: var(--accent-2);
+    box-shadow: 0 0 12px 3px var(--accent-2);
+  }
+  .avatar-shell {
+    position: relative; z-index: 2; border-radius: 50%; overflow: hidden;
+    display: block; line-height: 0;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14), 0 14px 40px rgba(0, 0, 0, 0.48), 0 0 36px var(--accent-soft);
+    transition: border-radius 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  }
+  .avatar-shell .avatar-pic { display: block; box-shadow: none; }
+  html[data-mood="swiss"] .orbit-spark { opacity: 0; }
+  html[data-mood="sport"] .avatar-shell { border-radius: 26px; }
+  html[data-mood="eco"] .avatar-shell { border-radius: 44% 56% 52% 48% / 48% 46% 54% 52%; }
+  html[data-mood="swiss"] .avatar-shell { border-radius: 14px; }
+  .avatar-shell::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(118deg, transparent 36%, rgba(255, 255, 255, 0.34) 50%, transparent 64%);
+    transform: translate3d(-135%, 0, 0);
+    animation: avatarSheen 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes avatarSheen {
+    0%, 70% { transform: translate3d(-135%, 0, 0); }
+    100% { transform: translate3d(135%, 0, 0); }
+  }
+  .hud-cell {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: border-color 0.25s, transform 0.25s, background 0.25s;
+  }
+  .hud-cell:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+
+  /* 6. Linear-Style Exhibition Horizon Section Dividers & Luminous Pill Kickers */
+  .sec { position: relative; padding: 56px 0; }
+  .sec::before {
+    content: ""; position: absolute; top: 0; left: 6%; right: 6%; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--border-hi) 35%, var(--accent) 50%, var(--border-hi) 65%, transparent 100%);
+    opacity: 0.58; pointer-events: none;
+  }
+  .sec::after {
+    content: ""; position: absolute; top: 0; left: 22%; right: 22%; height: 84px;
+    background: radial-gradient(ellipse 60% 100% at 50% 0%, var(--accent-soft) 0%, transparent 72%);
+    opacity: 0.55; pointer-events: none; z-index: -1;
+  }
+  .sec-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 13px; border-radius: 999px;
+    background: var(--accent-soft); border: 1px solid var(--border-hi);
+    box-shadow: 0 4px 18px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    margin-bottom: 12px;
+  }
+  .sec-kicker::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 10px var(--accent);
+  }
+
+  /* 7. Specular Glass Depth + Interactive Cursor Spotlight on ALL Flagship Cards */
+  .step-card, .bento-card, .cmp-card, .lab-shell, .loss-card, .panel, .final-cta, .faq-item {
+    position: relative; overflow: hidden;
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  }
+  html[data-mood="eco"] .step-card,
+  html[data-mood="eco"] .bento-card,
+  html[data-mood="eco"] .cmp-card,
+  html[data-mood="eco"] .lab-shell,
+  html[data-mood="eco"] .loss-card,
+  html[data-mood="eco"] .panel,
+  html[data-mood="eco"] .final-cta,
+  html[data-mood="swiss"] .step-card,
+  html[data-mood="swiss"] .bento-card,
+  html[data-mood="swiss"] .cmp-card,
+  html[data-mood="swiss"] .lab-shell,
+  html[data-mood="swiss"] .loss-card,
+  html[data-mood="swiss"] .panel,
+  html[data-mood="swiss"] .final-cta {
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+  /* Interactive radial mouse reflection layer (desktop hover only!) */
+  @media (hover: hover) and (pointer: fine) {
+    .step-card::before, .bento-card::before, .cmp-card::before, .loss-card::before, .panel::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+      opacity: 0; transition: opacity 0.35s ease;
+      background: radial-gradient(380px circle at var(--sx, 50%) var(--sy, 50%), var(--accent-soft), transparent 64%);
+    }
+    .step-card:hover::before, .bento-card:hover::before, .cmp-card:hover::before, .loss-card:hover::before, .panel:hover::before {
+      opacity: 0.95;
+    }
+    .step-card > *, .bento-card > *, .cmp-card > *, .loss-card > *, .panel > * {
+      position: relative; z-index: 1;
+    }
+    .step-card:hover, .bento-card:hover, .cmp-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hi);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32), 0 0 30px -10px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+  }
+  .bento-shot { overflow: hidden; }
+  .bento-shot img { transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease; }
+  .bento-shot:hover img { transform: scale(1.07); filter: brightness(1.08); }
+  .bento-shot:hover { border-color: var(--accent); box-shadow: 0 10px 26px var(--accent-soft); }
+
+  /* Comparison Trophy Card & VIP Final CTA Vault */
+  .cmp-card.win {
+    overflow: hidden;
+    box-shadow: 0 24px 60px -12px var(--accent-soft), var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .final-cta {
+    box-shadow: 0 28px 66px -14px var(--accent-soft), var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .final-cta::before {
+    content: ""; position: absolute; top: -45%; left: -12%; width: 52%; height: 190%;
+    background: radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 68%);
+    pointer-events: none; z-index: 0;
+  }
+  .final-cta::after {
+    content: ""; position: absolute; bottom: -55%; right: -10%; width: 48%; height: 180%;
+    background: radial-gradient(ellipse at center, rgba(255, 159, 28, 0.14) 0%, transparent 68%);
+    pointer-events: none; z-index: 0;
+  }
+  .final-cta > * { position: relative; z-index: 1; }
+
+  /* Active Lab Tab Luminous Pill */
+  .lab-tab.active {
+    box-shadow: 0 8px 24px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .mood-btn.active {
+    box-shadow: 0 6px 20px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
+
+  /* 8. Staggered Cinematic Scroll Reveal Cascade */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.986);
+    transition: opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1), transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .steps-grid .step-card:nth-child(2),
+  .cmp-grid .cmp-card:nth-child(2),
+  .bento-grid .bento-card:nth-child(2) { transition-delay: 0.08s; }
+  .steps-grid .step-card:nth-child(3),
+  .cmp-grid .cmp-card:nth-child(3),
+  .bento-grid .bento-card:nth-child(3) { transition-delay: 0.16s; }
+  .bento-grid .bento-card:nth-child(4) { transition-delay: 0.22s; }
+  .bento-grid .bento-card:nth-child(5) { transition-delay: 0.28s; }
+
+  .footer-main {
+    width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .footer-legal {
+    width: 100%; padding-top: 14px; margin-top: 4px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; line-height: 1.5; color: var(--muted); opacity: 0.82;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-aurora i, .grad-word, .btn-main::after, .holo-card::after, .cmp-card.win::after, .orbit-core, .avatar-shell::after {
+      animation: none !important;
+    }
+  }
 </style>
 </head>
 <body class="intro-lock">
@@ -1730,6 +2058,8 @@
   <i class="ag-layer ag-eco"></i>
   <i class="ag-layer ag-swiss"></i>
 </div>
+<div class="hero-aurora" aria-hidden="true"><i class="ha-1"></i><i class="ha-2"></i></div>
+<div class="film-grain" aria-hidden="true"></div>
 
 <header>
   <div class="nav-bar">
@@ -1754,7 +2084,7 @@
 
     <div class="nav-right">
       <button class="sound-btn" id="soundBtn" type="button" title="Тактильные звуки интерфейса: ВКЛ" aria-label="Звук интерфейса">🔊</button>
-      <a class="nav-cta" id="hdrTg" href="#" target="_blank" rel="noopener">
+      <a class="nav-cta" id="hdrTg" href="https://t.me/fonys123" target="_blank" rel="noopener">
         <span class="pulse-dot"></span>
         @fonys123
       </a>
@@ -1789,19 +2119,22 @@
     <div class="avatar-stage reveal in">
       <div class="holo-card" id="holoCard">
         <div class="hud-top">
-          <span>ZINSIKATSU // ВЕБ-РАЗРАБОТКА</span>
+          <span>ZINSIKATSU.RU // ВЕБ-РАЗРАБОТКА</span>
           <span id="moodTag">СТИЛЬ: ТЁМНЫЙ НЕОН</span>
         </div>
         <div class="ring-wrap">
-          <div class="orbit-1"></div>
-          <div class="orbit-2"></div>
-          <img class="avatar-pic" data-media="avatar" alt="zinsikatsu">
+          <div class="orbit-core" aria-hidden="true"></div>
+          <div class="orbit-1"><i class="orbit-spark" aria-hidden="true"></i></div>
+          <div class="orbit-2"><i class="orbit-spark s2" aria-hidden="true"></i></div>
+          <div class="avatar-shell">
+            <img class="avatar-pic" data-media="avatar" alt="zinsikatsu">
+          </div>
         </div>
         <div class="hud-stats">
           <div class="hud-cell"><small>Контакт напрямую</small><strong>Telegram @fonys123</strong></div>
           <div class="hud-cell"><small>Без риска</small><strong>Оплата после превью</strong></div>
           <div class="hud-cell"><small>Спектр</small><strong>Сайты · Сервисы · Боты</strong></div>
-          <div class="hud-cell"><small>Инфраструктура</small><strong>0 ₽/мес · 0.3с загрузка</strong></div>
+          <div class="hud-cell"><small>Запуск и хостинг</small><strong>24 часа · 0 ₽/мес</strong></div>
         </div>
       </div>
     </div>
@@ -1876,7 +2209,7 @@
             <h3>Живое сравнение результата с замером эффекта</h3>
             <p>Когда качество работы нужно показать за 2 секунды — интерактивный слайдер «До / После» с плавным сенсорным управлением и живыми метриками продаёт лучше любого текста.</p>
             <ul class="pane-bullets">
-              <li>Потяните ползунок слева — замер глянца обновляется в реальном времени: <strong id="glossOut" style="color:var(--accent);">64 GU</strong></li>
+              <li>Потяните ползунок слева — уровень результата обновляется в реальном времени: <strong id="glossOut" style="color:var(--accent);">62% блеска</strong></li>
               <li>Подходит для авто, ремонта, клининга, бьюти, дизайна интерьеров</li>
               <li>Фото сжимаются и вшиваются так, что открываются мгновенно даже на 3G</li>
             </ul>
@@ -1910,7 +2243,7 @@
             <ul class="pane-bullets">
               <li>Увеличивает средний чек за счёт механики «добери до скидки / бесплатного выезда»</li>
               <li>Плавная анимация пересчёта цифр и живые подсказки</li>
-              <li>Автоматически собирает готовый текст заявки в Telegram / WhatsApp</li>
+              <li>Автоматически собирает готовый текст заявки в Telegram, ВКонтакте или звонок</li>
             </ul>
             <button class="btn-main pick-scope-btn" data-add="calc">Добавить калькулятор в проект →</button>
           </div>
@@ -1932,7 +2265,7 @@
             <div class="sim-kpis">
               <div class="sim-kpi"><small>Пришло</small><strong id="simIn">0</strong></div>
               <div class="sim-kpi"><small>Потеряно</small><strong class="lost" id="simLost">0</strong></div>
-              <div class="sim-kpi"><small>Заявок в TG</small><strong class="won" id="simWon">0</strong></div>
+              <div class="sim-kpi"><small>Заявок</small><strong class="won" id="simWon">0</strong></div>
               <div class="sim-kpi"><small>Выручка (~4.5к)</small><strong class="rev" id="simRev">0 ₽</strong></div>
             </div>
           </div>
@@ -1941,7 +2274,7 @@
             <h3>Живой симулятор: куда уходят клиенты без сайта</h3>
             <p>Переключите тумблер сверху между «Без сайта» и «С сайтом zinsikatsu» — вы в реальном времени увидите, как отскакивает трафик из ВК, 2ГИС и Авито, когда клиент не видит цену, и как он превращается в заявки с интерактивным калькулятором.</p>
             <ul class="pane-bullets">
-              <li>60 FPS интерактивная HTML5-симуляция на чистом Canvas без библиотек</li>
+              <li>Плавная живая симуляция на чистом коде — работает без тормозов на любом телефоне</li>
               <li>Кликайте прямо по графику или жмите «+25 клиентов» — поток реагирует мгновенно</li>
               <li>Могу создать такую же интерактивную визуализацию, график или симулятор под любую вашу идею</li>
             </ul>
@@ -2086,7 +2419,7 @@
       <div class="bento-card span-4 reveal">
         <div class="b-icon">🎯</div>
         <h3>Упаковка под трафик</h3>
-        <p>Идеально ложится в шапку ВКонтакте, карточку 2ГИС / Яндекс Карт, Авито, статус WhatsApp и QR-код на визитке.</p>
+        <p>Идеально ложится в шапку ВКонтакте, карточку 2ГИС / Яндекс Карт, Авито, Telegram и QR-код на визитке.</p>
       </div>
     </div>
   </section>
@@ -2170,7 +2503,7 @@
 
       <div class="loss-result">
         <div style="font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase;">Упущено примерно в месяц</div>
-        <div class="loss-num" id="lossMonth">58 500 ₽</div>
+        <div class="loss-num" id="lossMonth">63 000 ₽</div>
         <div class="loss-vs">
           Стоимость сайта zinsikatsu — <b>от 3 000 ₽ разово</b>.<br>
           Окупается <b id="lossPayback">уже с 1-го заказа</b>, а дальше работает в чистый плюс.
@@ -2232,7 +2565,7 @@
             <ul class="scope-details">
               <li>Уникальный стиль и палитра под вашу нишу — без конструкторов и подписок Tilda</li>
               <li>Готовая структура: первый экран, услуги, прайс, преимущества, ответы на вопросы, контакты</li>
-              <li>Идеальная работа на смартфоне, загрузка за 0.3 сек и кнопки в Telegram / WhatsApp / звонок</li>
+              <li>Идеальная работа на смартфоне, мгновенное открытие даже на слабом интернете и кнопки в Telegram / ВКонтакте / звонок</li>
               <li>Запуск на бесплатном HTTPS-хостинге (0 ₽/мес навсегда) + передача исходного кода</li>
             </ul>
           </button>
@@ -2251,7 +2584,7 @@
             <ul class="scope-details">
               <li>Выбор услуг, зон, комнат, размеров или типа поломки с плавным пересчётом суммы</li>
               <li>Механика повышения чека: автоматическая скидка за комплекс или шкала «бесплатный выезд»</li>
-              <li>Автосборка готового текста заявки со всеми выбранными пунктами в Telegram / WhatsApp</li>
+              <li>Автосборка готового текста заявки со всеми выбранными пунктами в Telegram или ВКонтакте</li>
               <li>Снимает 80% однотипных вопросов «а сколько стоит?» ещё до переписки</li>
             </ul>
           </button>
@@ -2269,7 +2602,7 @@
             </div>
             <ul class="scope-details">
               <li>Сенсорный слайдер сравнения фотографий «До / После» с плавным ползунком</li>
-              <li>Интерактивная 60 FPS анимация, симулятор процесса или 3D-карточки под вашу сферу</li>
+              <li>Плавная интерактивная анимация, симулятор процесса или 3D-карточки под вашу сферу</li>
               <li>Живой отклик интерфейса, мягкие переходы и фоновые эффекты без тормозов на телефоне</li>
               <li>Сразу отстраивает вас от 95% конкурентов с обычной группой ВКонтакте</li>
             </ul>
@@ -2308,8 +2641,8 @@
             <ul class="scope-details">
               <li>Интерактивный выбор дня, свободного времени, адреса выезда или бокса</li>
               <li>Ориентировочная длительность работы считается автоматически по выбранным услугам</li>
-              <li>Собранная заявка с датой и временем сразу улетает вам в Telegram / WhatsApp</li>
-              <li>Кнопка «Добавить в календарь (.ics)», чтобы клиент точно не забыл о визите</li>
+              <li>Собранная заявка с датой и временем сразу улетает вам в Telegram или ВКонтакте</li>
+              <li>Кнопка «Добавить в календарь телефона», чтобы клиент точно не забыл о визите</li>
             </ul>
           </button>
 
@@ -2383,7 +2716,7 @@
             </div>
             <ul class="scope-details">
               <li>Подключение вашего короткого домена .ru с бесплатным защищённым HTTPS</li>
-              <li>Настройка красивого превью (Open Graph) при отправке ссылки в ВК, Telegram и WhatsApp</li>
+              <li>Красивая карточка с картинкой и описанием при отправке ссылки в ВК и Telegram</li>
               <li>Готовый макет QR-кода для печати на визитках, наклейках на авто и в зоне ожидания</li>
               <li>Готовые тексты и кнопки для оформления шапки ВК, карточек 2ГИС, Яндекс Карт и Авито</li>
             </ul>
@@ -2419,12 +2752,12 @@
         <div class="tg-preview">
           <div class="tg-preview-head">
             <span>СООБЩЕНИЕ В TELEGRAM (@fonys123)</span>
-            <button id="copyCfgBtn" style="background:none;border:none;color:var(--accent);font-weight:800;font-size:11.5px;cursor:pointer;">Копировать</button>
+            <button id="copyCfgBtn" type="button" style="background:none;border:none;color:var(--accent);font-weight:800;font-size:11.5px;cursor:pointer;">Копировать</button>
           </div>
           <div class="tg-preview-body" id="cfgMsg"></div>
         </div>
 
-        <a class="btn-main" id="sendCfgBtn" href="#" target="_blank" rel="noopener" style="width:100%;">
+        <a class="btn-main" id="sendCfgBtn" href="https://t.me/fonys123" target="_blank" rel="noopener" style="width:100%;">
           Получить бесплатный черновик в Telegram →
         </a>
 
@@ -2454,16 +2787,16 @@
     </div>
     <div class="faq-list">
       <div class="faq-item open reveal">
-        <button class="faq-q">Как проходит запуск — нужно ли платить вперёд? <span class="faq-ic">+</span></button>
+        <button class="faq-q" type="button">Как проходит запуск — нужно ли платить вперёд? <span class="faq-ic">+</span></button>
         <div class="faq-wrap"><div class="faq-in"><p>Нет. Вы присылаете в Telegram @fonys123 название бизнеса, прайс и пару пожеланий по стилю. Я собираю живой рабочий черновик, вы открываете его с телефона, проверяете все кнопки — и оплачиваете только если результат нравится.</p></div></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">Сколько стоит обслуживание сайта каждый месяц? <span class="faq-ic">+</span></button>
+        <button class="faq-q" type="button">Сколько стоит обслуживание сайта каждый месяц? <span class="faq-ic">+</span></button>
         <div class="faq-wrap"><div class="faq-in"><p>0 ₽ в месяц. Сайт работает на бесплатном надёжном хостинге без подписок на конструкторы. Если нужен собственный красивый домен .ru — он стоит около 200 ₽ в год напрямую у регистратора.</p></div></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">Можете сделать стиль под мою конкретную нишу? <span class="faq-ic">+</span></button>
-        <div class="faq-wrap"><div class="faq-in"><p>Да — именно в этом суть. Вы можете прямо сейчас покликать 4 режима стиля вверху этой страницы и 5 интерактивных модулей выше: дизайн, анимации и механика всегда подбираются индивидуально под ваших клиентов.</p></div></div>
+        <button class="faq-q" type="button">Можете сделать стиль под мою конкретную нишу? <span class="faq-ic">+</span></button>
+        <div class="faq-wrap"><div class="faq-in"><p>Да — именно в этом суть. Вы можете прямо сейчас покликать 4 режима стиля в шапке сайта и 5 интерактивных модулей выше: дизайн, анимации и механика всегда подбираются индивидуально под ваших клиентов.</p></div></div>
       </div>
     </div>
   </section>
@@ -2477,7 +2810,7 @@
         <p>Никаких долгих созвонов и сложных брифов. Не понравится черновик — вы ничего не платите.</p>
       </div>
       <div class="final-cta-btns">
-        <a class="btn-main" id="finalTgBtn" href="#" target="_blank" rel="noopener">Скинуть ссылку в @fonys123 →</a>
+        <a class="btn-main" id="finalTgBtn" href="https://t.me/fonys123" target="_blank" rel="noopener">Скинуть ссылку в @fonys123 →</a>
         <button class="btn-sec" id="finalCopyBtn" type="button">Скопировать @fonys123</button>
       </div>
     </div>
@@ -2485,14 +2818,19 @@
 </div>
 
 <footer class="wrap">
-  <div>© 2026 <strong>zinsikatsu.ru</strong> · Разработка сайтов, калькуляторов, мини-сервисов и Telegram-ботов</div>
-  <div>
-    Прямая связь: <a id="ftrTg" href="#" target="_blank" rel="noopener" style="color:var(--accent); font-weight:800; text-decoration:none;">Telegram @fonys123</a>
-    <button class="intro-replay-btn" id="introReplayBtn" type="button">🎬 Повторить интро</button>
+  <div class="footer-main">
+    <div>© 2026 <strong>zinsikatsu.ru</strong> · Разработка сайтов, калькуляторов, мини-сервисов и Telegram-ботов</div>
+    <div>
+      Прямая связь: <a id="ftrTg" href="https://t.me/fonys123" target="_blank" rel="noopener" style="color:var(--accent); font-weight:800; text-decoration:none;">Telegram @fonys123</a>
+      <button class="intro-replay-btn" id="introReplayBtn" type="button">↺ Повторить заставку</button>
+    </div>
+  </div>
+  <div class="footer-legal">
+    Информация на сайте носит исключительно справочный характер и ни при каких условиях не является публичной офертой, определяемой положениями ст. 437 Гражданского кодекса РФ. Итоговая стоимость, состав работ и сроки согласовываются индивидуально до начала разработки. Сайт не собирает персональные данные и не использует cookies.
   </div>
 </footer>
 
-<a class="fab" id="fabTg" href="#" target="_blank" rel="noopener">
+<a class="fab" id="fabTg" href="https://t.me/fonys123" target="_blank" rel="noopener">
   <span class="pulse-dot" style="background:#fff;"></span>
   <span id="fabLabel">Написать @fonys123</span>
 </a>
@@ -2769,13 +3107,16 @@ function animateMoney(el, target) {
   requestAnimationFrame(tick);
 }
 
+const siteHeader = document.querySelector("header");
 window.addEventListener("scroll", () => {
+  const sy = window.scrollY;
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  document.getElementById("scrollBar").style.width = (max > 0 ? (window.scrollY / max) * 100 : 0).toFixed(1) + "%";
+  document.getElementById("scrollBar").style.width = (max > 0 ? (sy / max) * 100 : 0).toFixed(1) + "%";
+  if (siteHeader) siteHeader.classList.toggle("scrolled", sy > 24);
   const hdrMood = document.getElementById("hdrMoodSwitcher");
-  if (hdrMood) hdrMood.classList.toggle("shown", window.scrollY > 420);
+  if (hdrMood) hdrMood.classList.toggle("shown", sy > 420);
   const fabLbl = document.getElementById("fabLabel");
-  if (fabLbl) fabLbl.textContent = window.scrollY > 1400 ? "Бесплатный черновик · @fonys123" : "Написать @fonys123";
+  if (fabLbl) fabLbl.textContent = sy > 1400 ? "Бесплатный черновик · @fonys123" : "Написать @fonys123";
 }, { passive: true });
 
 if ("IntersectionObserver" in window) {
@@ -3214,8 +3555,8 @@ function setBa(pct) {
   document.getElementById("baAfter").style.clipPath = `inset(0 0 0 ${v}%)`;
   document.getElementById("baLine").style.left = v + "%";
   document.getElementById("baHandle").style.left = v + "%";
-  const gu = Math.round(28 + ((100 - v) / 100) * 68);
-  document.getElementById("glossOut").textContent = gu + " GU";
+  const gloss = Math.round(28 + ((100 - v) / 100) * 68);
+  document.getElementById("glossOut").textContent = gloss + "% блеска";
 }
 function moveBa(x) {
   const r = baBox.getBoundingClientRect();
@@ -3590,7 +3931,7 @@ document.querySelectorAll("#ledChips .led-chip").forEach(btn => {
     auto: {
       title: "Авто-Бот 24/7",
       photo: "auto_after",
-      photoCap: "Вот свежий результат: полировка + керамика 9H (глянец 96 GU) ✨\nХотите рассчитать стоимость под ваше авто?",
+      photoCap: "Вот свежий результат: полировка + керамика 9H (глубокий зеркальный блеск) ✨\nХотите рассчитать стоимость под ваше авто?",
       services: [
         { label: "✨ Полировка кузова", price: "5 500 ₽" },
         { label: "🧼 Химчистка салона", price: "4 500 ₽" },
@@ -3829,9 +4170,11 @@ document.querySelectorAll("#ledChips .led-chip").forEach(btn => {
     animateMoney(document.getElementById("lossMonth"), lostRub);
     if (check > 0) {
       const ordersToPayback = Math.max(1, Math.ceil(4000 / check));
+      const mod100 = ordersToPayback % 100;
+      const word = (ordersToPayback % 10 === 1 && mod100 !== 11) ? "заказа" : "заказов";
       document.getElementById("lossPayback").textContent = ordersToPayback === 1
         ? "уже с 1-го заказа"
-        : `уже с ${ordersToPayback} заказов`;
+        : `уже с ${ordersToPayback} ${word}`;
     } else {
       document.getElementById("lossPayback").textContent = "с первых клиентов";
     }
@@ -3919,7 +4262,8 @@ function updateConfig() {
   const anchorRow = document.getElementById("cfgAnchorRow");
   if (sum > 0) {
     anchorRow.style.display = "flex";
-    const studioEst = Math.max(35000, Math.round((raw * 6.5) / 1000) * 1000);
+    const studioBase = Math.round((raw * 6.5) / 1000) * 1000;
+    const studioEst = raw >= 3000 ? Math.max(35000, studioBase) : Math.max(7000, studioBase);
     const save = studioEst - sum;
     document.getElementById("cfgMarketOld").textContent = `В веб-студии: ~${studioEst.toLocaleString("ru-RU")} ₽`;
     document.getElementById("cfgMarketSave").textContent = `Экономия ~${save.toLocaleString("ru-RU")} ₽`;
@@ -3951,12 +4295,35 @@ function updateConfig() {
 }
 
 
+// Bulletproof copy helper (works even inside iframes or older mobile WebViews)
+function fallbackCopy(txt, okMsg) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.cssText = "position:fixed;opacity:0;pointer-events:none;";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast(okMsg);
+  } catch (e) {
+    showToast("Скопируйте вручную: @fonys123");
+  }
+}
+function copyText(txt, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
+  } else {
+    fallbackCopy(txt, okMsg);
+  }
+}
+
 // Final Copy @fonys123 Button + Subtle UI Click Delegation
 const finalCopyBtn = document.getElementById("finalCopyBtn");
 if (finalCopyBtn) {
   finalCopyBtn.addEventListener("click", () => {
     playSfx("copy");
-    if (navigator.clipboard) navigator.clipboard.writeText("@" + MY_CONFIG.telegram).then(() => showToast("Ник @fonys123 скопирован!"));
+    copyText("@" + MY_CONFIG.telegram, "Ник @fonys123 скопирован!");
   });
 }
 document.addEventListener("click", e => {
@@ -3994,7 +4361,7 @@ document.querySelectorAll(".pick-scope-btn").forEach(btn => {
 document.getElementById("copyCfgBtn").addEventListener("click", () => {
   playSfx("copy");
   const txt = document.getElementById("cfgMsg").textContent;
-  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast("Текст заявки скопирован!"));
+  copyText(txt, "Текст заявки скопирован!");
 });
 
 // FAQ accordion
@@ -4007,8 +4374,38 @@ document.querySelectorAll(".faq-q").forEach(q => {
   });
 });
 
+// Masterpiece Visual Micro-Interactions (Desktop Card Spotlight + Magnetic CTA)
+(function initFlagshipFx() {
+  const isFineDesktop = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!isFineDesktop || reducedMotion) return;
+
+  // Interactive Glass Spotlight across flagship cards (zero layout thrash: only active hovered card)
+  const cardSel = ".step-card, .bento-card, .cmp-card, .loss-card, .panel";
+  document.addEventListener("pointermove", e => {
+    const card = e.target.closest ? e.target.closest(cardSel) : null;
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--sx", (e.clientX - r.left).toFixed(1) + "px");
+    card.style.setProperty("--sy", (e.clientY - r.top).toFixed(1) + "px");
+  }, { passive: true });
+
+  // Tactile Magnetic Pull on Primary CTA Buttons
+  document.querySelectorAll(".btn-main").forEach(btn => {
+    btn.addEventListener("pointermove", e => {
+      const r = btn.getBoundingClientRect();
+      const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 5;
+      const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 4;
+      btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0)`;
+    }, { passive: true });
+    btn.addEventListener("pointerleave", () => {
+      btn.style.transform = "";
+    }, { passive: true });
+  });
+})();
+
 updateMiniCalc();
 updateConfig();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6236ffc299c2116',t:'MTc5NTk3NDQ0NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6236ffc299c2116',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a623bdc5ec80915c',t:'MTc5NTk3NzYzMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a623bdc5ec80915c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
