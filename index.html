@@ -264,12 +264,6 @@
   }
 
   /* MOOD 2 — SPORT: Italic Racing Speed, Red Tachometer, Zero-Lag GPU Carbon */
-  html[data-mood="sport"] .nav-bar {
-    border-radius: 10px;
-    border-bottom: 2px solid var(--accent);
-    backdrop-filter: none; -webkit-backdrop-filter: none;
-    background: rgba(14, 17, 25, 0.96);
-  }
   html[data-mood="sport"] .hero h1,
   html[data-mood="sport"] .sec h2 {
     font-style: italic; text-transform: uppercase; letter-spacing: -0.025em;
@@ -346,11 +340,6 @@
   }
 
   /* MOOD 4 — SWISS: Brutalist Precision, Hard Shadows, Blueprint Square Frame */
-  html[data-mood="swiss"] .nav-bar {
-    border-radius: 8px;
-    border: 1.5px solid #0f172a;
-    box-shadow: 4px 4px 0 rgba(22, 82, 240, 0.24);
-  }
   html[data-mood="swiss"] .hero h1,
   html[data-mood="swiss"] .sec h2 {
     letter-spacing: -0.04em;
@@ -399,41 +388,7 @@
 
   .wrap { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-  /* Sticky Glass Header + Live Mood Switcher */
-  header {
-    position: sticky; top: 10px; z-index: 600;
-    margin: 10px auto 0; max-width: 1150px; padding: 0 16px;
-  }
-  .nav-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 9px 14px;
-    background: var(--surface);
-    backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    box-shadow: var(--shadow);
-    transition: background 0.45s, border-color 0.45s;
-  }
-  .brand {
-    display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
-  }
-  .brand img {
-    width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
-    border: 2px solid var(--accent);
-    box-shadow: 0 0 14px var(--accent-soft);
-  }
-  .brand-name { font-weight: 900; font-size: 16px; letter-spacing: 0.02em; }
-
-  .mood-switcher {
-    display: flex; align-items: center; gap: 4px;
-    padding: 4px; border-radius: 999px;
-    background: var(--surface-2); border: 1px solid var(--border);
-    opacity: 0; transform: translateY(-6px); pointer-events: none;
-    transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
-  }
-  .mood-switcher.shown {
-    opacity: 1; transform: none; pointer-events: auto;
-  }
+  /* Live Mood Switcher Buttons */
   .mood-btn {
     border: none; background: transparent; color: var(--muted);
     padding: 6px 11px; border-radius: 999px; cursor: pointer;
@@ -445,13 +400,6 @@
     background: var(--accent); color: var(--btn-text);
     box-shadow: 0 4px 14px var(--accent-soft);
   }
-
-  .nav-links { display: flex; gap: 18px; }
-  .nav-links a {
-    color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 600;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--accent); }
 
   .nav-cta {
     display: inline-flex; align-items: center; gap: 7px;
@@ -1044,7 +992,7 @@
 
   /* PROJECT CONFIGURATOR */
   .cfg-grid { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 22px; align-items: start; }
-  .cfg-sticky { position: sticky; top: 88px; }
+  .cfg-sticky { position: sticky; top: 24px; }
   .panel {
     border-radius: var(--radius); padding: 24px;
     background: var(--surface); border: 1px solid var(--border);
@@ -1330,7 +1278,6 @@
     .cfg-sticky { position: static; }
     .guarantees-bar { grid-template-columns: repeat(2, 1fr); }
     .span-7, .span-5, .span-4 { grid-column: span 12; }
-    .nav-links, .mood-switcher { display: none; }
   }
   @media (max-width: 640px) {
     .sec { padding: 34px 0; }
@@ -1909,23 +1856,7 @@
   html[data-mood="eco"] .film-grain,
   html[data-mood="swiss"] .film-grain { opacity: 0.018; }
 
-  /* 3. Floating Glass Dock Header Elevation on Scroll */
-  header .nav-bar {
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    transition: box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease, border-radius 0.4s;
-  }
-  header.scrolled .nav-bar {
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), 0 0 0 1px var(--border-hi), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  }
-  html[data-mood="eco"] header .nav-bar,
-  html[data-mood="swiss"] header .nav-bar {
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  }
-  .brand img {
-    box-shadow: 0 0 0 1.5px var(--accent), 0 0 16px var(--accent-soft);
-  }
-
-  /* 4. Liquid Prismatic Hero Headline + Luminous Eyebrow + Apple Glass Sheen Buttons */
+  /* 3. Liquid Prismatic Hero Headline + Luminous Eyebrow + Apple Glass Sheen Buttons */
   .eyebrow {
     box-shadow: 0 8px 26px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     letter-spacing: 0.01em;
@@ -2315,8 +2246,8 @@
      Real frosted glass, aurora curtains, rotating holo borders,
      prism text flow, sweeping glossy sheens & GPU-smart tuning
      ========================================================= */
-  .sec { contain: layout style; scroll-margin-top: 24px; content-visibility: auto; contain-intrinsic-size: auto 620px; }
-  .step-card, .bento-card, .cmp-card, .panel, .loss-card { contain: layout style; }
+  .sec { scroll-margin-top: 24px; }
+  .step-card, .bento-card, .cmp-card, .panel, .loss-card { contain: style; }
   /* Zero-visual-change off-screen pause: animations pause ONLY while >150px outside viewport! */
   .off-view,
   .off-view *,
@@ -3188,7 +3119,7 @@
 
         <div class="est-row">
           <div>
-            <div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">Итого разово · <span id="cfgPaybackNote" style="color:var(--accent); font-weight:700;">окупится с 1 заказа</span></div>
+            <div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">Итого разово</div>
             <div class="est-num" id="cfgTotal">4 000 ₽</div>
           </div>
           <div style="text-align:right;">
@@ -3413,6 +3344,7 @@ let onIntroCanvasWake = null;
     // 1) Gently bloom grid & ambient glow as curtains begin melting open
     timers.push(setTimeout(() => {
       document.body.classList.remove("intro-lock");
+      if (typeof refreshScrollMax === "function") refreshScrollMax();
     }, 240));
     // 2) Awaken background stars organically right as the page becomes clearly visible (zero hidden pop!)
     timers.push(setTimeout(() => {
@@ -3471,6 +3403,14 @@ let onIntroCanvasWake = null;
   }
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && !closed) closeIntro(true);
+  });
+  window.addEventListener("pageshow", e => {
+    if (e.persisted && (closed || splash.classList.contains("gone"))) {
+      document.body.classList.remove("intro-lock");
+      introActive = false;
+      hydrateHeroMedia();
+      hydrateRestMedia();
+    }
   });
 
   runIntro(false);
@@ -3612,17 +3552,32 @@ if (soundBtn) {
 
 const animStore = new WeakMap();
 function animateMoney(el, target) {
-  const prev = animStore.get(el) ?? target;
+  if (!el) return;
+  const state = animStore.get(el) || { raf: 0, cur: target };
+  if (state.raf) cancelAnimationFrame(state.raf);
+  const prev = state.cur;
+  if (prev === target) {
+    el.textContent = target.toLocaleString("ru-RU") + " ₽";
+    state.raf = 0;
+    animStore.set(el, state);
+    return;
+  }
   const start = performance.now();
   function tick(now) {
     const p = Math.min(1, (now - start) / 400);
     const eased = 1 - Math.pow(1 - p, 4);
     const cur = Math.round(prev + (target - prev) * eased);
+    state.cur = cur;
     el.textContent = cur.toLocaleString("ru-RU") + " ₽";
-    if (p < 1) requestAnimationFrame(tick);
-    else animStore.set(el, target);
+    if (p < 1) {
+      state.raf = requestAnimationFrame(tick);
+    } else {
+      state.cur = target;
+      state.raf = 0;
+    }
   }
-  requestAnimationFrame(tick);
+  state.raf = requestAnimationFrame(tick);
+  animStore.set(el, state);
 }
 
 const scrollBarEl = document.getElementById("scrollBar");
@@ -3696,28 +3651,25 @@ function setMood(mood, notify, evt) {
   const meta = MOOD_META[mood];
   activeMood = mood;
   document.documentElement.setAttribute("data-mood", mood);
-  document.getElementById("moodTag").textContent = meta.label;
+  const moodTag = document.getElementById("moodTag");
+  if (moodTag) moodTag.textContent = meta.label;
   canvasColors = { c1: meta.c1, c2: meta.c2 };
 
-  // Expanding radial shockwave pulse from clicked button
+  // Expanding radial shockwave pulse + brief morph pulse (double-rAF avoids synchronous reflow!)
   const wave = document.getElementById("moodWave");
+  const hc = document.getElementById("holoCard");
   if (wave) {
     const wx = evt && evt.clientX ? evt.clientX + "px" : "50%";
     const wy = evt && evt.clientY ? evt.clientY + "px" : "25%";
     wave.style.setProperty("--wx", wx);
     wave.style.setProperty("--wy", wy);
     wave.classList.remove("go");
-    void wave.offsetWidth;
-    wave.classList.add("go");
   }
-
-  // Brief morph pulse on the identity card
-  const hc = document.getElementById("holoCard");
-  if (hc) {
-    hc.classList.remove("morphing");
-    void hc.offsetWidth;
-    hc.classList.add("morphing");
-  }
+  if (hc) hc.classList.remove("morphing");
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (wave) wave.classList.add("go");
+    if (hc) hc.classList.add("morphing");
+  }));
 
   document.querySelectorAll("[data-set-mood]").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.setMood === mood);
@@ -3750,6 +3702,7 @@ const holoCard = document.getElementById("holoCard");
 if (holoCard) {
   function applyHoloTilt(clientX, clientY, strength) {
     const r = holoCard.getBoundingClientRect();
+    if (!r.width || !r.height) return;
     const x = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
     const y = Math.max(0, Math.min(1, (clientY - r.top) / r.height));
     holoCard.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
@@ -3774,13 +3727,6 @@ if (holoCard) {
   holoCard.addEventListener("pointerup", resetHoloTilt, { passive: true });
   holoCard.addEventListener("pointercancel", resetHoloTilt, { passive: true });
 }
-document.querySelectorAll(".bento-card").forEach(card => {
-  card.addEventListener("pointermove", e => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--bx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
-    card.style.setProperty("--by", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
-  }, { passive: true });
-});
 
 // Mood-Adaptive Multi-Physics Background Canvas (Zero-Allocation 60/120 FPS)
 (function initCanvas() {
@@ -4151,24 +4097,41 @@ document.querySelectorAll("#labTabs .lab-tab").forEach(tab => {
   });
 });
 
-// Facet 1: Before/After Slider
+// Facet 1: Before/After Slider (mobile touch-interrupt & zero-width safe)
 const baBox = document.getElementById("baBox");
 let baDrag = false;
 function setBa(pct) {
   const v = Math.max(5, Math.min(95, pct));
-  document.getElementById("baAfter").style.clipPath = `inset(0 0 0 ${v}%)`;
-  document.getElementById("baLine").style.left = v + "%";
-  document.getElementById("baHandle").style.left = v + "%";
+  const after = document.getElementById("baAfter");
+  const line = document.getElementById("baLine");
+  const handle = document.getElementById("baHandle");
+  const out = document.getElementById("glossOut");
+  if (after) after.style.clipPath = `inset(0 0 0 ${v}%)`;
+  if (line) line.style.left = v + "%";
+  if (handle) handle.style.left = v + "%";
   const gloss = Math.round(28 + ((100 - v) / 100) * 68);
-  document.getElementById("glossOut").textContent = gloss + "% блеска";
+  if (out) out.textContent = gloss + "% блеска";
 }
 function moveBa(x) {
+  if (!baBox) return;
   const r = baBox.getBoundingClientRect();
+  if (!r.width) return;
   setBa(((x - r.left) / r.width) * 100);
 }
-baBox.addEventListener("pointerdown", e => { baDrag = true; baBox.setPointerCapture(e.pointerId); moveBa(e.clientX); });
-baBox.addEventListener("pointermove", e => { if (baDrag) moveBa(e.clientX); });
-baBox.addEventListener("pointerup", () => { baDrag = false; });
+if (baBox) {
+  const stopBa = () => { baDrag = false; };
+  baBox.addEventListener("pointerdown", e => {
+    baDrag = true;
+    if (baBox.setPointerCapture) {
+      try { baBox.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    moveBa(e.clientX);
+  });
+  baBox.addEventListener("pointermove", e => { if (baDrag) moveBa(e.clientX); });
+  baBox.addEventListener("pointerup", stopBa);
+  baBox.addEventListener("pointercancel", stopBa);
+  baBox.addEventListener("lostpointercapture", stopBa);
+}
 
 // Facet 2: Interactive 3-Niche Mini Calculator
 const CALC_PRESETS = {
@@ -4225,8 +4188,8 @@ renderCalcNiche("auto");
 const flowSim = (function initFlowSim() {
   const wrap = document.getElementById("simWrap");
   const canvas = document.getElementById("flowCanvas");
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return { resize: () => {}, burst: () => {} };
+  const ctx = canvas ? canvas.getContext("2d") : null;
+  if (!ctx || !wrap) return { resize: () => {}, activate: () => {} };
 
   let W = 480, H = 224;
   let mode = "good"; // "good" vs "bad"
@@ -4235,6 +4198,7 @@ const flowSim = (function initFlowSim() {
   let pops = [];
   let stats = { total: 0, lost: 0, won: 0 };
   let lastSpawn = 0;
+  let lastStepNow = 0;
   let simInView = false;
   let simRafId = null;
   const simMobile = window.matchMedia && window.matchMedia("(max-width: 900px), (hover: none)").matches;
@@ -4242,10 +4206,12 @@ const flowSim = (function initFlowSim() {
   function ensureSimLoop() {
     const shouldRun = !document.hidden && simInView && paneTactile && paneTactile.classList.contains("active");
     if (shouldRun && !simRafId) {
+      lastStepNow = 0;
       simRafId = requestAnimationFrame(step);
     } else if (!shouldRun && simRafId) {
       cancelAnimationFrame(simRafId);
       simRafId = null;
+      lastStepNow = 0;
     }
   }
   if ("IntersectionObserver" in window && wrap) {
@@ -4342,10 +4308,14 @@ const flowSim = (function initFlowSim() {
   function step(now) {
     if (document.hidden || !simInView || !paneTactile || !paneTactile.classList.contains("active")) {
       simRafId = null;
+      lastStepNow = 0;
       return;
     }
     simRafId = requestAnimationFrame(step);
     if (W < 40) resize();
+    // Delta-time normalization so 120Hz/240Hz displays run at identical smooth speed to 60Hz!
+    const dt = lastStepNow ? Math.min((now - lastStepNow) / 16.667, 2.5) : 1;
+    lastStepNow = now;
 
     if (now - lastSpawn > (simMobile ? 420 : 340) && orbs.length < (simMobile ? 36 : 70)) {
       spawnOrb();
@@ -4353,8 +4323,10 @@ const flowSim = (function initFlowSim() {
     }
 
     ctx.clearRect(0, 0, W, H);
+    const compact = W < 360;
+    const leftX = compact ? 24 : 30;
     const midX = W * 0.49;
-    const endX = W - 56;
+    const endX = W - (compact ? 42 : 56);
     const endY = H * 0.5;
 
     // Subtle flow guide curves
@@ -4362,7 +4334,7 @@ const flowSim = (function initFlowSim() {
     sources.forEach(s => {
       const sy = H * s.ry;
       ctx.beginPath();
-      ctx.moveTo(54, sy);
+      ctx.moveTo(leftX + (compact ? 20 : 24), sy);
       ctx.quadraticCurveTo(midX, sy, endX, endY);
       ctx.strokeStyle = mode === "good" ? `rgba(${canvasColors.c1}, 0.22)` : "rgba(239, 68, 68, 0.14)";
       ctx.lineWidth = 1.3;
@@ -4373,7 +4345,7 @@ const flowSim = (function initFlowSim() {
 
     // Left traffic source pills
     sources.forEach(s => {
-      drawNode(30, H * s.ry, 46, 24, "rgba(148,163,184,0.35)", "rgba(15,23,42,0.92)", s.label);
+      drawNode(leftX, H * s.ry, compact ? 40 : 46, 24, "rgba(148,163,184,0.35)", "rgba(15,23,42,0.92)", s.label);
     });
 
     // Center gate: Friction wall (bad) vs Smart zinsikatsu hub (good)
@@ -4390,22 +4362,23 @@ const flowSim = (function initFlowSim() {
       ctx.lineTo(midX, H - 24);
       ctx.stroke();
       ctx.restore();
-      drawNode(midX, H * 0.5, 114, 42, "rgba(239,68,68,0.8)", "rgba(45,12,18,0.94)", "НЕТ ЦЕНЫ", "84% уходят");
+      drawNode(midX, H * 0.5, compact ? 92 : 114, 42, "rgba(239,68,68,0.8)", "rgba(45,12,18,0.94)", "НЕТ ЦЕНЫ", "84% уходят");
     } else {
-      drawNode(midX, H * 0.25, 102, 30, "rgba(6,229,255,0.65)", "rgba(8,28,44,0.92)", "Калькулятор");
-      drawNode(midX, H * 0.50, 102, 30, "rgba(16,185,129,0.7)", "rgba(8,36,30,0.92)", "До / После");
-      drawNode(midX, H * 0.75, 102, 30, "rgba(255,159,28,0.65)", "rgba(38,26,10,0.92)", "1-клик в TG");
+      const cw = compact ? 86 : 102;
+      drawNode(midX, H * 0.25, cw, 30, "rgba(6,229,255,0.65)", "rgba(8,28,44,0.92)", "Калькулятор");
+      drawNode(midX, H * 0.50, cw, 30, "rgba(16,185,129,0.7)", "rgba(8,36,30,0.92)", "До / После");
+      drawNode(midX, H * 0.75, cw, 30, "rgba(255,159,28,0.65)", "rgba(38,26,10,0.92)", "1-клик в TG");
     }
 
     // Right Telegram Collector Target
     const pulse = Math.sin(now * 0.005) * 4;
     ctx.save();
     ctx.beginPath();
-    ctx.arc(endX, endY, 29 + pulse * 0.5, 0, Math.PI * 2);
+    ctx.arc(endX, endY, (compact ? 24 : 29) + pulse * 0.5, 0, Math.PI * 2);
     ctx.fillStyle = mode === "good" ? "rgba(16,185,129,0.16)" : "rgba(148,163,184,0.08)";
     ctx.fill();
     ctx.restore();
-    drawNode(endX, endY, 76, 44, mode === "good" ? "#10b981" : "rgba(148,163,184,0.4)", "rgba(7,25,22,0.94)", "TG ЗАЯВКИ", mode === "good" ? "×4.8 рост" : "слабо");
+    drawNode(endX, endY, compact ? 64 : 76, 44, mode === "good" ? "#10b981" : "rgba(148,163,184,0.4)", "rgba(7,25,22,0.94)", "TG ЗАЯВКИ", mode === "good" ? "×4.8 рост" : "слабо");
 
     // Update & render orbs
     for (let i = orbs.length - 1; i >= 0; i--) {
@@ -4414,8 +4387,8 @@ const flowSim = (function initFlowSim() {
       if (o.trail.length > 8) o.trail.shift();
 
       if (o.state === "in") {
-        o.x += o.vx;
-        o.y += o.vy;
+        o.x += o.vx * dt;
+        o.y += o.vy * dt;
         if (o.x >= midX - 8) {
           if (o.willConvert) {
             o.state = "capture";
@@ -4429,15 +4402,15 @@ const flowSim = (function initFlowSim() {
           }
         }
       } else if (o.state === "bounce") {
-        o.x += o.vx;
-        o.y += o.vy;
-        o.alpha -= 0.026;
+        o.x += o.vx * dt;
+        o.y += o.vy * dt;
+        o.alpha -= 0.026 * dt;
         if (o.alpha <= 0) { orbs.splice(i, 1); continue; }
       } else if (o.state === "capture") {
         const dx = endX - o.x;
         const dy = endY - o.y;
         const dist = Math.hypot(dx, dy) || 1;
-        const speed = 3.8;
+        const speed = 3.8 * dt;
         o.x += (dx / dist) * speed;
         o.y += (dy / dist) * speed;
         if (dist < 22) {
@@ -4471,8 +4444,8 @@ const flowSim = (function initFlowSim() {
     // Shockwave rings
     for (let i = rings.length - 1; i >= 0; i--) {
       const rg = rings[i];
-      rg.r += 1.4;
-      rg.a -= 0.035;
+      rg.r += 1.4 * dt;
+      rg.a -= 0.035 * dt;
       if (rg.a <= 0) { rings.splice(i, 1); continue; }
       ctx.beginPath();
       ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
@@ -4484,8 +4457,8 @@ const flowSim = (function initFlowSim() {
     // Floating +1 lead popups
     for (let i = pops.length - 1; i >= 0; i--) {
       const pp = pops[i];
-      pp.y -= 0.75;
-      pp.a -= 0.025;
+      pp.y -= 0.75 * dt;
+      pp.a -= 0.025 * dt;
       if (pp.a <= 0) { pops.splice(i, 1); continue; }
       ctx.save();
       ctx.fillStyle = `rgba(52, 211, 153, ${pp.a.toFixed(3)})`;
@@ -4509,10 +4482,13 @@ const flowSim = (function initFlowSim() {
     });
   });
 
-  document.getElementById("simBurstBtn").addEventListener("click", () => {
-    burst(25);
-    showToast("Запущена волна: +25 посетителей из ВК / 2ГИС / Авито");
-  });
+  const simBurstBtn = document.getElementById("simBurstBtn");
+  if (simBurstBtn) {
+    simBurstBtn.addEventListener("click", () => {
+      burst(25);
+      showToast("Запущена волна: +25 посетителей из ВК / 2ГИС / Авито");
+    });
+  }
 
   wrap.addEventListener("click", (e) => {
     const r = wrap.getBoundingClientRect();
@@ -4541,10 +4517,16 @@ document.querySelectorAll("#ledChips .led-chip").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#ledChips .led-chip").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    ledScanbar.classList.remove("run"); void ledScanbar.offsetWidth; ledScanbar.classList.add("run");
-    document.getElementById("ledDigits").textContent = btn.dataset.c;
-    document.getElementById("ledDesc").textContent = btn.dataset.t;
-    document.getElementById("ledPrice").textContent = btn.dataset.p;
+    if (ledScanbar) {
+      ledScanbar.classList.remove("run");
+      requestAnimationFrame(() => requestAnimationFrame(() => ledScanbar.classList.add("run")));
+    }
+    const dig = document.getElementById("ledDigits");
+    const desc = document.getElementById("ledDesc");
+    const pr = document.getElementById("ledPrice");
+    if (dig) dig.textContent = btn.dataset.c;
+    if (desc) desc.textContent = btn.dataset.t;
+    if (pr) pr.textContent = btn.dataset.p;
   });
 });
 
@@ -4600,6 +4582,8 @@ document.querySelectorAll("#ledChips .led-chip").forEach(btn => {
   let curNiche = "auto";
   let pickedService = null;
   let pushTimer = null;
+  let replyTimer = null;
+  let replyGen = 0;
 
   function nowTime() {
     const d = new Date();
@@ -4607,6 +4591,7 @@ document.querySelectorAll("#ledChips .led-chip").forEach(btn => {
   }
 
   function showOwnerPush(text) {
+    if (!pushEl || !pushBody) return;
     pushBody.textContent = text;
     pushEl.classList.add("show");
     playSfx("chime");
@@ -4627,21 +4612,24 @@ document.querySelectorAll("#ledChips .led-chip").forEach(btn => {
   }
 
   function botReply(opts) {
-    statusEl.textContent = "печатает...";
+    const gen = replyGen;
+    clearTimeout(replyTimer);
+    if (statusEl) statusEl.textContent = "печатает...";
     const typing = document.createElement("div");
     typing.className = "tg-msg-wrap bot";
     typing.innerHTML = '<div class="tg-typing"><i></i><i></i><i></i></div>';
     chat.appendChild(typing);
     chat.scrollTop = chat.scrollHeight;
 
-    setTimeout(() => {
+    replyTimer = setTimeout(() => {
+      if (gen !== replyGen) return;
       typing.remove();
-      statusEl.textContent = "бот · отвечает за 1 сек";
+      if (statusEl) statusEl.textContent = "бот · отвечает за 1 сек";
 
       const wrap = document.createElement("div");
       wrap.className = "tg-msg-wrap bot";
       const photoHtml = opts.photo && MEDIA[opts.photo]
-        ? `<img class="tg-photo" src="${MEDIA[opts.photo]}" alt="Пример работы">`
+        ? `<img class="tg-photo" src="${MEDIA[opts.photo]}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='img/'+this.getAttribute('src');}" alt="Пример работы">`
         : "";
       wrap.innerHTML = `<div class="tg-msg">${photoHtml}${escapeHtml(opts.text)}<span class="tg-meta">${nowTime()}</span></div>`;
 
@@ -4675,9 +4663,11 @@ document.querySelectorAll("#ledChips .led-chip").forEach(btn => {
   }
 
   function startBot(instant) {
+    replyGen++;
+    clearTimeout(replyTimer);
     const data = BOT_DATA[curNiche];
     pickedService = null;
-    titleEl.innerHTML = `${data.title} <span class="tg-vbadge">✓</span>`;
+    if (titleEl) titleEl.innerHTML = `${data.title} <span class="tg-vbadge">✓</span>`;
     chat.innerHTML = '<div class="tg-date">Сегодня</div>';
     botReply({
       instant,
@@ -4781,7 +4771,8 @@ document.querySelectorAll("#ledChips .led-chip").forEach(btn => {
     });
   });
 
-  document.getElementById("tgResetBtn").addEventListener("click", () => startBot(true));
+  const tgResetBtn = document.getElementById("tgResetBtn");
+  if (tgResetBtn) tgResetBtn.addEventListener("click", () => startBot(true));
   startBot(true);
 })();
 
@@ -4791,23 +4782,27 @@ document.querySelectorAll("#ledChips .led-chip").forEach(btn => {
   const checkSlider = document.getElementById("lossCheck");
   const visitsNum = document.getElementById("lossVisitsNum");
   const checkNum = document.getElementById("lossCheckNum");
+  if (!visitsSlider || !checkSlider || !visitsNum || !checkNum) return;
 
   function computeLoss() {
-    const visits = Math.max(0, Number(visitsNum.value) || 0);
-    const check = Math.max(0, Number(checkNum.value) || 0);
+    const visits = Math.max(0, Math.min(100000, Number(visitsNum.value) || 0));
+    const check = Math.max(0, Math.min(1000000, Number(checkNum.value) || 0));
     // Conservative: ~1 in 12 weekly visitors (8.3%) bounces due to missing price/calc over 4.3 weeks/mo
     const missedLeadsMonth = visits > 0 ? Math.max(1, Math.round((visits / 12) * 4.3)) : 0;
     const lostRub = missedLeadsMonth * check;
     animateMoney(document.getElementById("lossMonth"), lostRub);
+    const paybackEl = document.getElementById("lossPayback");
+    if (!paybackEl) return;
     if (check > 0) {
-      const ordersToPayback = Math.max(1, Math.ceil(4000 / check));
+      // Matches «Стоимость сайта zinsikatsu — от 3 000 ₽ разово»
+      const ordersToPayback = Math.max(1, Math.ceil(3000 / check));
       const mod100 = ordersToPayback % 100;
       const word = (ordersToPayback % 10 === 1 && mod100 !== 11) ? "заказа" : "заказов";
-      document.getElementById("lossPayback").textContent = ordersToPayback === 1
+      paybackEl.textContent = ordersToPayback === 1
         ? "уже с 1-го заказа"
         : `уже с ${ordersToPayback} ${word}`;
     } else {
-      document.getElementById("lossPayback").textContent = "с первых клиентов";
+      paybackEl.textContent = "с первых клиентов";
     }
   }
 
@@ -4898,10 +4893,8 @@ function updateConfig() {
     const save = studioEst - sum;
     document.getElementById("cfgMarketOld").textContent = `В веб-студии: ~${studioEst.toLocaleString("ru-RU")} ₽`;
     document.getElementById("cfgMarketSave").textContent = `Экономия ~${save.toLocaleString("ru-RU")} ₽`;
-    document.getElementById("cfgPaybackNote").textContent = sum <= 5000 ? "окупится с 1 заказа" : "окупится с 1–2 заказов";
   } else {
     anchorRow.style.display = "none";
-    document.getElementById("cfgPaybackNote").textContent = "выберите модули";
   }
 
   const daysText = sum === 0 ? "—"
@@ -4932,9 +4925,11 @@ function fallbackCopy(txt, okMsg) {
   try {
     const ta = document.createElement("textarea");
     ta.value = txt;
-    ta.style.cssText = "position:fixed;opacity:0;pointer-events:none;";
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-9999px;opacity:0;pointer-events:none;";
     document.body.appendChild(ta);
     ta.select();
+    ta.setSelectionRange(0, txt.length);
     document.execCommand("copy");
     document.body.removeChild(ta);
     showToast(okMsg);
@@ -4979,15 +4974,19 @@ document.querySelectorAll(".pick-scope-btn").forEach(btn => {
       updateConfig();
       showToast("Добавлено в конструктор: " + target.dataset.title);
     }
-    document.getElementById("configurator").scrollIntoView({ behavior: "smooth" });
+    const cfgSec = document.getElementById("configurator");
+    if (cfgSec) cfgSec.scrollIntoView({ behavior: "smooth" });
   });
 });
 
-document.getElementById("copyCfgBtn").addEventListener("click", () => {
-  playSfx("copy");
-  const txt = document.getElementById("cfgMsg").textContent;
-  copyText(txt, "Текст заявки скопирован!");
-});
+const copyCfgBtn = document.getElementById("copyCfgBtn");
+if (copyCfgBtn) {
+  copyCfgBtn.addEventListener("click", () => {
+    playSfx("copy");
+    const msgEl = document.getElementById("cfgMsg");
+    if (msgEl) copyText(msgEl.textContent, "Текст заявки скопирован!");
+  });
+}
 
 const sendVkBtn = document.getElementById("sendVkBtn");
 if (sendVkBtn) {
@@ -5025,8 +5024,14 @@ document.querySelectorAll(".faq-q").forEach(q => {
         pmRaf = 0;
         if (!pmCard) return;
         const r = pmCard.getBoundingClientRect();
-        pmCard.style.setProperty("--sx", (pmX - r.left).toFixed(1) + "px");
-        pmCard.style.setProperty("--sy", (pmY - r.top).toFixed(1) + "px");
+        if (!r.width || !r.height) return;
+        const px = pmX - r.left, py = pmY - r.top;
+        pmCard.style.setProperty("--sx", px.toFixed(1) + "px");
+        pmCard.style.setProperty("--sy", py.toFixed(1) + "px");
+        if (pmCard.classList.contains("bento-card")) {
+          pmCard.style.setProperty("--bx", ((px / r.width) * 100).toFixed(1) + "%");
+          pmCard.style.setProperty("--by", ((py / r.height) * 100).toFixed(1) + "%");
+        }
       });
     }
   }, { passive: true });
@@ -5066,5 +5071,5 @@ document.querySelectorAll(".faq-q").forEach(q => {
 updateMiniCalc();
 updateConfig();
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62a2e440c8475de',t:'MTc5NjA0NTE1Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62a2e440c8475de',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
