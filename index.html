@@ -1354,8 +1354,33 @@
   body.intro-lock { overflow: hidden; }
   body.intro-lock .bg-pattern,
   body.intro-lock .ambient-glow,
-  body.intro-lock .sport-fx {
+  body.intro-lock .sport-fx,
+  body.intro-lock .hero-aurora,
+  body.intro-lock .film-grain {
     opacity: 0 !important;
+    visibility: hidden;
+  }
+  /* Freeze ALL heavy animations & blur behind opaque black intro curtains so 100% GPU goes to the intro! */
+  body.intro-lock main *,
+  body.intro-lock .sec *,
+  body.intro-lock .trust-band *,
+  body.intro-lock .hero-aurora *,
+  body.intro-lock .holo-card::after,
+  body.intro-lock .cmp-card.win::after,
+  body.intro-lock .btn-main::after,
+  body.intro-lock .avatar-shell::after {
+    animation-play-state: paused !important;
+  }
+  body.intro-lock .holo-card,
+  body.intro-lock .step-card,
+  body.intro-lock .lab-shell,
+  body.intro-lock .bento-card,
+  body.intro-lock .cmp-card,
+  body.intro-lock .panel,
+  body.intro-lock .loss-card,
+  body.intro-lock .final-cta {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 
   .intro-splash {
@@ -1384,13 +1409,12 @@
   .intro-splash.leaving .intro-curtain.top { transform: translate3d(0, -100%, 0); opacity: 0; }
   .intro-splash.leaving .intro-curtain.bot { transform: translate3d(0, 100%, 0); opacity: 0; }
 
-  /* 4-Layer Reactive GPU Spotlight Orbs (smooth opacity crossfade between steps, zero gradient snap!) */
+  /* 4-Layer Reactive GPU Spotlight Orbs (trimmed to 86vmax for fast mobile GPU fill-rate) */
   .intro-orb {
-    position: absolute; width: 120vmax; height: 120vmax; z-index: 1; pointer-events: none;
-    top: 50%; left: 50%; margin: -60vmax 0 0 -60vmax;
+    position: absolute; width: 86vmax; height: 86vmax; z-index: 1; pointer-events: none;
+    top: 50%; left: 50%; margin: -43vmax 0 0 -43vmax;
     opacity: 0;
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease-out;
   }
   .intro-orb.o0 {
     background: radial-gradient(circle, rgba(6, 229, 255, 0.20) 0%, rgba(6, 229, 255, 0.05) 34%, transparent 62%);
@@ -1447,27 +1471,27 @@
     100% { opacity: 0; }
   }
 
-  /* Sculptural Geometric Halo behind text (morphs & rotates on every cut) */
+  /* Sculptural Geometric Halo behind text (pure GPU transform/opacity — zero border-radius repaint!) */
   .intro-halo {
     position: absolute; top: 50%; left: 50%; z-index: 2; pointer-events: none;
-    width: clamp(240px, 44vmin, 460px); height: clamp(240px, 44vmin, 460px);
-    margin: calc(clamp(240px, 44vmin, 460px) / -2) 0 0 calc(clamp(240px, 44vmin, 460px) / -2);
-    border: 1.5px solid var(--ic-acc); border-radius: 50%; opacity: 0.22;
+    width: clamp(240px, 44vmin, 440px); height: clamp(240px, 44vmin, 440px);
+    margin: calc(clamp(240px, 44vmin, 440px) / -2) 0 0 calc(clamp(240px, 44vmin, 440px) / -2);
+    border: 1.5px solid var(--ic-acc); border-radius: 50%; opacity: 0.24;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(0.9);
-    transition: transform 0.72s cubic-bezier(0.16, 1.12, 0.3, 1), border-radius 0.55s ease, border-color 0.3s, opacity 0.35s;
+    transition: transform 0.72s cubic-bezier(0.16, 1.12, 0.3, 1), opacity 0.35s;
     will-change: transform, opacity;
   }
   .intro-splash[data-step="1"] .intro-halo {
-    border-radius: 14%; opacity: 0.26;
-    transform: translate3d(0, 0, 0) rotate(45deg) scale(1.06);
+    opacity: 0.28;
+    transform: translate3d(0, 0, 0) rotate(45deg) scale(1.06, 0.88);
   }
   .intro-splash[data-step="2"] .intro-halo {
-    border-radius: 50%; opacity: 0.24;
-    transform: translate3d(0, 0, 0) rotate(90deg) scale(1.24, 0.78);
+    opacity: 0.24;
+    transform: translate3d(0, 0, 0) rotate(90deg) scale(1.22, 0.78);
   }
   .intro-splash[data-step="3"] .intro-halo {
-    border-radius: 4px; opacity: 0.28;
-    transform: translate3d(0, 0, 0) rotate(180deg) scale(1.12, 0.92);
+    opacity: 0.28;
+    transform: translate3d(0, 0, 0) rotate(180deg) scale(1.08);
   }
   .intro-splash.leaving .intro-halo {
     opacity: 0; transform: translate3d(0, 0, 0) scale(1.16);
@@ -1541,43 +1565,45 @@
   }
 
   /* =========================================================
-     CINEMA FX SUITE FOR INTRO (100% GPU transform/opacity)
-     3D Perspective Grid, Shockwave Rings, Anamorphic Flare,
-     Counter-Rotating HUD Ring, Floating Embers & Telemetry HUD
+     60 FPS GPU-ONLY CINEMA FX SUITE FOR INTRO
+     Zero box-shadow blurs, zero mask-image, zero drop-shadow repaints
      ========================================================= */
   .intro-grid-3d {
-    position: absolute; left: -25%; right: -25%; bottom: -18%; height: 62%; z-index: 1;
-    pointer-events: none; overflow: hidden; opacity: 0.42;
-    -webkit-mask-image: radial-gradient(ellipse 72% 85% at 50% 90%, #000 18%, transparent 78%);
-    mask-image: radial-gradient(ellipse 72% 85% at 50% 90%, #000 18%, transparent 78%);
+    position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 1;
+    pointer-events: none; overflow: hidden; opacity: 0.38;
     transition: opacity 0.65s ease-out;
   }
   .intro-grid-3d::before {
-    content: ""; position: absolute; inset: -40% 0 0 0;
+    content: ""; position: absolute; left: -20%; right: -20%; top: -20%; bottom: -20%;
     background-image:
       linear-gradient(to right, var(--ic-acc) 1px, transparent 1px),
       linear-gradient(to bottom, var(--ic-acc) 1px, transparent 1px);
     background-size: 56px 56px;
-    opacity: 0.36;
-    transform: perspective(520px) rotateX(68deg) translate3d(0, 0, 0);
+    opacity: 0.34;
+    transform: perspective(500px) rotateX(68deg) translate3d(0, 0, 0);
     animation: introGridDrive 2.2s linear infinite;
     will-change: transform;
   }
+  /* Lightweight horizon fade overlay (replaces expensive per-frame CSS mask-image!) */
+  .intro-grid-3d::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, #04060c 0%, rgba(4, 6, 12, 0.65) 36%, transparent 100%);
+  }
   @keyframes introGridDrive {
-    from { transform: perspective(520px) rotateX(68deg) translate3d(0, 0, 0); }
-    to { transform: perspective(520px) rotateX(68deg) translate3d(0, 56px, 0); }
+    from { transform: perspective(500px) rotateX(68deg) translate3d(0, 0, 0); }
+    to { transform: perspective(500px) rotateX(68deg) translate3d(0, 56px, 0); }
   }
   .intro-splash.leaving .intro-grid-3d { opacity: 0 !important; }
 
   /* Second Counter-Rotating Dashed Orbital HUD Ring */
   .intro-halo-2 {
     position: absolute; top: 50%; left: 50%; z-index: 2; pointer-events: none;
-    width: clamp(320px, 58vmin, 600px); height: clamp(320px, 58vmin, 600px);
-    margin: calc(clamp(320px, 58vmin, 600px) / -2) 0 0 calc(clamp(320px, 58vmin, 600px) / -2);
+    width: clamp(300px, 54vmin, 560px); height: clamp(300px, 54vmin, 560px);
+    margin: calc(clamp(300px, 54vmin, 560px) / -2) 0 0 calc(clamp(300px, 54vmin, 560px) / -2);
     border: 1px dashed var(--ic-acc2); border-radius: 50%; opacity: 0.22;
     animation: introHaloSpin 18s linear infinite reverse;
-    transition: border-color 0.35s, opacity 0.65s ease-out;
-    will-change: transform, opacity;
+    transition: opacity 0.65s ease-out;
+    will-change: transform;
   }
   @keyframes introHaloSpin {
     from { transform: rotate(0deg); }
@@ -1585,103 +1611,56 @@
   }
   .intro-splash.leaving .intro-halo-2 { opacity: 0 !important; }
 
-  /* Twin Expanding Energy Shockwave Rings on every slide cut */
-  .intro-ring {
-    position: absolute; top: 50%; left: 50%; z-index: 3; pointer-events: none;
-    width: clamp(190px, 34vmin, 340px); height: clamp(190px, 34vmin, 340px);
-    margin: calc(clamp(190px, 34vmin, 340px) / -2) 0 0 calc(clamp(190px, 34vmin, 340px) / -2);
-    border-radius: 50%; border: 2px solid var(--ic-acc);
-    box-shadow: 0 0 26px var(--ic-acc), inset 0 0 18px var(--ic-acc);
-    opacity: 0; transform: scale(0.24);
-    will-change: transform, opacity;
-  }
-  .intro-ring.r2 { border-width: 1px; border-color: #ffffff; box-shadow: 0 0 16px var(--ic-acc2); }
-  .intro-ring.boom { animation: introShockwave 0.92s cubic-bezier(0.14, 0.9, 0.25, 1) forwards; }
-  .intro-ring.r2.boom { animation-delay: 0.11s; animation-duration: 1.05s; }
-  @keyframes introShockwave {
-    0% { transform: scale(0.22); opacity: 0.78; }
-    35% { opacity: 0.42; }
-    100% { transform: scale(2.45); opacity: 0; }
-  }
-  .intro-splash.leaving .intro-ring { opacity: 0 !important; }
-
-  /* Anamorphic Hollywood Horizontal Lens Flare Burst */
+  /* Pure-Gradient Anamorphic Hollywood Lens Flare (0px box-shadow blur = 10x faster GPU!) */
   .intro-flare {
-    position: absolute; left: -10%; right: -10%; top: 50%; height: 4px; margin-top: -2px;
+    position: absolute; left: 0; right: 0; top: 50%; height: 48px; margin-top: -24px;
     z-index: 4; pointer-events: none; opacity: 0;
-    background: linear-gradient(90deg, transparent 0%, var(--ic-acc) 26%, #ffffff 50%, var(--ic-acc2) 74%, transparent 100%);
-    box-shadow: 0 0 28px 6px var(--ic-acc), 0 0 60px 10px var(--ic-acc2);
-    transform: scaleX(0.08) scaleY(0.6);
+    background:
+      linear-gradient(90deg, transparent 8%, var(--ic-acc) 35%, #ffffff 50%, var(--ic-acc2) 65%, transparent 92%) center / 100% 2px no-repeat,
+      radial-gradient(ellipse 46% 50% at 50% 50%, rgba(255, 255, 255, 0.72) 0%, var(--ic-acc) 26%, transparent 72%);
+    transform: translate3d(0, 0, 0) scaleX(0.12) scaleY(0.7);
     will-change: transform, opacity;
   }
-  .intro-flare.bang { animation: introAnamorphic 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .intro-flare.bang { animation: introAnamorphic 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   @keyframes introAnamorphic {
-    0% { transform: scaleX(0.08) scaleY(1.8); opacity: 0; }
-    18% { transform: scaleX(1.15) scaleY(1.15); opacity: 0.95; }
-    100% { transform: scaleX(1.45) scaleY(0.2); opacity: 0; }
+    0% { transform: translate3d(0, 0, 0) scaleX(0.1) scaleY(1.3); opacity: 0; }
+    18% { transform: translate3d(0, 0, 0) scaleX(1.08) scaleY(1); opacity: 0.92; }
+    100% { transform: translate3d(0, 0, 0) scaleX(1.32) scaleY(0.25); opacity: 0; }
   }
 
   /* Vertical Cinema Scanner Beam */
   .intro-scan {
-    position: absolute; top: 0; bottom: 0; left: 0; width: 18vw; z-index: 3; pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), var(--ic-acc), transparent);
-    opacity: 0; transform: translate3d(-120%, 0, 0);
+    position: absolute; top: 0; bottom: 0; left: 0; width: 16vw; z-index: 3; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), var(--ic-acc), transparent);
+    opacity: 0; transform: translate3d(-25vw, 0, 0);
     will-change: transform, opacity;
   }
-  .intro-scan.sweep { animation: introScanSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .intro-scan.sweep { animation: introScanSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   @keyframes introScanSweep {
     0% { transform: translate3d(-25vw, 0, 0); opacity: 0; }
-    20% { opacity: 0.28; }
-    100% { transform: translate3d(115vw, 0, 0); opacity: 0; }
+    22% { opacity: 0.26; }
+    100% { transform: translate3d(110vw, 0, 0); opacity: 0; }
   }
 
-  /* Rising Luminous 3D Cinema Embers / Starlight Sparks */
+  /* Pure-Gradient Floating Cinema Embers (ZERO box-shadow blur!) */
   .intro-sparks {
     position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
     transition: opacity 0.6s ease-out;
   }
   .intro-splash.leaving .intro-sparks { opacity: 0 !important; }
   .intro-sparks i {
-    position: absolute; bottom: -12px; left: var(--x);
+    position: absolute; bottom: -16px; left: var(--x);
     width: var(--s); height: var(--s); border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 10px 2px var(--ic-acc), 0 0 18px var(--ic-acc2);
+    background: radial-gradient(circle, #ffffff 0%, var(--ic-acc) 45%, transparent 74%);
     opacity: 0;
     animation: introEmber var(--d) linear var(--dl) infinite;
     will-change: transform, opacity;
   }
   @keyframes introEmber {
-    0% { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0; }
+    0% { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0; }
     14% { opacity: 0.85; }
-    80% { opacity: 0.65; }
-    100% { transform: translate3d(var(--dx), -106vh, 0) scale(1.1); opacity: 0; }
-  }
-
-  /* Studio Reel HUD Corner Telemetry */
-  .intro-hud-brand, .intro-hud-counter {
-    position: absolute; z-index: 9; pointer-events: none;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
-    color: rgba(226, 232, 240, 0.72);
-    display: inline-flex; align-items: center; gap: 8px;
-    transition: opacity 0.5s ease-out;
-  }
-  .intro-hud-brand { top: clamp(22px, 3.6vw, 40px); left: clamp(20px, 3.6vw, 42px); }
-  .intro-hud-counter { bottom: clamp(18px, 3vw, 32px); left: clamp(20px, 3.6vw, 42px); color: var(--ic-acc); }
-  .intro-rec-dot {
-    width: 7px; height: 7px; border-radius: 50%; background: var(--ic-acc);
-    box-shadow: 0 0 10px var(--ic-acc);
-    animation: introRecPulse 0.9s ease-in-out infinite alternate;
-  }
-  @keyframes introRecPulse {
-    from { opacity: 1; transform: scale(1); }
-    to { opacity: 0.35; transform: scale(0.75); }
-  }
-  .intro-splash.leaving .intro-hud-brand,
-  .intro-splash.leaving .intro-hud-counter { opacity: 0; }
-  @media (max-width: 640px) {
-    .intro-hud-brand { font-size: 9.5px; letter-spacing: 0.1em; }
-    .intro-hud-counter { font-size: 10px; }
+    80% { opacity: 0.62; }
+    100% { transform: translate3d(var(--dx), -106vh, 0) scale(1); opacity: 0; }
   }
 
   .intro-reel {
@@ -1732,11 +1711,10 @@
     line-height: 1.06;
     opacity: 0; will-change: transform, opacity;
   }
-  /* Sculptural top-lit titanium chrome base for line 1 */
+  /* Sculptural top-lit titanium chrome base for line 1 (zero drop-shadow filter = silky 60 FPS motion!) */
   .in-l1 {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 48%, #9cb8d8 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 54%, #9cb8d8 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
   }
   /* Luminous electric prism gradient for line 2 */
   .in-l2 {
@@ -1744,29 +1722,27 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
 
-  /* 4 Signature Font Personalities + 4 Distinct Cinema Visual Treatments */
-  /* 1. CYBER: Monumental Unbounded Chrome + Electric Cyan-Gold Prism Bloom */
+  /* 4 Signature Font Personalities + 4 Distinct Cinema Visual Treatments (100% GPU compositor-friendly) */
+  /* 1. CYBER: Monumental Unbounded Chrome + Electric Cyan-Gold Prism */
   .f-cyber .in-l1, .f-cyber .in-l2 {
     font-family: "Unbounded", "Arial Black", "Segoe UI Black", sans-serif;
     font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em;
     font-size: clamp(21px, 5.5vw, 80px);
   }
   .f-cyber .in-l1 {
-    background: linear-gradient(180deg, #ffffff 0%, #e0f7ff 56%, #7ba4c7 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #e0f7ff 58%, #85b0d4 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 22px rgba(6, 229, 255, 0.24)) drop-shadow(0 10px 26px rgba(0, 0, 0, 0.65));
     transform: translate3d(0, 118%, 0) rotate(2.2deg);
     transition: transform 0.56s cubic-bezier(0.16, 1.04, 0.3, 1) 0.03s, opacity 0.24s ease 0.03s;
   }
   .f-cyber .in-l2 {
-    background: linear-gradient(95deg, #a5f3fc 0%, #06e5ff 36%, #ffd166 78%, #ff9f1c 100%);
+    background: linear-gradient(95deg, #b8f9ff 0%, #06e5ff 36%, #ffd166 78%, #ff9f1c 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 28px rgba(6, 229, 255, 0.48)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.5));
     transform: translate3d(0, 118%, 0) rotate(-2.2deg);
     transition: transform 0.60s cubic-bezier(0.16, 1.04, 0.3, 1) 0.12s, opacity 0.24s ease 0.12s;
   }
 
-  /* 2. SPORT: True Racing Montserrat 900 Italic + Crimson Afterburner Outline & Offset Shadow */
+  /* 2. SPORT: True Racing Montserrat 900 Italic + Crimson Afterburner Gradient */
   .f-sport .in-l1, .f-sport .in-l2 {
     font-family: "Montserrat", Impact, "Arial Black", sans-serif;
     font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em;
@@ -1774,17 +1750,15 @@
     padding: 0 0.36em;
   }
   .f-sport .in-l1 {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 55%, #94a3b8 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 58%, #9aa7ba 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.32);
-    filter: drop-shadow(4px 4px 0 rgba(255, 42, 60, 0.52)) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.65));
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
     transform: translate3d(-115%, 0, 0) skewX(-14deg);
     transition: transform 0.48s cubic-bezier(0.16, 1.1, 0.3, 1) 0.02s, opacity 0.22s ease 0.02s;
   }
   .f-sport .in-l2 {
-    background: linear-gradient(95deg, #ff7a85 0%, #ff2a3c 42%, #ffb020 100%);
+    background: linear-gradient(95deg, #ff8590 0%, #ff2a3c 42%, #ffb020 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 30px rgba(255, 42, 60, 0.55)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
     transform: translate3d(115%, 0, 0) skewX(-14deg);
     transition: transform 0.52s cubic-bezier(0.16, 1.1, 0.3, 1) 0.10s, opacity 0.22s ease 0.10s;
   }
@@ -1799,14 +1773,12 @@
   .f-eco .in-l1 {
     background: linear-gradient(180deg, #fffef9 0%, #f7ebd2 62%, #d4ba8a 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.55));
     transform: translate3d(0, 95%, 0) scale(1.12);
     transition: transform 0.66s cubic-bezier(0.19, 1, 0.22, 1) 0.03s, opacity 0.36s ease 0.03s;
   }
   .f-eco .in-l2 {
-    background: linear-gradient(95deg, #fff5cc 0%, #f5c451 44%, #d9822b 82%, #ffe999 100%);
+    background: linear-gradient(95deg, #fff5cc 0%, #f5c451 44%, #e08d34 82%, #ffec9e 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 28px rgba(245, 196, 81, 0.42)) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.55));
     transform: translate3d(0, 95%, 0) scale(1.12);
     transition: transform 0.70s cubic-bezier(0.19, 1, 0.22, 1) 0.14s, opacity 0.36s ease 0.14s;
   }
@@ -1820,14 +1792,12 @@
   .f-swiss .in-l1 {
     background: linear-gradient(180deg, #ffffff 0%, #dbeafe 65%, #93c5fd 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.35)) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.6));
     transform: translate3d(0, -118%, 0);
     transition: transform 0.50s cubic-bezier(0.16, 1.06, 0.3, 1) 0.03s, opacity 0.22s ease 0.03s;
   }
   .f-swiss .in-l2 {
     background: linear-gradient(95deg, #bae6fd 0%, #38bdf8 42%, #3b82f6 88%, #93c5fd 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 30px rgba(56, 189, 248, 0.52)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
     transform: translate3d(0, 118%, 0);
     transition: transform 0.52s cubic-bezier(0.16, 1.06, 0.3, 1) 0.11s, opacity 0.22s ease 0.11s;
   }
@@ -1850,7 +1820,6 @@
   .intro-fill {
     width: 100%; height: 100%;
     background: linear-gradient(90deg, var(--ic-acc), #ffffff);
-    box-shadow: 0 0 14px var(--ic-acc);
     transform-origin: left center;
     transform: translate3d(0, 0, 0) scaleX(0);
     transition: background-color 0.35s ease;
@@ -2464,33 +2433,23 @@
   <div class="intro-orb o3" aria-hidden="true"></div>
   <div class="intro-grid-3d" aria-hidden="true"></div>
   <div class="intro-sparks" aria-hidden="true">
-    <i style="--x:7%;--s:3px;--d:4.2s;--dl:-0.8s;--dx:24px"></i>
-    <i style="--x:14%;--s:2px;--d:5.1s;--dl:-2.4s;--dx:-18px"></i>
-    <i style="--x:22%;--s:4px;--d:3.9s;--dl:-1.3s;--dx:32px"></i>
-    <i style="--x:31%;--s:2.5px;--d:4.7s;--dl:-3.1s;--dx:-22px"></i>
-    <i style="--x:39%;--s:3px;--d:3.6s;--dl:-0.4s;--dx:18px"></i>
-    <i style="--x:47%;--s:2px;--d:5.4s;--dl:-2.9s;--dx:-14px"></i>
-    <i style="--x:55%;--s:4px;--d:4.1s;--dl:-1.7s;--dx:26px"></i>
-    <i style="--x:63%;--s:2.5px;--d:4.8s;--dl:-0.5s;--dx:-28px"></i>
-    <i style="--x:71%;--s:3.5px;--d:3.8s;--dl:-2.1s;--dx:20px"></i>
-    <i style="--x:78%;--s:2px;--d:5.2s;--dl:-3.5s;--dx:-16px"></i>
-    <i style="--x:86%;--s:4px;--d:4.3s;--dl:-1.1s;--dx:24px"></i>
-    <i style="--x:93%;--s:2.5px;--d:4.6s;--dl:-2.6s;--dx:-20px"></i>
-    <i style="--x:26%;--s:3px;--d:3.5s;--dl:-1.9s;--dx:14px"></i>
-    <i style="--x:68%;--s:3px;--d:3.7s;--dl:-0.9s;--dx:-18px"></i>
+    <i style="--x:9%;--s:10px;--d:4.2s;--dl:-0.8s;--dx:24px"></i>
+    <i style="--x:21%;--s:14px;--d:3.9s;--dl:-1.5s;--dx:-22px"></i>
+    <i style="--x:34%;--s:11px;--d:4.7s;--dl:-2.8s;--dx:18px"></i>
+    <i style="--x:48%;--s:13px;--d:4.1s;--dl:-0.4s;--dx:-16px"></i>
+    <i style="--x:61%;--s:10px;--d:4.9s;--dl:-2.1s;--dx:26px"></i>
+    <i style="--x:73%;--s:15px;--d:3.8s;--dl:-1.1s;--dx:-24px"></i>
+    <i style="--x:84%;--s:12px;--d:4.4s;--dl:-3.0s;--dx:20px"></i>
+    <i style="--x:92%;--s:10px;--d:4.6s;--dl:-1.8s;--dx:-18px"></i>
   </div>
   <div class="intro-halo" aria-hidden="true"></div>
   <div class="intro-halo-2" aria-hidden="true"></div>
-  <div class="intro-ring" id="introRing1" aria-hidden="true"></div>
-  <div class="intro-ring r2" id="introRing2" aria-hidden="true"></div>
   <div class="intro-flare" id="introFlare" aria-hidden="true"></div>
   <div class="intro-scan" id="introScan" aria-hidden="true"></div>
   <div class="intro-streak s1" id="introStreak1"></div>
   <div class="intro-streak s2" id="introStreak2"></div>
   <div class="intro-flash" id="introFlash" aria-hidden="true"></div>
   <div class="intro-hud-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="intro-hud-brand" aria-hidden="true"><span class="intro-rec-dot"></span>ZINSIKATSU // REEL</div>
-  <div class="intro-hud-counter" id="introCounter" aria-hidden="true">01 / 04</div>
   <div class="intro-seam"></div>
   <button class="intro-skip" id="introSkipBtn" type="button" aria-label="Пропустить заставку">Пропустить →</button>
 
@@ -3361,11 +3320,8 @@ let onIntroCanvasWake = null;
   const streak2 = document.getElementById("introStreak2");
   const flash = document.getElementById("introFlash");
   const cam = document.getElementById("introCam");
-  const ring1 = document.getElementById("introRing1");
-  const ring2 = document.getElementById("introRing2");
   const flare = document.getElementById("introFlare");
   const scan = document.getElementById("introScan");
-  const counterEl = document.getElementById("introCounter");
   const slides = splash ? [...splash.querySelectorAll(".intro-slide")] : [];
   if (!splash) { introActive = false; return; }
 
@@ -3382,27 +3338,21 @@ let onIntroCanvasWake = null;
     if (streak2) streak2.classList.remove("zip");
     if (flash) flash.classList.remove("pop");
     if (cam) cam.classList.remove("punch");
-    if (ring1) ring1.classList.remove("boom");
-    if (ring2) ring2.classList.remove("boom");
     if (flare) flare.classList.remove("bang");
     if (scan) scan.classList.remove("sweep");
-    if (cam) void cam.offsetWidth;
-    requestAnimationFrame(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
       if (closed) return;
       if (streak1) streak1.classList.add("zip");
       if (streak2) streak2.classList.add("zip");
       if (flash) flash.classList.add("pop");
       if (cam) cam.classList.add("punch");
-      if (ring1) ring1.classList.add("boom");
-      if (ring2) ring2.classList.add("boom");
       if (flare) flare.classList.add("bang");
       if (scan) scan.classList.add("sweep");
-    });
+    }));
   }
 
   function setStep(idx) {
     splash.setAttribute("data-step", String(idx));
-    if (counterEl) counterEl.textContent = "0" + (idx + 1) + " / 04";
     slides.forEach((s, i) => {
       s.classList.toggle("active", i === idx);
       s.classList.toggle("out", i < idx);
@@ -4991,5 +4941,6 @@ document.querySelectorAll(".faq-q").forEach(q => {
 updateMiniCalc();
 updateConfig();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62919366e4f5650',t:'MTc5NjAzMzgwNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62919366e4f5650',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a629334a6b1b5650',t:'MTc5NjAzNDg3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a629334a6b1b5650',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
