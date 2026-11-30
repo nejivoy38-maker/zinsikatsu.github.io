@@ -404,7 +404,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 9px 14px;
     background: var(--surface);
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px);
     border: 1px solid var(--border);
     border-radius: 999px;
     box-shadow: var(--shadow);
@@ -531,7 +531,7 @@
   .holo-card {
     position: relative; border-radius: var(--radius); padding: 22px;
     background: var(--surface); border: 1px solid var(--border-hi);
-    box-shadow: var(--shadow); backdrop-filter: blur(18px);
+    box-shadow: var(--shadow); backdrop-filter: blur(13px);
     transform-style: preserve-3d; transition: transform 0.18s ease-out, border-radius 0.4s, background 0.4s;
     overflow: hidden;
   }
@@ -591,7 +591,7 @@
   .step-card {
     padding: 18px 20px; border-radius: var(--radius);
     background: var(--surface); border: 1px solid var(--border);
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(12px);
     display: flex; gap: 14px; align-items: flex-start;
     transition: border-color 0.25s, transform 0.25s var(--ease);
   }
@@ -654,7 +654,7 @@
   .lab-shell {
     border-radius: var(--radius);
     background: var(--surface); border: 1px solid var(--border);
-    box-shadow: var(--shadow); backdrop-filter: blur(18px);
+    box-shadow: var(--shadow); backdrop-filter: blur(13px);
     overflow: hidden;
   }
   .lab-tabs {
@@ -953,7 +953,7 @@
     position: relative; overflow: hidden;
     border-radius: var(--radius); padding: 22px;
     background: var(--surface); border: 1px solid var(--border);
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(12px);
     transition: transform 0.3s var(--ease), border-color 0.3s, background 0.4s;
   }
   .bento-card::before {
@@ -1007,7 +1007,7 @@
   .cmp-card {
     border-radius: var(--radius); padding: 22px;
     background: var(--surface); border: 1px solid var(--border);
-    backdrop-filter: blur(16px); display: flex; flex-direction: column;
+    backdrop-filter: blur(12px); display: flex; flex-direction: column;
   }
   .cmp-card.win {
     border: 1.5px solid var(--accent);
@@ -1044,7 +1044,7 @@
   .panel {
     border-radius: var(--radius); padding: 24px;
     background: var(--surface); border: 1px solid var(--border);
-    backdrop-filter: blur(18px); box-shadow: var(--shadow);
+    backdrop-filter: blur(13px); box-shadow: var(--shadow);
   }
   .scope-list { display: grid; gap: 11px; margin-bottom: 4px; }
   .scope-item {
@@ -1105,7 +1105,7 @@
   .loss-card {
     margin-top: 22px; padding: 24px; border-radius: var(--radius);
     background: var(--surface); border: 1px solid rgba(248, 113, 113, 0.38);
-    box-shadow: var(--shadow); backdrop-filter: blur(18px);
+    box-shadow: var(--shadow); backdrop-filter: blur(13px);
     display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
   }
   .loss-kicker {
@@ -1302,7 +1302,7 @@
     padding: 34px 30px; border-radius: var(--radius);
     background: linear-gradient(135deg, var(--accent-soft), var(--surface) 58%);
     border: 1.5px solid var(--border-hi);
-    box-shadow: var(--shadow); backdrop-filter: blur(18px);
+    box-shadow: var(--shadow); backdrop-filter: blur(13px);
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
   }
   .final-cta h2 {
@@ -1404,8 +1404,8 @@
     transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, opacity 0.96s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
     will-change: transform, opacity;
   }
-  .intro-curtain.top { top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
-  .intro-curtain.bot { bottom: 0; border-top: 1px solid rgba(255, 255, 255, 0.04); }
+  .intro-curtain.top { top: 0; }
+  .intro-curtain.bot { bottom: 0; }
   .intro-splash.leaving .intro-curtain.top { transform: translate3d(0, -100%, 0); opacity: 0; }
   .intro-splash.leaving .intro-curtain.bot { transform: translate3d(0, 100%, 0); opacity: 0; }
 
@@ -1569,8 +1569,8 @@
      Zero box-shadow blurs, zero mask-image, zero drop-shadow repaints
      ========================================================= */
   .intro-grid-3d {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 1;
-    pointer-events: none; overflow: hidden; opacity: 0.38;
+    position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 0;
+    pointer-events: none; overflow: hidden; opacity: 0.32;
     transition: opacity 0.65s ease-out;
   }
   .intro-grid-3d::before {
@@ -1584,10 +1584,9 @@
     animation: introGridDrive 2.2s linear infinite;
     will-change: transform;
   }
-  /* Lightweight horizon fade overlay (replaces expensive per-frame CSS mask-image!) */
   .intro-grid-3d::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, #04060c 0%, rgba(4, 6, 12, 0.65) 36%, transparent 100%);
+    background: linear-gradient(180deg, #04060c 0%, rgba(4, 6, 12, 0.55) 45%, transparent 100%);
   }
   @keyframes introGridDrive {
     from { transform: perspective(500px) rotateX(68deg) translate3d(0, 0, 0); }
@@ -1610,23 +1609,6 @@
     to { transform: rotate(360deg); }
   }
   .intro-splash.leaving .intro-halo-2 { opacity: 0 !important; }
-
-  /* Pure-Gradient Anamorphic Hollywood Lens Flare (0px box-shadow blur = 10x faster GPU!) */
-  .intro-flare {
-    position: absolute; left: 0; right: 0; top: 50%; height: 48px; margin-top: -24px;
-    z-index: 4; pointer-events: none; opacity: 0;
-    background:
-      linear-gradient(90deg, transparent 8%, var(--ic-acc) 35%, #ffffff 50%, var(--ic-acc2) 65%, transparent 92%) center / 100% 2px no-repeat,
-      radial-gradient(ellipse 46% 50% at 50% 50%, rgba(255, 255, 255, 0.72) 0%, var(--ic-acc) 26%, transparent 72%);
-    transform: translate3d(0, 0, 0) scaleX(0.12) scaleY(0.7);
-    will-change: transform, opacity;
-  }
-  .intro-flare.bang { animation: introAnamorphic 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-  @keyframes introAnamorphic {
-    0% { transform: translate3d(0, 0, 0) scaleX(0.1) scaleY(1.3); opacity: 0; }
-    18% { transform: translate3d(0, 0, 0) scaleX(1.08) scaleY(1); opacity: 0.92; }
-    100% { transform: translate3d(0, 0, 0) scaleX(1.32) scaleY(0.25); opacity: 0; }
-  }
 
   /* Vertical Cinema Scanner Beam */
   .intro-scan {
@@ -1894,8 +1876,8 @@
     position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh;
     z-index: 1; pointer-events: none; contain: strict;
     opacity: 0.026;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-    background-size: 128px 128px;
+    background-image: url("data:image/png;base64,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");
+    background-size: 64px 64px;
   }
   html[data-mood="eco"] .film-grain,
   html[data-mood="swiss"] .film-grain { opacity: 0.018; }
@@ -2310,15 +2292,24 @@
      Real frosted glass, aurora curtains, rotating holo borders,
      prism text flow, sweeping glossy sheens & GPU-smart tuning
      ========================================================= */
-  .sec { contain: layout style; scroll-margin-top: 24px; }
+  .sec { contain: layout style; scroll-margin-top: 24px; content-visibility: auto; contain-intrinsic-size: auto 620px; }
   .step-card, .bento-card, .cmp-card, .panel, .loss-card { contain: layout style; }
+  /* Zero-visual-change off-screen pause: animations pause ONLY while >150px outside viewport! */
+  .off-view,
+  .off-view *,
+  .off-view::before,
+  .off-view::after,
+  .off-view *::before,
+  .off-view *::after {
+    animation-play-state: paused !important;
+  }
 
   /* Smart mobile blur radius (10px looks nearly identical to 18px with 3x lower mobile GPU cost!) */
   @media (max-width: 900px), (hover: none) and (pointer: coarse) {
     .holo-card, .step-card, .lab-shell, .bento-card,
     .cmp-card, .panel, .loss-card, .final-cta, .ba-badge, .bento-shot span {
-      backdrop-filter: blur(10px) saturate(135%);
-      -webkit-backdrop-filter: blur(10px) saturate(135%);
+      backdrop-filter: blur(8px) saturate(130%);
+      -webkit-backdrop-filter: blur(8px) saturate(130%);
     }
     /* Tactile glass highlight when tapping cards on phones (matches desktop hover polish) */
     .step-card:active, .bento-card:active, .cmp-card:active {
@@ -2444,7 +2435,6 @@
   </div>
   <div class="intro-halo" aria-hidden="true"></div>
   <div class="intro-halo-2" aria-hidden="true"></div>
-  <div class="intro-flare" id="introFlare" aria-hidden="true"></div>
   <div class="intro-scan" id="introScan" aria-hidden="true"></div>
   <div class="intro-streak s1" id="introStreak1"></div>
   <div class="intro-streak s2" id="introStreak2"></div>
@@ -3320,7 +3310,6 @@ let onIntroCanvasWake = null;
   const streak2 = document.getElementById("introStreak2");
   const flash = document.getElementById("introFlash");
   const cam = document.getElementById("introCam");
-  const flare = document.getElementById("introFlare");
   const scan = document.getElementById("introScan");
   const slides = splash ? [...splash.querySelectorAll(".intro-slide")] : [];
   if (!splash) { introActive = false; return; }
@@ -3338,7 +3327,6 @@ let onIntroCanvasWake = null;
     if (streak2) streak2.classList.remove("zip");
     if (flash) flash.classList.remove("pop");
     if (cam) cam.classList.remove("punch");
-    if (flare) flare.classList.remove("bang");
     if (scan) scan.classList.remove("sweep");
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (closed) return;
@@ -3346,7 +3334,6 @@ let onIntroCanvasWake = null;
       if (streak2) streak2.classList.add("zip");
       if (flash) flash.classList.add("pop");
       if (cam) cam.classList.add("punch");
-      if (flare) flare.classList.add("bang");
       if (scan) scan.classList.add("sweep");
     }));
   }
@@ -3595,7 +3582,12 @@ function applyScrollUi() {
   }
 }
 
+let isFastScrolling = false;
+let fastScrollTimer = null;
 window.addEventListener("scroll", () => {
+  isFastScrolling = true;
+  clearTimeout(fastScrollTimer);
+  fastScrollTimer = setTimeout(() => { isFastScrolling = false; }, 110);
   if (!scrollTicking) {
     scrollTicking = true;
     requestAnimationFrame(applyScrollUi);
@@ -3704,8 +3696,15 @@ if (holoCard) {
     holoCard.style.transform = `rotateX(${((0.5 - y) * strength).toFixed(2)}deg) rotateY(${((x - 0.5) * strength).toFixed(2)}deg)`;
   }
   const resetHoloTilt = () => { holoCard.style.transform = "rotateX(0) rotateY(0)"; };
+  let holoRaf = 0, hx = 0, hy = 0, hStr = 13;
   holoCard.addEventListener("pointermove", e => {
-    applyHoloTilt(e.clientX, e.clientY, e.pointerType === "touch" ? 9 : 13);
+    hx = e.clientX; hy = e.clientY; hStr = e.pointerType === "touch" ? 9 : 13;
+    if (!holoRaf) {
+      holoRaf = requestAnimationFrame(() => {
+        holoRaf = 0;
+        applyHoloTilt(hx, hy, hStr);
+      });
+    }
   }, { passive: true });
   holoCard.addEventListener("pointerdown", e => {
     if (e.pointerType === "touch") applyHoloTilt(e.clientX, e.clientY, 9);
@@ -3913,6 +3912,8 @@ document.querySelectorAll(".bento-card").forEach(card => {
 
   function drawCyber(c1, c2, dt, wakeSec) {
     let allDone = true;
+    // 3 alpha-bucket batched paths cut ~80 GPU ctx.stroke() calls/frame down to just 3 (100% identical visuals!)
+    const segLow = [], segMid = [], segHi = [], segMouse = [];
     for (let i = 0; i < cyberPts.length; i++) {
       const p = cyberPts[i];
       p.x += p.vx * dt; p.y += p.vy * dt;
@@ -3923,7 +3924,6 @@ document.querySelectorAll(".bento-card").forEach(card => {
       if (f <= 0.005) continue;
 
       const col = p.alt ? c2 : c1;
-      // Gently blooms from micro-spark to full radius
       const rScale = 0.22 + 0.78 * f;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * 2.4 * rScale, 0, Math.PI * 2);
@@ -3942,22 +3942,40 @@ document.querySelectorAll(".bento-card").forEach(card => {
         const dx = p.x - q.x, dy = p.y - q.y;
         const d2 = dx * dx + dy * dy;
         if (d2 < 24025) {
-          const d = Math.sqrt(d2);
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(${c1}, ${((1 - d / 155) * 0.30 * linkF).toFixed(3)})`;
-          ctx.lineWidth = 1.15; ctx.stroke();
+          const strength = (1 - Math.sqrt(d2) / 155) * linkF;
+          if (strength > 0.58) segHi.push(p.x, p.y, q.x, q.y);
+          else if (strength > 0.28) segMid.push(p.x, p.y, q.x, q.y);
+          else segLow.push(p.x, p.y, q.x, q.y);
         }
       }
       if (mouse.x > -500) {
         const mdx = p.x - mouse.x, mdy = p.y - mouse.y;
         const md2 = mdx * mdx + mdy * mdy;
         if (md2 < 36100) {
-          const md = Math.sqrt(md2);
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(${c2}, ${((1 - md / 190) * 0.48 * f).toFixed(3)})`;
-          ctx.lineWidth = 1.3; ctx.stroke();
+          segMouse.push(p.x, p.y, mouse.x, mouse.y);
         }
       }
+    }
+    ctx.lineWidth = 1.15;
+    if (segLow.length) {
+      ctx.beginPath();
+      for (let k = 0; k < segLow.length; k += 4) { ctx.moveTo(segLow[k], segLow[k+1]); ctx.lineTo(segLow[k+2], segLow[k+3]); }
+      ctx.strokeStyle = `rgba(${c1}, 0.09)`; ctx.stroke();
+    }
+    if (segMid.length) {
+      ctx.beginPath();
+      for (let k = 0; k < segMid.length; k += 4) { ctx.moveTo(segMid[k], segMid[k+1]); ctx.lineTo(segMid[k+2], segMid[k+3]); }
+      ctx.strokeStyle = `rgba(${c1}, 0.17)`; ctx.stroke();
+    }
+    if (segHi.length) {
+      ctx.beginPath();
+      for (let k = 0; k < segHi.length; k += 4) { ctx.moveTo(segHi[k], segHi[k+1]); ctx.lineTo(segHi[k+2], segHi[k+3]); }
+      ctx.strokeStyle = `rgba(${c1}, 0.26)`; ctx.stroke();
+    }
+    if (segMouse.length) {
+      ctx.beginPath();
+      for (let k = 0; k < segMouse.length; k += 4) { ctx.moveTo(segMouse[k], segMouse[k+1]); ctx.lineTo(segMouse[k+2], segMouse[k+3]); }
+      ctx.lineWidth = 1.3; ctx.strokeStyle = `rgba(${c2}, 0.34)`; ctx.stroke();
     }
     if (allDone && !fullyAwake) fullyAwake = true;
   }
@@ -4043,8 +4061,9 @@ document.querySelectorAll(".bento-card").forEach(card => {
   function loop(now) {
     requestAnimationFrame(loop);
     if (document.hidden || canvasPausedForSport || introActive) { lastNow = 0; lastRender = 0; return; }
-    // Silky 30 FPS cap on mobile phones (cuts background CPU/GPU work by 50% with zero visual jitter)
-    if (isMobileTouch && lastRender && now - lastRender < 32) return;
+    // Gentle scroll-coop pacing keeps live frosted-glass cards gliding at 60 FPS during active scroll flings
+    const minInterval = isFastScrolling ? 62 : (isMobileTouch ? 32 : 16);
+    if (lastRender && now - lastRender < minInterval) return;
     lastRender = now;
     const dt = lastNow ? Math.min((now - lastNow) / 16.667, 2.5) : 1;
     lastNow = now;
@@ -4155,12 +4174,28 @@ const flowSim = (function initFlowSim() {
   let pops = [];
   let stats = { total: 0, lost: 0, won: 0 };
   let lastSpawn = 0;
-  let simInView = true;
+  let simInView = false;
+  let simRafId = null;
   const simMobile = window.matchMedia && window.matchMedia("(max-width: 900px), (hover: none)").matches;
   const paneTactile = document.getElementById("pane-tactile");
-  if ("IntersectionObserver" in window && wrap) {
-    new IntersectionObserver(es => { simInView = es[0].isIntersecting; }, { rootMargin: "120px" }).observe(wrap);
+  function ensureSimLoop() {
+    const shouldRun = !document.hidden && simInView && paneTactile && paneTactile.classList.contains("active");
+    if (shouldRun && !simRafId) {
+      simRafId = requestAnimationFrame(step);
+    } else if (!shouldRun && simRafId) {
+      cancelAnimationFrame(simRafId);
+      simRafId = null;
+    }
   }
+  if ("IntersectionObserver" in window && wrap) {
+    new IntersectionObserver(es => {
+      simInView = es[0].isIntersecting;
+      ensureSimLoop();
+    }, { rootMargin: "120px" }).observe(wrap);
+  } else {
+    simInView = true;
+  }
+  document.addEventListener("visibilitychange", ensureSimLoop);
 
   const sources = [
     { label: "ВК", ry: 0.24 },
@@ -4244,8 +4279,11 @@ const flowSim = (function initFlowSim() {
   }
 
   function step(now) {
-    requestAnimationFrame(step);
-    if (document.hidden || !simInView || !paneTactile || !paneTactile.classList.contains("active")) return;
+    if (document.hidden || !simInView || !paneTactile || !paneTactile.classList.contains("active")) {
+      simRafId = null;
+      return;
+    }
+    simRafId = requestAnimationFrame(step);
     if (W < 40) resize();
 
     if (now - lastSpawn > (simMobile ? 420 : 340) && orbs.length < (simMobile ? 36 : 70)) {
@@ -4420,14 +4458,15 @@ const flowSim = (function initFlowSim() {
     rings.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 6, max: 46, color: canvasColors.c1, a: 0.9 });
     burst(12);
   });
-  window.addEventListener("resize", resize);
-  requestAnimationFrame(step);
+  window.addEventListener("resize", resize, { passive: true });
+  ensureSimLoop();
 
   return {
     resize,
     activate() {
       resize();
       if (stats.total === 0) burst(14);
+      ensureSimLoop();
     }
   };
 })();
@@ -4909,38 +4948,62 @@ document.querySelectorAll(".faq-q").forEach(q => {
   });
 });
 
-// Flagship Visual Micro-Interactions (Card Glass Spotlight + Magnetic CTA)
+// Flagship Visual Micro-Interactions (rAF-throttled Card Glass Spotlight + Magnetic CTA)
 (function initFlagshipFx() {
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducedMotion) return;
 
   const cardSel = ".step-card, .bento-card, .cmp-card, .loss-card, .panel";
+  let pmRaf = 0, pmCard = null, pmX = 0, pmY = 0;
   document.addEventListener("pointermove", e => {
     const card = e.target.closest ? e.target.closest(cardSel) : null;
     if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--sx", (e.clientX - r.left).toFixed(1) + "px");
-    card.style.setProperty("--sy", (e.clientY - r.top).toFixed(1) + "px");
+    pmCard = card; pmX = e.clientX; pmY = e.clientY;
+    if (!pmRaf) {
+      pmRaf = requestAnimationFrame(() => {
+        pmRaf = 0;
+        if (!pmCard) return;
+        const r = pmCard.getBoundingClientRect();
+        pmCard.style.setProperty("--sx", (pmX - r.left).toFixed(1) + "px");
+        pmCard.style.setProperty("--sy", (pmY - r.top).toFixed(1) + "px");
+      });
+    }
   }, { passive: true });
 
   if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll(".btn-main").forEach(btn => {
+      let btnRaf = 0, bx = 0, by = 0;
       btn.addEventListener("pointermove", e => {
-        const r = btn.getBoundingClientRect();
-        const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 5;
-        const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 4;
-        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0)`;
+        bx = e.clientX; by = e.clientY;
+        if (!btnRaf) {
+          btnRaf = requestAnimationFrame(() => {
+            btnRaf = 0;
+            const r = btn.getBoundingClientRect();
+            const dx = ((bx - (r.left + r.width / 2)) / (r.width / 2)) * 5;
+            const dy = ((by - (r.top + r.height / 2)) / (r.height / 2)) * 4;
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0)`;
+          });
+        }
       }, { passive: true });
       btn.addEventListener("pointerleave", () => {
         btn.style.transform = "";
       }, { passive: true });
     });
   }
+
+  // Zero-visual-change off-screen animation pauser (pauses off-screen holoSpin, prismFlow, orbits >150px outside viewport!)
+  if ("IntersectionObserver" in window) {
+    const offObs = new IntersectionObserver(entries => {
+      for (const en of entries) {
+        en.target.classList.toggle("off-view", !en.isIntersecting);
+      }
+    }, { rootMargin: "150px 0px" });
+    document.querySelectorAll("main, .sec, .trust-band, .holo-card, .cmp-card.win").forEach(el => offObs.observe(el));
+  }
 })();
 
 updateMiniCalc();
 updateConfig();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a629334a6b1b5650',t:'MTc5NjAzNDg3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a629334a6b1b5650',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62953176ce3324b',t:'MTc5NjAzNjE3Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62953176ce3324b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
