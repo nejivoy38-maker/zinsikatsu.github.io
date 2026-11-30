@@ -3315,22 +3315,32 @@ const MY_CONFIG = {
 };
 
 const MEDIA = {
-  avatar: "img/avatar.jpg",
-  auto_hero: "img/auto-hero.jpg",
-  auto_before: "img/auto-before.jpg",
-  auto_after: "img/auto-after.jpg",
-  furniture_hero: "img/furniture-hero.jpg",
-  repair_hero: "img/repair-hero.jpg"
+  avatar: "avatar.jpg",
+  auto_hero: "auto-hero.jpg",
+  auto_before: "auto-before.jpg",
+  auto_after: "auto-after.jpg",
+  furniture_hero: "furniture-hero.jpg",
+  repair_hero: "repair-hero.jpg"
 };
-// Deferred media hydration: ZERO 592KB base64 JPEG decoding during the 6.8s mobile intro!
+// Deferred media hydration: ZERO JPEG decoding during intro + automatic fallback if images are inside img/
 let mediaHeroHydrated = false;
 let mediaRestHydrated = false;
+function bindImgSrc(el, src) {
+  el.decoding = "async";
+  el.onerror = function() {
+    if (!this.dataset.fb) {
+      this.dataset.fb = "1";
+      this.src = "img/" + src;
+    }
+  };
+  el.src = src;
+}
 function hydrateHeroMedia() {
   if (mediaHeroHydrated) return;
   mediaHeroHydrated = true;
   document.querySelectorAll('.avatar-pic[data-media]').forEach(el => {
     const k = el.getAttribute("data-media");
-    if (MEDIA[k]) { el.decoding = "async"; el.src = MEDIA[k]; }
+    if (MEDIA[k]) bindImgSrc(el, MEDIA[k]);
   });
 }
 function hydrateRestMedia() {
@@ -3339,7 +3349,7 @@ function hydrateRestMedia() {
   document.querySelectorAll('[data-media]').forEach(el => {
     if (el.getAttribute("src")) return;
     const k = el.getAttribute("data-media");
-    if (MEDIA[k]) { el.decoding = "async"; el.src = MEDIA[k]; }
+    if (MEDIA[k]) bindImgSrc(el, MEDIA[k]);
   });
 }
 
