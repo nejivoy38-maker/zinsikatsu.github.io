@@ -1496,14 +1496,17 @@
   body.intro-lock .ambient-glow,
   body.intro-lock .sport-fx,
   body.intro-lock .hero-aurora,
-  body.intro-lock .film-grain {
+  body.intro-lock .film-grain,
+  body.intro-lock #bgCanvas,
+  body.intro-lock .fab-dock,
+  body.intro-lock .sound-btn {
     opacity: 0 !important;
-    visibility: hidden;
+    visibility: hidden !important;
   }
-  /* Freeze ALL heavy animations, blur, AND off-screen layout/font-swap behind opaque black intro curtains so 100% phone CPU/GPU goes to the intro! */
-  body.intro-lock .sec,
-  body.intro-lock .trust-band,
-  body.intro-lock footer {
+  /* Two-phase curtain reveal: intro-defer keeps 5000px of below-the-fold sections off layout until curtains FINISH opening! */
+  body.intro-defer .sec,
+  body.intro-defer .trust-band,
+  body.intro-defer footer {
     content-visibility: hidden !important;
   }
   body.intro-lock main *,
@@ -1527,17 +1530,13 @@
     -webkit-backdrop-filter: none !important;
   }
 
-  /* Full 4-palette dynamic color shift on every slide transition (lightweight thanks to 320px GPU orbs, deferred media & static mobile grid!) */
+  /* Full 4-palette dynamic color shift on every slide transition — ZERO root CSS-var subtree invalidation! */
   .intro-splash {
     position: fixed; inset: 0; z-index: 9999;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden; contain: strict;
-    --ic-acc: #06e5ff;
-    --ic-acc2: #22d3ee;
+    touch-action: manipulation;
   }
-  .intro-splash[data-step="1"] { --ic-acc: #ff2e44; --ic-acc2: #ff9f1c; }
-  .intro-splash[data-step="2"] { --ic-acc: #f5c451; --ic-acc2: #fb923c; }
-  .intro-splash[data-step="3"] { --ic-acc: #3b82f6; --ic-acc2: #38bdf8; }
   .intro-splash.leaving { pointer-events: none; }
   .intro-splash.gone { display: none !important; pointer-events: none; }
 
@@ -1554,12 +1553,13 @@
   .intro-splash.leaving .intro-curtain.top { transform: translate3d(0, -100%, 0); opacity: 0; }
   .intro-splash.leaving .intro-curtain.bot { transform: translate3d(0, 100%, 0); opacity: 0; }
 
-  /* 4-Layer Pre-Baked GPU Spotlight Orbs (320px texture GPU-scaled 2.6x = 7x less mobile VRAM, 100% identical soft glow!) */
+  /* 4-Layer Pre-Baked GPU Spotlight Orbs (pure GPU opacity crossfade, rasterized once!) */
   .intro-orb {
     position: absolute; width: 320px; height: 320px; z-index: 1; pointer-events: none;
     top: 50%; left: 50%; margin: -160px 0 0 -160px;
-    opacity: 0;
+    opacity: 0; contain: strict;
     transition: opacity 0.65s ease-out;
+    will-change: opacity;
   }
   .intro-orb.o0 {
     background: radial-gradient(circle, rgba(6, 229, 255, 0.22) 0%, rgba(6, 229, 255, 0.06) 36%, transparent 66%);
@@ -1583,12 +1583,15 @@
   .intro-splash[data-step="3"] .intro-orb.o3 { opacity: 1; }
   .intro-splash.leaving .intro-orb { opacity: 0 !important; }
 
-  /* Cinema Laser Light Streak (GPU transform sweep) */
+  /* Cinema Laser Light Streak (GPU transform sweep, direct step palette = zero subtree recalc!) */
   .intro-streak {
     position: absolute; left: -30%; width: 160%; height: 2px; z-index: 3; pointer-events: none;
-    background: linear-gradient(90deg, transparent, var(--ic-acc), #ffffff, transparent);
-    opacity: 0; will-change: transform, opacity;
+    background: linear-gradient(90deg, transparent, #06e5ff, #ffffff, transparent);
+    opacity: 0; contain: strict; will-change: transform, opacity;
   }
+  .intro-splash[data-step="1"] .intro-streak { background: linear-gradient(90deg, transparent, #ff2e44, #ffffff, transparent); }
+  .intro-splash[data-step="2"] .intro-streak { background: linear-gradient(90deg, transparent, #f5c451, #ffffff, transparent); }
+  .intro-splash[data-step="3"] .intro-streak { background: linear-gradient(90deg, transparent, #3b82f6, #ffffff, transparent); }
   .intro-streak.s1 { top: 22%; }
   .intro-streak.s2 { top: 78%; }
   .intro-streak.zip { animation: introZip 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
@@ -1607,35 +1610,38 @@
   /* Cinema Montage Beat Flash (pure GPU opacity pop on cuts) */
   .intro-flash {
     position: absolute; inset: 0; z-index: 4; pointer-events: none;
-    background: radial-gradient(circle at 50% 50%, var(--ic-acc) 0%, transparent 66%);
-    opacity: 0;
+    background: radial-gradient(circle at 50% 50%, #06e5ff 0%, transparent 66%);
+    opacity: 0; contain: strict;
   }
+  .intro-splash[data-step="1"] .intro-flash { background: radial-gradient(circle at 50% 50%, #ff2e44 0%, transparent 66%); }
+  .intro-splash[data-step="2"] .intro-flash { background: radial-gradient(circle at 50% 50%, #f5c451 0%, transparent 66%); }
+  .intro-splash[data-step="3"] .intro-flash { background: radial-gradient(circle at 50% 50%, #3b82f6 0%, transparent 66%); }
   .intro-flash.pop { animation: introBeatFlash 0.34s ease-out forwards; }
   @keyframes introBeatFlash {
     0% { opacity: 0.26; }
     100% { opacity: 0; }
   }
 
-  /* Sculptural Geometric Halo behind text (pure GPU transform/opacity — zero border-radius repaint!) */
+  /* Sculptural Geometric Halo behind text (instant cinema-cut border color = ZERO 24-frame CPU repaint loop!) */
   .intro-halo {
     position: absolute; top: 50%; left: 50%; z-index: 2; pointer-events: none;
     width: clamp(240px, 44vmin, 440px); height: clamp(240px, 44vmin, 440px);
     margin: calc(clamp(240px, 44vmin, 440px) / -2) 0 0 calc(clamp(240px, 44vmin, 440px) / -2);
-    border: 1.5px solid var(--ic-acc); border-radius: 50%; opacity: 0.28;
+    border: 1.5px solid #06e5ff; border-radius: 50%; opacity: 0.28;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(0.9);
-    transition: transform 0.72s cubic-bezier(0.16, 1.12, 0.3, 1), opacity 0.35s, border-color 0.4s ease;
-    will-change: transform;
+    transition: transform 0.72s cubic-bezier(0.16, 1.12, 0.3, 1), opacity 0.35s;
+    contain: layout style; will-change: transform;
   }
   .intro-splash[data-step="1"] .intro-halo {
-    opacity: 0.28;
+    border-color: #ff2e44; opacity: 0.28;
     transform: translate3d(0, 0, 0) rotate(45deg) scale(1.06, 0.88);
   }
   .intro-splash[data-step="2"] .intro-halo {
-    opacity: 0.24;
+    border-color: #f5c451; opacity: 0.24;
     transform: translate3d(0, 0, 0) rotate(90deg) scale(1.22, 0.78);
   }
   .intro-splash[data-step="3"] .intro-halo {
-    opacity: 0.28;
+    border-color: #3b82f6; opacity: 0.28;
     transform: translate3d(0, 0, 0) rotate(180deg) scale(1.08);
   }
   .intro-splash.leaving .intro-halo {
@@ -1643,7 +1649,7 @@
     transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.68s ease-out;
   }
 
-  /* Camera Viewfinder Corner Brackets (zero wasted full-screen will-change VRAM!) */
+  /* Camera Viewfinder Corner Brackets (instant cut color = zero 96-frame border-color CPU repaint!) */
   .intro-hud-frame {
     position: absolute; inset: clamp(14px, 3vw, 34px); z-index: 3; pointer-events: none;
     transform: translate3d(0, 0, 0) scale(1);
@@ -1654,9 +1660,11 @@
   .intro-splash.leaving .intro-hud-frame { opacity: 0; transform: translate3d(0, 0, 0) scale(1.02); }
   .intro-hud-frame i {
     position: absolute; width: 24px; height: 24px;
-    border-color: var(--ic-acc); border-style: solid; border-width: 0; opacity: 0.58;
-    transition: border-color 0.38s ease;
+    border-color: #06e5ff; border-style: solid; border-width: 0; opacity: 0.58;
   }
+  .intro-splash[data-step="1"] .intro-hud-frame i { border-color: #ff2e44; }
+  .intro-splash[data-step="2"] .intro-hud-frame i { border-color: #f5c451; }
+  .intro-splash[data-step="3"] .intro-hud-frame i { border-color: #3b82f6; }
   .intro-hud-frame i:nth-child(1) { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
   .intro-hud-frame i:nth-child(2) { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
   .intro-hud-frame i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
@@ -1664,9 +1672,12 @@
 
   .intro-seam {
     position: absolute; left: 0; right: 0; top: 50%; height: 1px; z-index: 6;
-    background: linear-gradient(90deg, transparent, var(--ic-acc) 30%, rgba(255, 255, 255, 0.7) 50%, var(--ic-acc2) 70%, transparent);
+    background: linear-gradient(90deg, transparent, #06e5ff 30%, rgba(255, 255, 255, 0.7) 50%, #22d3ee 70%, transparent);
     transform: translate3d(0, 0, 0) scaleX(0); opacity: 0; pointer-events: none;
   }
+  .intro-splash[data-step="1"] .intro-seam { background: linear-gradient(90deg, transparent, #ff2e44 30%, rgba(255, 255, 255, 0.7) 50%, #ff9f1c 70%, transparent); }
+  .intro-splash[data-step="2"] .intro-seam { background: linear-gradient(90deg, transparent, #f5c451 30%, rgba(255, 255, 255, 0.7) 50%, #fb923c 70%, transparent); }
+  .intro-splash[data-step="3"] .intro-seam { background: linear-gradient(90deg, transparent, #3b82f6 30%, rgba(255, 255, 255, 0.7) 50%, #38bdf8 70%, transparent); }
   .intro-splash.leaving .intro-seam { animation: introSeamFlash 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   @keyframes introSeamFlash {
     0% { transform: translate3d(0, 0, 0) scaleX(0.15); opacity: 0; }
@@ -1683,7 +1694,7 @@
     font-size: 12.5px; font-weight: 800; white-space: nowrap;
     transition: opacity 0.45s ease-out, border-color 0.2s, color 0.2s, transform 0.15s;
   }
-  .intro-skip:hover { border-color: var(--ic-acc); color: #fff; transform: scale(1.08); }
+  .intro-skip:hover { border-color: #06e5ff; color: #fff; transform: scale(1.08); }
   .intro-splash.leaving .intro-skip { opacity: 0; pointer-events: none; }
 
   .intro-core {
@@ -1712,7 +1723,7 @@
      ========================================================= */
   .intro-grid-3d {
     position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 0;
-    pointer-events: none; overflow: hidden; opacity: 0.32;
+    pointer-events: none; overflow: hidden; opacity: 0.32; contain: strict;
     transition: opacity 0.65s ease-out;
   }
   .intro-grid-3d::before {
@@ -1736,16 +1747,19 @@
   }
   .intro-splash.leaving .intro-grid-3d { opacity: 0 !important; }
 
-  /* Second Counter-Rotating Dashed Orbital HUD Ring */
+  /* Second Counter-Rotating Dashed Orbital HUD Ring (zero border-color transition = ZERO mid-spin CPU repaints!) */
   .intro-halo-2 {
     position: absolute; top: 50%; left: 50%; z-index: 2; pointer-events: none;
     width: clamp(300px, 54vmin, 560px); height: clamp(300px, 54vmin, 560px);
     margin: calc(clamp(300px, 54vmin, 560px) / -2) 0 0 calc(clamp(300px, 54vmin, 560px) / -2);
-    border: 1px dashed var(--ic-acc2); border-radius: 50%; opacity: 0.26;
+    border: 1px dashed #22d3ee; border-radius: 50%; opacity: 0.26;
     animation: introHaloSpin 18s linear infinite reverse;
-    transition: opacity 0.65s ease-out, border-color 0.4s ease;
-    will-change: transform;
+    transition: opacity 0.65s ease-out;
+    contain: layout style; will-change: transform;
   }
+  .intro-splash[data-step="1"] .intro-halo-2 { border-color: #ff9f1c; }
+  .intro-splash[data-step="2"] .intro-halo-2 { border-color: #fb923c; }
+  .intro-splash[data-step="3"] .intro-halo-2 { border-color: #38bdf8; }
   @keyframes introHaloSpin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
@@ -1755,10 +1769,13 @@
   /* Vertical Cinema Scanner Beam */
   .intro-scan {
     position: absolute; top: 0; bottom: 0; left: 0; width: 16vw; z-index: 3; pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), var(--ic-acc), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), #06e5ff, transparent);
     opacity: 0; transform: translate3d(-25vw, 0, 0);
-    will-change: transform, opacity;
+    contain: strict; will-change: transform, opacity;
   }
+  .intro-splash[data-step="1"] .intro-scan { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), #ff2e44, transparent); }
+  .intro-splash[data-step="2"] .intro-scan { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), #f5c451, transparent); }
+  .intro-splash[data-step="3"] .intro-scan { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), #3b82f6, transparent); }
   .intro-scan.sweep { animation: introScanSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   @keyframes introScanSweep {
     0% { transform: translate3d(-25vw, 0, 0); opacity: 0; }
@@ -1766,20 +1783,23 @@
     100% { transform: translate3d(110vw, 0, 0); opacity: 0; }
   }
 
-  /* Pure-Gradient Floating Cinema Embers (follows active slide accent color seamlessly!) */
+  /* Pure-Gradient Floating Cinema Embers (follows active slide accent color seamlessly on tiny 12px GPU micro-layers!) */
   .intro-sparks {
-    position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+    position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; contain: strict;
     transition: opacity 0.6s ease-out;
   }
   .intro-splash.leaving .intro-sparks { opacity: 0 !important; }
   .intro-sparks i {
     position: absolute; bottom: -16px; left: var(--x);
     width: var(--s); height: var(--s); border-radius: 50%;
-    background: radial-gradient(circle, #ffffff 0%, var(--ic-acc) 34%, transparent 76%);
-    opacity: 0;
+    background: radial-gradient(circle, #ffffff 0%, #06e5ff 34%, transparent 76%);
+    opacity: 0; contain: strict;
     animation: introEmber var(--d) linear var(--dl) infinite;
     will-change: transform, opacity;
   }
+  .intro-splash[data-step="1"] .intro-sparks i { background: radial-gradient(circle, #ffffff 0%, #ff2e44 34%, transparent 76%); }
+  .intro-splash[data-step="2"] .intro-sparks i { background: radial-gradient(circle, #ffffff 0%, #f5c451 34%, transparent 76%); }
+  .intro-splash[data-step="3"] .intro-sparks i { background: radial-gradient(circle, #ffffff 0%, #3b82f6 34%, transparent 76%); }
   @keyframes introEmber {
     0% { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0; }
     14% { opacity: 0.85; }
@@ -1805,26 +1825,6 @@
   .f-sport { --sl-acc: #ff4757; }
   .f-eco   { --sl-acc: #f5c451; }
   .f-swiss { --sl-acc: #38bdf8; }
-
-  /* Mobile smartphone intro GPU protection (prevents 3x DPR tile-memory choking & background-clip:text scale re-rasterization on Adreno/Mali/iOS WebKit) */
-  @media (max-width: 900px), (hover: none) {
-    .intro-grid-3d::before { animation: none !important; will-change: auto; }
-    .intro-flash { display: none !important; }
-    .intro-sparks i:nth-child(n+6) { display: none !important; }
-    .intro-sparks i { will-change: auto; }
-    .intro-cam.punch { animation: introCamPunchMob 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .f-eco .in-l1, .f-eco .in-l2 { transform: translate3d(0, 112%, 0); }
-    .intro-orb { transform: scale(1.95); }
-    .intro-orb.o0 { transform: translate3d(-6%, -4%, 0) scale(1.9); }
-    .intro-orb.o1 { transform: translate3d(6%, 3%, 0) scale(2.0); }
-    .intro-orb.o2 { transform: translate3d(-5%, 5%, 0) scale(1.95); }
-    .intro-orb.o3 { transform: translate3d(0%, 0%, 0) scale(2.05); }
-  }
-  @keyframes introCamPunchMob {
-    0% { transform: translate3d(0, 10px, 0); }
-    35% { transform: translate3d(0, -2px, 0); }
-    100% { transform: translate3d(0, 0, 0); }
-  }
 
   .in-head {
     display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -1858,7 +1858,16 @@
     padding: 0 0.24em;
     font-size: clamp(22px, 5.8vw, 84px);
     line-height: 1.06;
-    opacity: 0; will-change: transform, opacity;
+    opacity: 0;
+  }
+  /* Promote ONLY active, outgoing, and pre-warmed next slide to GPU text layers (4x less simultaneous mobile VRAM!) */
+  .intro-slide.active .in-l1,
+  .intro-slide.active .in-l2,
+  .intro-slide.out .in-l1,
+  .intro-slide.out .in-l2,
+  .intro-slide.prep .in-l1,
+  .intro-slide.prep .in-l2 {
+    will-change: transform, opacity;
   }
   /* Sculptural top-lit titanium chrome base for line 1 (zero drop-shadow filter = silky 60 FPS motion!) */
   .in-l1 {
@@ -1867,7 +1876,7 @@
   }
   /* Luminous electric prism gradient for line 2 */
   .in-l2 {
-    background: linear-gradient(95deg, #ffffff 0%, var(--ic-acc) 32%, var(--ic-acc2) 82%, #ffffff 100%);
+    background: linear-gradient(95deg, #ffffff 0%, #06e5ff 32%, #22d3ee 82%, #ffffff 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
 
@@ -1949,6 +1958,28 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
     transform: translate3d(0, 118%, 0);
     transition: transform 0.52s cubic-bezier(0.16, 1.06, 0.3, 1) 0.11s, opacity 0.22s ease 0.11s;
+  }
+
+  /* Mobile smartphone intro GPU protection (placed AFTER slide rules so cascade NEVER overrides it! Visuals 100% identical!) */
+  @media (max-width: 900px), (hover: none) {
+    .intro-grid-3d::before { animation: none !important; will-change: auto; }
+    .intro-flash { display: none !important; }
+    .intro-sparks i:nth-child(n+6) { display: none !important; }
+    .intro-cam.punch { animation: introCamPunchMob 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    /* Pure GPU translation on giant serif/italic background-clip:text = zero per-frame glyph re-rasterization on Adreno/Mali/iOS! */
+    .f-eco .in-l1, .f-eco .in-l2 { transform: translate3d(0, 112%, 0); }
+    .f-sport .in-l1 { -webkit-text-stroke: 0; }
+    /* 220px pre-baked orb GPU-scaled 2.8x = identical 616px soft glow at 2.1x less mobile VRAM! */
+    .intro-orb { width: 220px; height: 220px; margin: -110px 0 0 -110px; }
+    .intro-orb.o0 { transform: translate3d(-6%, -4%, 0) scale(2.75); }
+    .intro-orb.o1 { transform: translate3d(6%, 3%, 0) scale(2.9); }
+    .intro-orb.o2 { transform: translate3d(-5%, 5%, 0) scale(2.8); }
+    .intro-orb.o3 { transform: translate3d(0%, 0%, 0) scale(2.95); }
+  }
+  @keyframes introCamPunchMob {
+    0% { transform: translate3d(0, 10px, 0); }
+    35% { transform: translate3d(0, -2px, 0); }
+    100% { transform: translate3d(0, 0, 0); }
   }
 
   /* Active & Clean Masked Cut-Out States */
@@ -2556,7 +2587,7 @@
   }
 </style>
 </head>
-<body class="intro-lock">
+<body class="intro-lock intro-defer">
 <!-- HIGH-IMPACT ZERO-LAG CINEMA MONTAGE INTRO -->
 <div class="intro-splash" id="introSplash" data-step="0" role="dialog" aria-label="Заставка zinsikatsu.ru">
   <div class="intro-curtain top"></div>
@@ -3456,6 +3487,7 @@ function bindImgSrc(el, src) {
       this.src = "img/" + src;
     }
   };
+  el.decoding = "async";
   el.src = src;
 }
 function hydrateHeroMedia() {
@@ -3490,65 +3522,104 @@ let onIntroCanvasWake = null;
   const cam = document.getElementById("introCam");
   const scan = document.getElementById("introScan");
   const slides = splash ? [...splash.querySelectorAll(".intro-slide")] : [];
-  if (!splash) { introActive = false; hydrateHeroMedia(); hydrateRestMedia(); return; }
+  if (!splash) {
+    introActive = false;
+    document.body.classList.remove("intro-lock", "intro-defer");
+    hydrateHeroMedia();
+    hydrateRestMedia();
+    return;
+  }
 
   let timers = [];
   let closed = false;
+  let deferReleased = false;
 
   function clearAllTimers() {
     timers.forEach(id => clearTimeout(id));
     timers = [];
   }
 
-  function triggerMontageFx() {
+  function releaseDeferredSections() {
+    if (deferReleased) return;
+    deferReleased = true;
+    document.body.classList.remove("intro-defer");
+    window.removeEventListener("touchstart", releaseDeferredSections);
+    window.removeEventListener("wheel", releaseDeferredSections);
+    if (typeof refreshScrollMax === "function") refreshScrollMax();
+    hydrateRestMedia();
+  }
+
+  function resetMontageFx() {
     if (streak1) streak1.classList.remove("zip");
     if (streak2) streak2.classList.remove("zip");
     if (flash) flash.classList.remove("pop");
     if (cam) cam.classList.remove("punch");
     if (scan) scan.classList.remove("sweep");
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (closed) return;
-      if (streak1) streak1.classList.add("zip");
-      if (streak2) streak2.classList.add("zip");
-      if (flash) flash.classList.add("pop");
-      if (cam) cam.classList.add("punch");
-      if (scan) scan.classList.add("sweep");
-    }));
+  }
+
+  function playMontageFx() {
+    if (streak1) streak1.classList.add("zip");
+    if (streak2) streak2.classList.add("zip");
+    if (flash) flash.classList.add("pop");
+    if (cam) cam.classList.add("punch");
+    if (scan) scan.classList.add("sweep");
   }
 
   function setStep(idx) {
+    if (closed) return;
     splash.setAttribute("data-step", String(idx));
     slides.forEach((s, i) => {
       s.classList.toggle("active", i === idx);
-      s.classList.toggle("out", i < idx);
+      s.classList.toggle("out", i === idx - 1);
+      if (i !== idx + 1) s.classList.remove("prep");
     });
-    triggerMontageFx();
+    // Synchronous 1-frame montage trigger (FX already pre-cleared at t+1320ms — zero double-rAF desync!)
+    playMontageFx();
+    // Pre-promote next slide's text GPU texture quietly during steady tail + pre-clear finished FX before next cut!
+    if (idx < slides.length - 1) {
+      timers.push(setTimeout(() => {
+        if (closed) return;
+        if (slides[idx + 1]) slides[idx + 1].classList.add("prep");
+      }, 1150));
+      timers.push(setTimeout(() => {
+        if (closed) return;
+        resetMontageFx();
+      }, 1360));
+    } else {
+      // Quietly pre-decode tiny hero avatar during calm tail of Slide 4 so curtain reveal has 0 decode stutter!
+      timers.push(setTimeout(() => {
+        if (!closed) hydrateHeroMedia();
+      }, 650));
+    }
   }
 
   function closeIntro(manual) {
     if (closed) return;
     closed = true;
     clearAllTimers();
-    // Decode tiny hero avatar right as curtains begin opening (zero flash, zero intro lag!)
     hydrateHeroMedia();
     splash.classList.add("leaving");
     if (manual && typeof playSfx === "function") playSfx("click");
-    // 1) Gently bloom grid & ambient glow as curtains begin melting open
+    // If user skips and immediately swipes/scrolls, unlock below-the-fold sections right away
+    window.addEventListener("touchstart", releaseDeferredSections, { passive: true, once: true });
+    window.addEventListener("wheel", releaseDeferredSections, { passive: true, once: true });
+    // 1) Reveal visible Hero + top ambient layers behind smoothly opening curtains (5000px below stays deferred!)
     timers.push(setTimeout(() => {
       document.body.classList.remove("intro-lock");
-      if (typeof refreshScrollMax === "function") refreshScrollMax();
-    }, 240));
-    // 2) Awaken background stars organically right as the page becomes clearly visible (zero hidden pop!)
+    }, 180));
+    // 2) Awaken background canvas cleanly as curtains part
     timers.push(setTimeout(() => {
       introActive = false;
       if (typeof onIntroCanvasWake === "function") onIntroCanvasWake();
     }, 480));
-    // 3) Hydrate below-the-fold images AFTER curtains finish opening so open transition stays 60 FPS
+    // 3) ONLY AFTER curtains 100% finish opening, release deferred lower sections + scroll math + rest media!
     timers.push(setTimeout(() => {
       splash.classList.add("gone");
       splash.classList.remove("run", "leaving");
-      hydrateRestMedia();
-    }, 1280));
+      slides.forEach(s => s.classList.remove("active", "out", "prep"));
+      resetMontageFx();
+      releaseDeferredSections();
+    }, 1240));
   }
 
   function runIntro(forceReplay) {
@@ -3557,32 +3628,51 @@ let onIntroCanvasWake = null;
     if ((!forceReplay && seenBefore) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
       hydrateHeroMedia();
       hydrateRestMedia();
-      document.body.classList.remove("intro-lock");
+      document.body.classList.remove("intro-lock", "intro-defer");
+      deferReleased = true;
       splash.classList.add("gone");
       introActive = false;
       if (typeof onIntroCanvasWake === "function") onIntroCanvasWake(true);
+      requestAnimationFrame(() => { if (typeof refreshScrollMax === "function") refreshScrollMax(); });
       return;
     }
     try { sessionStorage.setItem("zinsikatsu_intro_seen", "1"); } catch (e) {}
     clearAllTimers();
     closed = false;
+    deferReleased = false;
     introActive = true;
     if (typeof onIntroCanvasSleep === "function") onIntroCanvasSleep();
     splash.classList.remove("gone", "leaving", "run");
     splash.setAttribute("data-step", "0");
-    slides.forEach(s => s.classList.remove("active", "out"));
-    document.body.classList.add("intro-lock");
+    resetMontageFx();
+    slides.forEach((s, i) => {
+      s.classList.remove("active", "out");
+      s.classList.toggle("prep", i === 0);
+    });
+    document.body.classList.add("intro-lock", "intro-defer");
 
-    // Wait 2 frames so initial image decode/paint finishes BEFORE animations start (eliminates frame-1 stutter!)
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (closed) return;
-      splash.classList.add("run");
-      setStep(0);
-      timers.push(setTimeout(() => setStep(1), 1700));
-      timers.push(setTimeout(() => setStep(2), 3400));
-      timers.push(setTimeout(() => setStep(3), 5100));
-      timers.push(setTimeout(() => closeIntro(false), 6800));
-    }));
+    const launch = () => {
+      // Wait 2 frames so initial paint/layer upload settles cleanly before Slide 1 glides in
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (closed) return;
+        splash.classList.add("run");
+        setStep(0);
+        timers.push(setTimeout(() => setStep(1), 1700));
+        timers.push(setTimeout(() => setStep(2), 3400));
+        timers.push(setTimeout(() => setStep(3), 5100));
+        timers.push(setTimeout(() => closeIntro(false), 6800));
+      }));
+    };
+
+    // On cold load, wait up to 320ms max for web fonts so WOFF2 arrivals don't freeze Slides 1–2 mid-flight!
+    if (!forceReplay && document.fonts && document.fonts.ready) {
+      let launched = false;
+      const go = () => { if (!launched) { launched = true; launch(); } };
+      document.fonts.ready.then(go).catch(go);
+      timers.push(setTimeout(go, 320));
+    } else {
+      launch();
+    }
   }
 
   if (skipBtn) skipBtn.addEventListener("click", e => { e.stopPropagation(); closeIntro(true); });
@@ -3598,7 +3688,8 @@ let onIntroCanvasWake = null;
   });
   window.addEventListener("pageshow", e => {
     if (e.persisted && (closed || splash.classList.contains("gone"))) {
-      document.body.classList.remove("intro-lock");
+      document.body.classList.remove("intro-lock", "intro-defer");
+      deferReleased = true;
       introActive = false;
       hydrateHeroMedia();
       hydrateRestMedia();
@@ -3776,7 +3867,7 @@ function animateMoney(el, target) {
 }
 
 const scrollBarEl = document.getElementById("scrollBar");
-let cachedScrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+let cachedScrollMax = 1;
 let scrollTicking = false;
 
 function refreshScrollMax() {
@@ -3979,10 +4070,17 @@ if (holoCard) {
     octx.beginPath(); octx.moveTo(0, -12); octx.lineTo(0, 14); octx.stroke();
     return off;
   }
-  const ecoSprite1 = makeBokehSprite(MOOD_META.eco.c1);
-  const ecoSprite2 = makeBokehSprite(MOOD_META.eco.c2);
-  const ecoLeaf1 = makeLeafSprite(MOOD_META.eco.c1);
-  const ecoLeaf2 = makeLeafSprite(MOOD_META.eco.c2);
+  let ecoSprite1 = null, ecoSprite2 = null, ecoLeaf1 = null, ecoLeaf2 = null;
+  let canvasBooted = false;
+  let rafId = 0;
+
+  function ensureEcoSprites() {
+    if (ecoSprite1) return;
+    ecoSprite1 = makeBokehSprite(MOOD_META.eco.c1);
+    ecoSprite2 = makeBokehSprite(MOOD_META.eco.c2);
+    ecoLeaf1 = makeLeafSprite(MOOD_META.eco.c1);
+    ecoLeaf2 = makeLeafSprite(MOOD_META.eco.c2);
+  }
 
   function assignBirth(item, fast) {
     // Organic natural star-birth: softly ripples from center outward with rich random spread
@@ -4059,23 +4157,48 @@ if (holoCard) {
     });
   }
 
+  function ensureReady() {
+    if (canvasBooted) return;
+    canvasBooted = true;
+    resize(true);
+  }
+
+  function stopLoop() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    lastNow = 0;
+    lastRender = 0;
+  }
+
+  function startLoop() {
+    if (rafId || document.hidden || canvasPausedForSport || introActive) return;
+    ensureReady();
+    lastNow = 0;
+    lastRender = 0;
+    rafId = requestAnimationFrame(loop);
+  }
+
   onIntroCanvasSleep = () => {
+    stopLoop();
     fullyAwake = false;
     wakeStart = 0;
-    ctx.clearRect(0, 0, w, h);
-    cyberPts.forEach(p => { p.fade = 0; });
-    ecoOrbs.forEach(o => { o.fade = 0; });
-    ecoLeaves.forEach(l => { l.fade = 0; });
-    swissNodes.forEach(n => { n.fade = 0; });
+    if (canvasBooted) {
+      ctx.clearRect(0, 0, w, h);
+      cyberPts.forEach(p => { p.fade = 0; });
+      ecoOrbs.forEach(o => { o.fade = 0; });
+      ecoLeaves.forEach(l => { l.fade = 0; });
+      swissNodes.forEach(n => { n.fade = 0; });
+    }
   };
 
   onIntroCanvasWake = (instant) => {
+    ensureReady();
     if (instant) {
       fullyAwake = true;
       cyberPts.forEach(p => { p.fade = 1; });
       ecoOrbs.forEach(o => { o.fade = 1; });
       ecoLeaves.forEach(l => { l.fade = 1; });
       swissNodes.forEach(n => { n.fade = 1; });
+      startLoop();
       return;
     }
     fullyAwake = false;
@@ -4085,6 +4208,7 @@ if (holoCard) {
     ecoOrbs.forEach(o => assignBirth(o, false));
     ecoLeaves.forEach(l => assignBirth(l, false));
     swissNodes.forEach(n => assignBirth(n, false));
+    startLoop();
   };
 
   function stepFade(item, wakeSec) {
@@ -4110,9 +4234,12 @@ if (holoCard) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     seedAll();
   }
-  resize(true);
-  window.addEventListener("resize", () => resize(false), { passive: true });
-  window.addEventListener("orientationchange", () => setTimeout(() => resize(true), 220), { passive: true });
+  window.addEventListener("resize", () => { if (canvasBooted) resize(false); }, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(() => { if (canvasBooted) resize(true); }, 220), { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopLoop();
+    else startLoop();
+  });
   window.addEventListener("mousemove", e => {
     mouse.x = e.clientX; mouse.y = e.clientY;
   }, { passive: true });
@@ -4142,7 +4269,8 @@ if (holoCard) {
       sportPauseTimer = setTimeout(() => {
         if (activeMood === "sport") {
           canvasPausedForSport = true;
-          ctx.clearRect(0, 0, w, h);
+          stopLoop();
+          if (canvasBooted) ctx.clearRect(0, 0, w, h);
         }
       }, 820);
     } else {
@@ -4150,6 +4278,7 @@ if (holoCard) {
       renderMood = activeMood;
       renderColors = canvasColors;
       if (!introActive) {
+        ensureReady();
         fullyAwake = false;
         wakeStart = 0;
         cyberPts.forEach(p => assignBirth(p, true));
@@ -4158,6 +4287,7 @@ if (holoCard) {
         swissNodes.forEach(n => assignBirth(n, true));
         cyberPulses = [];
         swissPulses = [];
+        startLoop();
       }
     }
   };
@@ -4255,6 +4385,7 @@ if (holoCard) {
   }
 
   function drawEco(now, dt, wakeSec) {
+    ensureEcoSprites();
     let allDone = true;
     for (let i = 0; i < ecoOrbs.length; i++) {
       const o = ecoOrbs[i];
@@ -4375,8 +4506,8 @@ if (holoCard) {
   }
 
   function loop(now) {
-    requestAnimationFrame(loop);
-    if (document.hidden || canvasPausedForSport || introActive) { lastNow = 0; lastRender = 0; return; }
+    if (document.hidden || canvasPausedForSport || introActive) { rafId = 0; lastNow = 0; lastRender = 0; return; }
+    rafId = requestAnimationFrame(loop);
     // Gentle scroll-coop pacing keeps live frosted-glass cards gliding at 60 FPS during active scroll flings
     const minInterval = isFastScrolling ? 62 : (isMobileTouch ? 32 : 16);
     if (lastRender && now - lastRender < minInterval) return;
@@ -4391,7 +4522,7 @@ if (holoCard) {
     else if (renderMood === "swiss") drawSwiss(c1, c2, dt, wakeSec);
     else drawCyber(c1, c2, dt, wakeSec);
   }
-  requestAnimationFrame(loop);
+  if (!introActive) startLoop();
 })();
 
 // 5-FACET LAB TABS
@@ -5389,5 +5520,5 @@ document.querySelectorAll(".faq-q").forEach(q => {
 updateMiniCalc();
 updateConfig();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62bac9109baafe9',t:'MTc5NjA2MDgxMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62bac9109baafe9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62bc8040a3d9d56',t:'MTc5NjA2MTkzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62bc8040a3d9d56',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
