@@ -179,6 +179,9 @@
   .sp-beam.gold {
     background: linear-gradient(90deg, transparent 0%, rgba(255, 176, 32, 0.5) 60%, #ffb020 100%);
   }
+  .sp-beam.hot {
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 42, 60, 0.72) 55%, #ffb020 84%, #ffffff 100%);
+  }
   @keyframes spRace {
     from { transform: translate3d(-260px, 0, 0); }
     to { transform: translate3d(calc(100vw + 320px), 0, 0); }
@@ -244,13 +247,24 @@
   .mood-wave {
     position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh;
     z-index: 1200; pointer-events: none; opacity: 0;
-    background: radial-gradient(circle at var(--wx, 50%) var(--wy, 50%), var(--accent) 0%, transparent 58%);
+    background: radial-gradient(circle at var(--wx, 50%) var(--wy, 50%), var(--accent) 0%, var(--accent-soft) 28%, transparent 62%);
+  }
+  .mood-wave::after {
+    content: ""; position: fixed; left: var(--wx, 50%); top: var(--wy, 50%);
+    width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax;
+    border-radius: 50%; border: 2px solid var(--accent-2);
+    opacity: 0; transform: scale(0.04);
   }
   .mood-wave.go { animation: moodWaveBlast 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .mood-wave.go::after { animation: moodRingBlast 0.76s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   @keyframes moodWaveBlast {
-    0% { opacity: 0.24; transform: scale(0.08); }
-    55% { opacity: 0.11; }
+    0% { opacity: 0.28; transform: scale(0.08); }
+    45% { opacity: 0.14; }
     100% { opacity: 0; transform: scale(2.4); }
+  }
+  @keyframes moodRingBlast {
+    0% { opacity: 0.72; transform: scale(0.04); }
+    100% { opacity: 0; transform: scale(1.15); }
   }
   .holo-card.morphing { animation: cardMorph 0.52s var(--ease); }
   @keyframes cardMorph {
@@ -258,38 +272,103 @@
     100% { transform: scale(1); opacity: 1; }
   }
 
-  /* MOOD 1 — CYBER: Neon Depth & Holographic Glass */
+  /* =========================================================
+     MOOD 1 — CYBER: Holographic Sci-Fi Reactor & Neon Glass
+     ========================================================= */
   html[data-mood="cyber"] .hero h1 {
-    text-shadow: 0 0 38px rgba(6, 229, 255, 0.18);
+    text-shadow: 0 0 40px rgba(6, 229, 255, 0.22);
+  }
+  html[data-mood="cyber"] .est-num,
+  html[data-mood="cyber"] .mc-total,
+  html[data-mood="cyber"] .cmp-card.win .cmp-price {
+    text-shadow: 0 0 22px rgba(6, 229, 255, 0.28);
+  }
+  html[data-mood="cyber"] .step-num {
+    box-shadow: 0 0 18px rgba(6, 229, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  html[data-mood="cyber"] .avatar-shell::before {
+    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: repeating-linear-gradient(180deg, rgba(6, 229, 255, 0.06) 0 1px, transparent 1px 4px);
+    opacity: 0.65;
+  }
+  html[data-mood="cyber"] .lab-tab.active,
+  html[data-mood="cyber"] .mc-niche-btn.active {
+    box-shadow: 0 0 18px rgba(6, 229, 255, 0.28);
   }
 
-  /* MOOD 2 — SPORT: Italic Racing Speed, Red Tachometer, Zero-Lag GPU Carbon */
+  /* =========================================================
+     MOOD 2 — SPORT: F1 Carbon Fiber, Pit-Lane Telemetry & RPM Turbo
+     ========================================================= */
   html[data-mood="sport"] .hero h1,
   html[data-mood="sport"] .sec h2 {
     font-style: italic; text-transform: uppercase; letter-spacing: -0.025em;
   }
   html[data-mood="sport"] .btn-main,
   html[data-mood="sport"] .btn-sec {
-    border-radius: 6px;
-    text-transform: uppercase; letter-spacing: 0.04em; font-weight: 900;
+    border-radius: 5px;
+    text-transform: uppercase; letter-spacing: 0.05em; font-weight: 900;
+  }
+  html[data-mood="sport"] .btn-main {
+    background: linear-gradient(115deg, #ff2a3c 0%, #ff5e1a 56%, #ffb020 100%);
+    box-shadow: 0 10px 30px -4px rgba(255, 42, 60, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  html[data-mood="sport"] .eyebrow {
+    border-radius: 5px;
+    border-left: 3px solid var(--accent);
+    background: linear-gradient(90deg, rgba(255, 42, 60, 0.16), rgba(16, 19, 28, 0.92) 60%);
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  html[data-mood="sport"] .orbit-1 {
+    animation-duration: 8s;
+    border-style: dashed; border-width: 2px; border-color: rgba(255, 176, 32, 0.55);
   }
   html[data-mood="sport"] .orbit-2 {
-    animation-duration: 2.6s; border-width: 3px;
+    animation-duration: 2.2s; border-width: 3px;
+    border-top-color: #ff2a3c; border-right-color: #ffb020;
+  }
+  html[data-mood="sport"] .avatar-shell {
+    border-radius: 22px;
+    box-shadow: 0 0 0 2px rgba(255, 42, 60, 0.65), 0 0 44px rgba(255, 42, 60, 0.36);
   }
   html[data-mood="sport"] .avatar-pic {
-    border-radius: 26px;
+    border-radius: 20px;
     box-shadow: 0 0 42px rgba(255, 42, 60, 0.38);
   }
+  html[data-mood="sport"] .step-num,
+  html[data-mood="sport"] .cmp-badge,
+  html[data-mood="sport"] .sec-kicker,
+  html[data-mood="sport"] .preset-pop {
+    border-radius: 4px;
+    transform: skewX(-9deg);
+  }
   html[data-mood="sport"] .step-card,
-  html[data-mood="sport"] .hud-cell {
+  html[data-mood="sport"] .hud-cell,
+  html[data-mood="sport"] .g-pill {
+    border-radius: 8px;
     border-left: 3px solid var(--accent);
   }
   html[data-mood="sport"] .bento-card,
   html[data-mood="sport"] .cmp-card,
-  html[data-mood="sport"] .panel {
-    border-top: 2px solid rgba(255, 42, 60, 0.35);
+  html[data-mood="sport"] .panel,
+  html[data-mood="sport"] .lab-shell {
+    border-top: 2.5px solid rgba(255, 42, 60, 0.62);
   }
-  /* Eliminate heavy 18px backdrop-filter re-blur on opaque dark carbon cards during scroll */
+  html[data-mood="sport"] .est-num,
+  html[data-mood="sport"] .mc-total,
+  html[data-mood="sport"] .cmp-price {
+    font-family: var(--font-display); font-style: italic; font-weight: 900;
+    text-shadow: 0 0 24px rgba(255, 42, 60, 0.36);
+  }
+  html[data-mood="sport"] .lab-tab,
+  html[data-mood="sport"] .preset-btn,
+  html[data-mood="sport"] .scope-item {
+    border-radius: 7px;
+  }
+  html[data-mood="sport"] .lab-tab.active {
+    background: linear-gradient(110deg, #ff2a3c, #ff6b1a);
+    color: #fff; border-color: transparent;
+  }
+  /* F1 Carbon Fiber diagonal weave + zero heavy blur on opaque carbon cards */
   html[data-mood="sport"] .holo-card,
   html[data-mood="sport"] .step-card,
   html[data-mood="sport"] .lab-shell,
@@ -299,10 +378,15 @@
   html[data-mood="sport"] .final-cta,
   html[data-mood="sport"] .panel {
     backdrop-filter: none; -webkit-backdrop-filter: none;
-    background: rgba(16, 19, 28, 0.94);
+    background-color: rgba(15, 18, 26, 0.96);
+    background-image:
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 7px),
+      repeating-linear-gradient(45deg, rgba(255, 42, 60, 0.026) 0 1px, transparent 1px 11px);
   }
 
-  /* MOOD 3 — ECO: Editorial Serif, Organic Pebble Avatar, Pill Buttons */
+  /* =========================================================
+     MOOD 3 — ECO: Haute-Couture Kinfolk Botanical Luxury Atelier
+     ========================================================= */
   html[data-mood="eco"] .hero h1 {
     font-weight: 700; letter-spacing: -0.015em;
   }
@@ -310,23 +394,51 @@
     font-style: italic;
   }
   html[data-mood="eco"] .btn-main,
-  html[data-mood="eco"] .btn-sec {
+  html[data-mood="eco"] .btn-sec,
+  html[data-mood="eco"] .lab-tab,
+  html[data-mood="eco"] .mc-niche-btn,
+  html[data-mood="eco"] .g-pill,
+  html[data-mood="eco"] .step-num,
+  html[data-mood="eco"] .sec-kicker,
+  html[data-mood="eco"] .eyebrow,
+  html[data-mood="eco"] .cmp-badge {
     border-radius: 999px;
   }
+  html[data-mood="eco"] .btn-main {
+    background: linear-gradient(135deg, #1f5c4d 0%, #2c6e5c 55%, #b86241 100%);
+    box-shadow: 0 14px 30px -6px rgba(44, 88, 76, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  html[data-mood="eco"] .est-num,
+  html[data-mood="eco"] .mc-total,
+  html[data-mood="eco"] .cmp-price,
+  html[data-mood="eco"] .loss-num,
+  html[data-mood="eco"] .step-num,
+  html[data-mood="eco"] .g-pill b {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic; font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  html[data-mood="eco"] .step-num { font-size: 18px; width: 38px; height: 38px; }
+  html[data-mood="eco"] .g-pill b { font-size: 20px; }
   html[data-mood="eco"] .orbit-1 {
-    border-style: solid; border-width: 1px; opacity: 0.35;
+    border-style: solid; border-width: 1px; opacity: 0.4;
+    border-color: rgba(44, 88, 76, 0.5);
     border-radius: 47% 53% 57% 43% / 44% 50% 50% 56%;
     animation: ecoBreathe 9s ease-in-out infinite alternate;
   }
   html[data-mood="eco"] .orbit-2 {
-    border-width: 1.5px; opacity: 0.5;
+    border-width: 1.5px; opacity: 0.55;
+    border-color: rgba(201, 109, 75, 0.65);
     border-radius: 54% 46% 48% 52% / 52% 45% 55% 48%;
     animation: ecoBreathe 7s ease-in-out infinite alternate-reverse;
   }
+  html[data-mood="eco"] .avatar-shell,
   html[data-mood="eco"] .avatar-pic {
     border-radius: 47% 53% 57% 43% / 44% 50% 50% 56%;
     animation: ecoBreathe 9s ease-in-out infinite alternate;
-    border-width: 2px;
+  }
+  html[data-mood="eco"] .avatar-shell {
+    box-shadow: 0 0 0 2px rgba(44, 88, 76, 0.24), 0 18px 42px rgba(44, 88, 76, 0.16);
   }
   @keyframes ecoBreathe {
     0% { transform: rotate(-3deg) scale(0.985, 1.015); }
@@ -335,32 +447,77 @@
   html[data-mood="eco"] .holo-card,
   html[data-mood="eco"] .panel,
   html[data-mood="eco"] .bento-card,
-  html[data-mood="eco"] .cmp-card {
-    box-shadow: 0 20px 44px rgba(44, 88, 76, 0.11);
+  html[data-mood="eco"] .cmp-card,
+  html[data-mood="eco"] .step-card,
+  html[data-mood="eco"] .lab-shell,
+  html[data-mood="eco"] .loss-card,
+  html[data-mood="eco"] .final-cta {
+    border-radius: 26px;
+    background: linear-gradient(170deg, rgba(255, 253, 248, 0.90), rgba(246, 240, 228, 0.84));
+    border: 1px solid rgba(44, 88, 76, 0.14);
+    box-shadow: 0 20px 44px rgba(44, 88, 76, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+  html[data-mood="eco"] .mood-hint-bar {
+    border-radius: 24px;
+    background: rgba(255, 252, 245, 0.9);
   }
 
-  /* MOOD 4 — SWISS: Brutalist Precision, Hard Shadows, Blueprint Square Frame */
+  /* =========================================================
+     MOOD 4 — SWISS: Dieter Rams / Bauhaus CAD Blueprint Precision
+     ========================================================= */
   html[data-mood="swiss"] .hero h1,
   html[data-mood="swiss"] .sec h2 {
     letter-spacing: -0.04em;
   }
+  html[data-mood="swiss"] .sec-kicker,
+  html[data-mood="swiss"] .step-num,
+  html[data-mood="swiss"] .g-pill b,
+  html[data-mood="swiss"] .est-num,
+  html[data-mood="swiss"] .mc-total,
+  html[data-mood="swiss"] .loss-num,
+  html[data-mood="swiss"] .cmp-badge {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
   html[data-mood="swiss"] .btn-main {
-    border-radius: 6px;
+    border-radius: 4px;
     border: 1.5px solid #0f172a;
     box-shadow: 4px 4px 0 #0f172a;
   }
   html[data-mood="swiss"] .btn-main:hover {
-    transform: translate(2px, 2px);
+    transform: translate3d(2px, 2px, 0);
     box-shadow: 2px 2px 0 #0f172a;
   }
-  html[data-mood="swiss"] .btn-sec {
-    border-radius: 6px;
-    border: 1.5px solid #0f172a;
-    box-shadow: 4px 4px 0 rgba(22, 82, 240, 0.22);
+  html[data-mood="swiss"] .btn-main:active {
+    transform: translate3d(4px, 4px, 0);
+    box-shadow: 0 0 0 #0f172a;
+  }
+  html[data-mood="swiss"] .btn-sec,
+  html[data-mood="swiss"] .lab-tab,
+  html[data-mood="swiss"] .preset-btn,
+  html[data-mood="swiss"] .scope-item {
+    border-radius: 4px;
+    border: 1.5px solid rgba(15, 23, 42, 0.32);
+    box-shadow: 3px 3px 0 rgba(22, 82, 240, 0.16);
   }
   html[data-mood="swiss"] .btn-sec:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 rgba(22, 82, 240, 0.22);
+    transform: translate3d(2px, 2px, 0);
+    box-shadow: 1px 1px 0 rgba(22, 82, 240, 0.25);
+  }
+  html[data-mood="swiss"] .lab-tab.active,
+  html[data-mood="swiss"] .preset-btn.active {
+    border-color: #0f172a;
+    box-shadow: 3px 3px 0 #0f172a;
+  }
+  html[data-mood="swiss"] .eyebrow,
+  html[data-mood="swiss"] .g-pill,
+  html[data-mood="swiss"] .mood-hint-bar,
+  html[data-mood="swiss"] .step-num,
+  html[data-mood="swiss"] .sec-kicker,
+  html[data-mood="swiss"] .cmp-badge,
+  html[data-mood="swiss"] .faq-item {
+    border-radius: 4px;
+    border-color: rgba(15, 23, 42, 0.28);
   }
   html[data-mood="swiss"] .holo-card,
   html[data-mood="swiss"] .bento-card,
@@ -368,37 +525,69 @@
   html[data-mood="swiss"] .cmp-card,
   html[data-mood="swiss"] .panel,
   html[data-mood="swiss"] .lab-shell,
-  html[data-mood="swiss"] .loss-card {
-    border-radius: 10px;
-    border: 1.5px solid rgba(15, 23, 42, 0.22);
+  html[data-mood="swiss"] .loss-card,
+  html[data-mood="swiss"] .final-cta {
+    border-radius: 6px;
+    border: 1.5px solid rgba(15, 23, 42, 0.28);
     box-shadow: 5px 5px 0 rgba(22, 82, 240, 0.18);
   }
+  /* Technical CAD Ruler Tick Strip along top of Hero Card, Lab & Configurator */
+  html[data-mood="swiss"] .holo-card,
+  html[data-mood="swiss"] .lab-shell,
+  html[data-mood="swiss"] .panel {
+    background-image: repeating-linear-gradient(90deg, rgba(22, 82, 240, 0.34) 0 1px, transparent 1px 12px);
+    background-size: 100% 7px;
+    background-repeat: no-repeat;
+    background-position: top left;
+  }
   html[data-mood="swiss"] .orbit-1 {
-    border-radius: 16px; border-style: dashed; border-width: 1.5px;
-    animation: none; inset: -10px;
+    border-radius: 8px; border-style: dashed; border-width: 1.5px;
+    border-color: rgba(22, 82, 240, 0.55);
+    inset: -12px;
+    animation: swissCadPulse 4.6s ease-in-out infinite alternate;
   }
   html[data-mood="swiss"] .orbit-2 {
-    border-radius: 12px; border: 1.5px solid var(--accent);
-    animation: none; inset: -3px; opacity: 0.45;
+    border-radius: 6px; border: 1.5px solid #0f172a;
+    inset: -4px; opacity: 0.45;
+    animation: swissCadPulse 4.6s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes swissCadPulse {
+    0% { transform: scale(0.985); opacity: 0.42; }
+    100% { transform: scale(1.022); opacity: 0.72; }
+  }
+  html[data-mood="swiss"] .avatar-shell {
+    border-radius: 6px;
+    border: 2px solid #0f172a;
+    box-shadow: 6px 6px 0 rgba(22, 82, 240, 0.32);
   }
   html[data-mood="swiss"] .avatar-pic {
-    border-radius: 10px; border-width: 2px;
-    box-shadow: 5px 5px 0 rgba(22, 82, 240, 0.28);
+    border-radius: 4px; border-width: 0;
   }
 
   .wrap { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-  /* Live Mood Switcher Buttons */
+  /* Live Mood Switcher Buttons (4-Color Studio Control Deck) */
   .mood-btn {
-    border: none; background: transparent; color: var(--muted);
-    padding: 6px 11px; border-radius: 999px; cursor: pointer;
-    font-size: 12px; font-weight: 700; white-space: nowrap;
-    transition: all 0.25s var(--ease);
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    padding: 7px 13px; border-radius: 999px; cursor: pointer;
+    font-size: 12.5px; font-weight: 800; white-space: nowrap;
+    transition: transform 0.18s var(--ease), color 0.22s, background 0.22s, border-color 0.22s, box-shadow 0.22s;
   }
-  .mood-btn:hover { color: var(--text); }
+  .mood-btn:hover { color: var(--text); transform: translateY(-1px); }
+  .mood-btn[data-set-mood="cyber"]:hover { border-color: rgba(6, 229, 255, 0.45); }
+  .mood-btn[data-set-mood="sport"]:hover { border-color: rgba(255, 42, 60, 0.55); }
+  .mood-btn[data-set-mood="eco"]:hover   { border-color: rgba(44, 88, 76, 0.45); }
+  .mood-btn[data-set-mood="swiss"]:hover { border-color: rgba(22, 82, 240, 0.45); }
   .mood-btn.active {
     background: var(--accent); color: var(--btn-text);
-    box-shadow: 0 4px 14px var(--accent-soft);
+    box-shadow: 0 6px 18px var(--accent-soft);
+  }
+  .mood-btn[data-set-mood="sport"].active {
+    border-radius: 5px; background: linear-gradient(110deg, #ff2a3c, #ff701a); color: #fff;
+    box-shadow: 0 6px 20px rgba(255, 42, 60, 0.44);
+  }
+  .mood-btn[data-set-mood="swiss"].active {
+    border-radius: 4px; border-color: #0f172a; box-shadow: 3px 3px 0 #0f172a;
   }
 
   .nav-cta {
@@ -2458,6 +2647,9 @@
   <div class="sp-lane" style="--y:77%"><i class="sp-beam" style="--w:160px;--h:2px;--d:3.2s;--dl:-0.3s"></i></div>
   <div class="sp-lane" style="--y:85%"><i class="sp-beam gold" style="--w:145px;--h:2px;--d:2.9s;--dl:-1.5s"></i></div>
   <div class="sp-lane" style="--y:92%"><i class="sp-beam" style="--w:200px;--h:2px;--d:2.4s;--dl:-2.2s"></i></div>
+  <div class="sp-lane" style="--y:19%"><i class="sp-beam hot" style="--w:260px;--h:2px;--d:1.7s;--dl:-0.5s"></i></div>
+  <div class="sp-lane" style="--y:49%"><i class="sp-beam hot" style="--w:290px;--h:2.5px;--d:1.55s;--dl:-1.2s"></i></div>
+  <div class="sp-lane" style="--y:73%"><i class="sp-beam hot" style="--w:240px;--h:2px;--d:1.85s;--dl:-0.9s"></i></div>
 </div>
 <canvas id="bgCanvas"></canvas>
 <div class="ambient-glow" aria-hidden="true">
@@ -2499,7 +2691,7 @@
       <div class="holo-card" id="holoCard">
         <span class="holo-rim" aria-hidden="true"><i></i></span>
         <div class="hud-top">
-          <span>ZINSIKATSU.RU // ВЕБ-РАЗРАБОТКА</span>
+          <span id="hudBrand">NEURAL CORE // 60 FPS</span>
           <span id="moodTag">СТИЛЬ: ТЁМНЫЙ НЕОН</span>
         </div>
         <div class="ring-wrap">
@@ -3491,27 +3683,30 @@ function playSfx(kind, sub) {
 
     if (kind === "mood") {
       if (sub === "sport") {
-        // Punchy carbon turbo-whoosh + tight sub-thump
-        playNoise(ctx, t, 0.17, 0.055, 360, 1900, 1.4);
-        playTone(ctx, 130, t, 0.14, 0.075, "sine", 420, 46);
-        playTone(ctx, 260, t + 0.02, 0.08, 0.025, "triangle", 900, 110);
+        // Punchy F1 carbon turbo-spool + crisp exhaust downshift thump
+        playNoise(ctx, t, 0.19, 0.06, 320, 2400, 1.3);
+        playTone(ctx, 145, t, 0.14, 0.08, "sine", 460, 44);
+        playTone(ctx, 290, t + 0.025, 0.09, 0.03, "triangle", 1100, 120);
+        playTone(ctx, 580, t + 0.06, 0.07, 0.018, "sawtooth", 1400, 280);
       } else if (sub === "eco") {
-        // Warm organic wooden marimba / kalimba duet
-        playTone(ctx, 392.0, t, 0.24, 0.048, "sine", 1400);
-        playTone(ctx, 587.33, t + 0.045, 0.26, 0.036, "sine", 1600);
-        playTone(ctx, 1174.66, t + 0.045, 0.11, 0.012, "sine", 2000);
+        // Warm organic wooden marimba chord + sunlit wind chime
+        playTone(ctx, 392.0, t, 0.28, 0.048, "sine", 1400);
+        playTone(ctx, 493.88, t + 0.04, 0.28, 0.038, "sine", 1600);
+        playTone(ctx, 587.33, t + 0.085, 0.30, 0.036, "sine", 1800);
+        playTone(ctx, 1174.66, t + 0.085, 0.16, 0.014, "sine", 2200);
       } else if (sub === "swiss") {
-        // Crisp Swiss watch mechanical double-detent + clean crystal ping
-        playNoise(ctx, t, 0.016, 0.05, 3600, 2400, 3.2);
-        playNoise(ctx, t + 0.038, 0.018, 0.06, 4200, 2800, 3.5);
-        playTone(ctx, 880, t + 0.038, 0.12, 0.026, "sine", 2600);
+        // Crisp Swiss mechanical watch triple-detent + crystal harmonic ping
+        playNoise(ctx, t, 0.015, 0.05, 3600, 2400, 3.2);
+        playNoise(ctx, t + 0.034, 0.015, 0.055, 4100, 2700, 3.4);
+        playNoise(ctx, t + 0.068, 0.018, 0.062, 4600, 3000, 3.6);
+        playTone(ctx, 987.77, t + 0.068, 0.14, 0.028, "sine", 2800);
       } else {
-        // Cyber: sleek glassy futuristic fifth shimmer with filter sweep
-        const notes = [261.63, 392.0, 523.25];
+        // Cyber: sleek holographic futuristic Major-9 shimmer with glass sweep
+        const notes = [261.63, 392.0, 523.25, 659.25];
         notes.forEach((f, idx) => {
-          playTone(ctx, f, t + idx * 0.022, 0.24, 0.028, "triangle", 2400, f * 1.012);
+          playTone(ctx, f, t + idx * 0.024, 0.26, 0.028, "triangle", 2600, f * 1.015);
         });
-        playNoise(ctx, t, 0.12, 0.022, 1200, 3200, 2.0);
+        playNoise(ctx, t, 0.14, 0.024, 1100, 3600, 2.0);
       }
     } else if (kind === "chime") {
       // Silky modern Major-9th notification arpeggio (Telegram / iOS feel)
@@ -3619,43 +3814,50 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
 }
 
-// LIVE WHOLE-SITE MOOD SWITCHER (4 Distinct Personalities + Wave Ripple + Canvas Morph)
+// LIVE WHOLE-SITE MOOD SWITCHER (4 Complete Flagship Worlds + Chromatic Wave + Full Lab Sync)
 const MOOD_META = {
   cyber: {
+    hud: "NEURAL CORE // 60 FPS",
     label: "СТИЛЬ: ТЁМНЫЙ НЕОН",
-    toast: "⚡ Стиль «Кибер» — неоновая нейросеть и голографическое стекло",
+    toast: "⚡ Кибер — голографический реактор, живые нейроимпульсы и стекло",
     c1: "6,229,255", c2: "255,159,28", calcNiche: null
   },
   sport: {
+    hud: "F1 TELEMETRY // TURBO",
     label: "СТИЛЬ: АВТО СПОРТ",
-    toast: "🔥 Стиль «Спорт» — скоростной карбон, курсив и световые треки",
+    toast: "🔥 Спорт — карбон F1, тахометр-турбо, пит-лейн акценты и форсаж",
     c1: "255,42,60", c2: "255,176,32", calcNiche: "auto"
   },
   eco: {
+    hud: "BOTANICAL ATELIER // ECO",
     label: "СТИЛЬ: СВЕТЛЫЙ УЮТ",
-    toast: "🌿 Стиль «Эко» — тёплая антиква, плавные формы и солнечное боке",
+    toast: "🌿 Эко — дизайнерская антиква, шёлковая бумага, листья и тёплое боке",
     c1: "44,88,76", c2: "201,109,75", calcNiche: "furniture"
   },
   swiss: {
+    hud: "CAD GRID 28PX // ISO-90°",
     label: "СТИЛЬ: ЧЁТКИЙ ИНЖЕНЕР",
-    toast: "📐 Стиль «Инженер» — швейцарская сетка, чертежи и схемы 90°",
+    toast: "📐 Инженер — швейцарская CAD-сетка, линейки, 90°-сигналы и тактильные кнопки",
     c1: "22,82,240", c2: "245,158,11", calcNiche: "repair"
   }
 };
 let activeMood = "cyber";
 let canvasColors = { c1: MOOD_META.cyber.c1, c2: MOOD_META.cyber.c2 };
 let onMoodCanvasMorph = null;
+let syncBotNiche = null;
 
 function setMood(mood, notify, evt) {
   if (!MOOD_META[mood]) return;
   const meta = MOOD_META[mood];
   activeMood = mood;
   document.documentElement.setAttribute("data-mood", mood);
+  const hudBrand = document.getElementById("hudBrand");
+  if (hudBrand) hudBrand.textContent = meta.hud;
   const moodTag = document.getElementById("moodTag");
   if (moodTag) moodTag.textContent = meta.label;
   canvasColors = { c1: meta.c1, c2: meta.c2 };
 
-  // Expanding radial shockwave pulse + brief morph pulse (double-rAF avoids synchronous reflow!)
+  // Expanding double-ring chromatic warp pulse + brief card morph (double-rAF avoids synchronous reflow!)
   const wave = document.getElementById("moodWave");
   const hc = document.getElementById("holoCard");
   if (wave) {
@@ -3675,12 +3877,15 @@ function setMood(mood, notify, evt) {
     btn.classList.toggle("active", btn.dataset.setMood === mood);
   });
 
-  // Sync Facet 2 calculator niche automatically when matching style picked
+  // Sync BOTH Facet 2 Calculator AND Facet 5 Telegram Bot automatically when matching style picked!
   if (meta.calcNiche && typeof renderCalcNiche === "function") {
     document.querySelectorAll("#mcNicheRow .mc-niche-btn").forEach(b => {
       b.classList.toggle("active", b.dataset.calcNiche === meta.calcNiche);
     });
     renderCalcNiche(meta.calcNiche);
+  }
+  if (meta.calcNiche && typeof syncBotNiche === "function") {
+    syncBotNiche(meta.calcNiche);
   }
 
   if (typeof onMoodCanvasMorph === "function") onMoodCanvasMorph(mood);
@@ -3734,7 +3939,7 @@ if (holoCard) {
   const ctx = canvas.getContext("2d", { alpha: true });
   if (!ctx) return;
   let w = 0, h = 0;
-  let cyberPts = [], ecoOrbs = [], swissNodes = [];
+  let cyberPts = [], cyberPulses = [], ecoOrbs = [], ecoLeaves = [], swissNodes = [], swissPulses = [];
   const isMobileTouch = (window.matchMedia && window.matchMedia("(max-width: 900px), (hover: none) and (pointer: coarse)").matches);
   const mouse = { x: -999, y: -999 };
   let lastNow = 0;
@@ -3742,7 +3947,7 @@ if (holoCard) {
   let wakeStart = 0;
   let fullyAwake = !introActive;
 
-  // Pre-rendered offscreen bokeh sprites (0 per-frame gradient allocations!)
+  // Pre-rendered offscreen bokeh & botanical leaf sprites (0 per-frame gradient allocations!)
   function makeBokehSprite(rgb) {
     const off = document.createElement("canvas");
     off.width = 96; off.height = 96;
@@ -3758,8 +3963,26 @@ if (holoCard) {
     octx.beginPath(); octx.arc(48, 48, 20, 0, Math.PI * 2); octx.stroke();
     return off;
   }
+  function makeLeafSprite(rgb) {
+    const off = document.createElement("canvas");
+    off.width = 48; off.height = 48;
+    const octx = off.getContext("2d");
+    octx.translate(24, 24);
+    octx.fillStyle = `rgba(${rgb}, 0.22)`;
+    octx.strokeStyle = `rgba(${rgb}, 0.36)`;
+    octx.lineWidth = 1.2;
+    octx.beginPath();
+    octx.moveTo(0, -16);
+    octx.quadraticCurveTo(13, -4, 0, 16);
+    octx.quadraticCurveTo(-13, -4, 0, -16);
+    octx.fill(); octx.stroke();
+    octx.beginPath(); octx.moveTo(0, -12); octx.lineTo(0, 14); octx.stroke();
+    return off;
+  }
   const ecoSprite1 = makeBokehSprite(MOOD_META.eco.c1);
   const ecoSprite2 = makeBokehSprite(MOOD_META.eco.c2);
+  const ecoLeaf1 = makeLeafSprite(MOOD_META.eco.c1);
+  const ecoLeaf2 = makeLeafSprite(MOOD_META.eco.c2);
 
   function assignBirth(item, fast) {
     // Organic natural star-birth: softly ripples from center outward with rich random spread
@@ -3789,8 +4012,8 @@ if (holoCard) {
       assignBirth(p);
       return p;
     });
-    // 2. Eco: Floating Sunlit Botanical Bokeh Orbs
-    ecoOrbs = Array.from({ length: mobile ? 12 : 30 }, () => {
+    // 2. Eco: Floating Sunlit Botanical Bokeh Orbs + Drifting Translucent Leaves
+    ecoOrbs = Array.from({ length: mobile ? 12 : 28 }, () => {
       const o = {
         x: Math.random() * w, y: Math.random() * h,
         r: 14 + Math.random() * 34,
@@ -3803,11 +4026,27 @@ if (holoCard) {
       assignBirth(o);
       return o;
     });
-    // 4. Swiss: Orthogonal 90° Engineering Blueprint Circuit Nodes
+    ecoLeaves = Array.from({ length: mobile ? 7 : 16 }, () => {
+      const lf = {
+        x: Math.random() * w, y: Math.random() * h,
+        sz: 16 + Math.random() * 14,
+        vy: -(0.32 + Math.random() * 0.44),
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.014,
+        alt: Math.random() > 0.62,
+        bornDelay: 0, bornDur: 1, fade: 1
+      };
+      assignBirth(lf);
+      return lf;
+    });
+    cyberPulses = [];
+    swissPulses = [];
+    // 4. Swiss: Calm Orthogonal 90° Engineering Blueprint Circuit Nodes (precision slow glide!)
     const grid = 28;
     swissNodes = Array.from({ length: mobile ? 14 : 38 }, () => {
       const horiz = Math.random() > 0.5;
-      const spd = (Math.random() > 0.5 ? 1 : -1) * (0.65 + Math.random() * 0.75);
+      const spd = (Math.random() > 0.5 ? 1 : -1) * (0.18 + Math.random() * 0.22);
       const n = {
         x: Math.round((Math.random() * w) / grid) * grid,
         y: Math.round((Math.random() * h) / grid) * grid,
@@ -3826,6 +4065,7 @@ if (holoCard) {
     ctx.clearRect(0, 0, w, h);
     cyberPts.forEach(p => { p.fade = 0; });
     ecoOrbs.forEach(o => { o.fade = 0; });
+    ecoLeaves.forEach(l => { l.fade = 0; });
     swissNodes.forEach(n => { n.fade = 0; });
   };
 
@@ -3834,6 +4074,7 @@ if (holoCard) {
       fullyAwake = true;
       cyberPts.forEach(p => { p.fade = 1; });
       ecoOrbs.forEach(o => { o.fade = 1; });
+      ecoLeaves.forEach(l => { l.fade = 1; });
       swissNodes.forEach(n => { n.fade = 1; });
       return;
     }
@@ -3842,6 +4083,7 @@ if (holoCard) {
     ctx.clearRect(0, 0, w, h);
     cyberPts.forEach(p => assignBirth(p, false));
     ecoOrbs.forEach(o => assignBirth(o, false));
+    ecoLeaves.forEach(l => assignBirth(l, false));
     swissNodes.forEach(n => assignBirth(n, false));
   };
 
@@ -3912,7 +4154,10 @@ if (holoCard) {
         wakeStart = 0;
         cyberPts.forEach(p => assignBirth(p, true));
         ecoOrbs.forEach(o => assignBirth(o, true));
+        ecoLeaves.forEach(l => assignBirth(l, true));
         swissNodes.forEach(n => assignBirth(n, true));
+        cyberPulses = [];
+        swissPulses = [];
       }
     }
   };
@@ -3950,8 +4195,12 @@ if (holoCard) {
         const d2 = dx * dx + dy * dy;
         if (d2 < 24025) {
           const strength = (1 - Math.sqrt(d2) / 155) * linkF;
-          if (strength > 0.58) segHi.push(p.x, p.y, q.x, q.y);
-          else if (strength > 0.28) segMid.push(p.x, p.y, q.x, q.y);
+          if (strength > 0.58) {
+            segHi.push(p.x, p.y, q.x, q.y);
+            if (cyberPulses.length < (isMobileTouch ? 5 : 14) && Math.random() < 0.008) {
+              cyberPulses.push({ a: p, b: q, t: 0, spd: 0.022 + Math.random() * 0.018, alt: Math.random() > 0.55 });
+            }
+          } else if (strength > 0.28) segMid.push(p.x, p.y, q.x, q.y);
           else segLow.push(p.x, p.y, q.x, q.y);
         }
       }
@@ -3984,6 +4233,24 @@ if (holoCard) {
       for (let k = 0; k < segMouse.length; k += 4) { ctx.moveTo(segMouse[k], segMouse[k+1]); ctx.lineTo(segMouse[k+2], segMouse[k+3]); }
       ctx.lineWidth = 1.3; ctx.strokeStyle = `rgba(${c2}, 0.34)`; ctx.stroke();
     }
+    // Live traveling neural data impulses zipping along connected constellation links
+    for (let i = cyberPulses.length - 1; i >= 0; i--) {
+      const pl = cyberPulses[i];
+      pl.t += pl.spd * dt;
+      if (pl.t >= 1) { cyberPulses.splice(i, 1); continue; }
+      const px = pl.a.x + (pl.b.x - pl.a.x) * pl.t;
+      const py = pl.a.y + (pl.b.y - pl.a.y) * pl.t;
+      const alpha = Math.sin(pl.t * Math.PI);
+      const col = pl.alt ? c2 : c1;
+      ctx.beginPath();
+      ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${col}, ${(0.28 * alpha).toFixed(3)})`;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(px, py, 1.7, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${(0.9 * alpha).toFixed(3)})`;
+      ctx.fill();
+    }
     if (allDone && !fullyAwake) fullyAwake = true;
   }
 
@@ -4002,12 +4269,32 @@ if (holoCard) {
       ctx.globalAlpha = f;
       ctx.drawImage(o.alt ? ecoSprite2 : ecoSprite1, o.x - rNow, o.y - rNow, rNow * 2, rNow * 2);
     }
+    // Floating translucent botanical leaves (pre-rendered offscreen sprites, 0 per-frame allocation!)
+    for (let i = 0; i < ecoLeaves.length; i++) {
+      const lf = ecoLeaves[i];
+      lf.y += lf.vy * dt;
+      lf.x += Math.sin(now * 0.001 + lf.phase) * 0.42 * dt;
+      lf.rot += lf.vrot * dt;
+      if (lf.y < -lf.sz * 2) { lf.y = h + lf.sz * 2; lf.x = Math.random() * w; }
+      const f = stepFade(lf, wakeSec);
+      if (f < 1) allDone = false;
+      if (f <= 0.005) continue;
+
+      ctx.save();
+      ctx.globalAlpha = 0.72 * f;
+      ctx.translate(lf.x, lf.y);
+      ctx.rotate(lf.rot);
+      const s = lf.sz * (0.65 + 0.35 * f);
+      ctx.drawImage(lf.alt ? ecoLeaf2 : ecoLeaf1, -s * 0.5, -s * 0.5, s, s);
+      ctx.restore();
+    }
     ctx.globalAlpha = 1;
     if (allDone && !fullyAwake) fullyAwake = true;
   }
 
   function drawSwiss(c1, c2, dt, wakeSec) {
     let allDone = true;
+    const segs = [], segM = [];
     for (let i = 0; i < swissNodes.length; i++) {
       const n = swissNodes[i];
       n.x += n.vx * dt; n.y += n.vy * dt;
@@ -4019,11 +4306,11 @@ if (holoCard) {
 
       const col = n.alt ? c2 : c1;
       const sz = 5 * (0.4 + 0.6 * f);
-      ctx.fillStyle = `rgba(${col}, ${(0.8 * f).toFixed(3)})`;
+      ctx.fillStyle = `rgba(${col}, ${(0.82 * f).toFixed(3)})`;
       ctx.fillRect(n.x - sz * 0.5, n.y - sz * 0.5, sz, sz);
-      ctx.strokeStyle = `rgba(${col}, ${(0.32 * f).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(${col}, ${(0.34 * f).toFixed(3)})`;
       ctx.lineWidth = 1;
-      const arm = 7 * f;
+      const arm = 8 * f;
       ctx.beginPath();
       ctx.moveTo(n.x - arm, n.y); ctx.lineTo(n.x + arm, n.y);
       ctx.moveTo(n.x, n.y - arm); ctx.lineTo(n.x, n.y + arm);
@@ -4037,30 +4324,52 @@ if (holoCard) {
         const dx = n.x - m.x, dy = n.y - m.y;
         const d2 = dx * dx + dy * dy;
         if (d2 < 24025) {
-          const d = Math.sqrt(d2);
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(m.x, n.y);
-          ctx.lineTo(m.x, m.y);
-          ctx.strokeStyle = `rgba(${c1}, ${((1 - d / 155) * 0.28 * linkF).toFixed(3)})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
+          segs.push(n.x, n.y, m.x, n.y, m.x, m.y);
+          if (swissPulses.length < (isMobileTouch ? 5 : 12) && Math.random() < 0.006) {
+            swissPulses.push({ x1: n.x, y1: n.y, xm: m.x, ym: n.y, x2: m.x, y2: m.y, t: 0, spd: 0.011 + Math.random() * 0.009, alt: Math.random() > 0.5 });
+          }
         }
       }
       if (mouse.x > -500) {
         const mdx = n.x - mouse.x, mdy = n.y - mouse.y;
         const md2 = mdx * mdx + mdy * mdy;
         if (md2 < 32400) {
-          const md = Math.sqrt(md2);
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(mouse.x, n.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(${c2}, ${((1 - md / 180) * 0.45 * f).toFixed(3)})`;
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
+          segM.push(n.x, n.y, mouse.x, n.y, mouse.x, mouse.y);
         }
       }
+    }
+    if (segs.length) {
+      ctx.beginPath();
+      for (let k = 0; k < segs.length; k += 6) {
+        ctx.moveTo(segs[k], segs[k+1]); ctx.lineTo(segs[k+2], segs[k+3]); ctx.lineTo(segs[k+4], segs[k+5]);
+      }
+      ctx.strokeStyle = `rgba(${c1}, 0.19)`; ctx.lineWidth = 1; ctx.stroke();
+    }
+    if (segM.length) {
+      ctx.beginPath();
+      for (let k = 0; k < segM.length; k += 6) {
+        ctx.moveTo(segM[k], segM[k+1]); ctx.lineTo(segM[k+2], segM[k+3]); ctx.lineTo(segM[k+4], segM[k+5]);
+      }
+      ctx.strokeStyle = `rgba(${c2}, 0.34)`; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+    // 90-degree CAD right-angle signal ticks gliding cleanly along blueprint traces
+    for (let i = swissPulses.length - 1; i >= 0; i--) {
+      const sp = swissPulses[i];
+      sp.t += sp.spd * dt;
+      if (sp.t >= 1) { swissPulses.splice(i, 1); continue; }
+      let px, py;
+      if (sp.t < 0.5) {
+        const u = sp.t * 2;
+        px = sp.x1 + (sp.xm - sp.x1) * u;
+        py = sp.y1;
+      } else {
+        const u = (sp.t - 0.5) * 2;
+        px = sp.xm;
+        py = sp.ym + (sp.y2 - sp.ym) * u;
+      }
+      const a = Math.sin(sp.t * Math.PI);
+      ctx.fillStyle = `rgba(${sp.alt ? c2 : c1}, ${(0.92 * a).toFixed(3)})`;
+      ctx.fillRect(px - 2.2, py - 2.2, 4.4, 4.4);
     }
     if (allDone && !fullyAwake) fullyAwake = true;
   }
@@ -4771,6 +5080,15 @@ document.querySelectorAll("#ledChips .led-chip").forEach(btn => {
     });
   });
 
+  syncBotNiche = function(niche) {
+    if (!BOT_DATA[niche] || curNiche === niche) return;
+    curNiche = niche;
+    document.querySelectorAll("#tgModes .tg-mode").forEach(b => {
+      b.classList.toggle("active", b.dataset.botNiche === niche);
+    });
+    startBot(true);
+  };
+
   const tgResetBtn = document.getElementById("tgResetBtn");
   if (tgResetBtn) tgResetBtn.addEventListener("click", () => startBot(true));
   startBot(true);
@@ -5071,5 +5389,5 @@ document.querySelectorAll(".faq-q").forEach(q => {
 updateMiniCalc();
 updateConfig();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62a2e440c8475de',t:'MTc5NjA0NTE1Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62a2e440c8475de',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62bac9109baafe9',t:'MTc5NjA2MDgxMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62bac9109baafe9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
