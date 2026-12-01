@@ -2273,6 +2273,13 @@
     overflow: hidden;
     box-shadow: 0 24px 60px -12px var(--accent-soft), var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
+  /* BUGFIX: .cmp-card is a flex column, so the absolute .holo-rim glow span became a
+     flex item (position:relative, height:3px) and its conic gradient leaked as a
+     horizontal streak under the badge. Keep the rim out of the flex flow. */
+  .cmp-card.win > .holo-rim {
+    position: absolute; inset: 0; display: block; flex: none;
+    align-self: auto; margin: 0; width: auto; height: auto;
+  }
   .final-cta {
     box-shadow: 0 28px 66px -14px var(--accent-soft), var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
@@ -2572,7 +2579,8 @@
     .hero-actions .btn-main, .hero-actions .btn-sec { width: 100%; }
     .mood-hint-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 12px; }
     .mood-hint-bar small { grid-column: 1 / -1; margin: 0 0 2px; }
-    .mood-hint-bar .mood-btn { width: 100%; justify-content: center; padding: 9px 8px; }
+    .mood-hint-bar .mood-btn { width: 100%; justify-content: center; padding: 9px 6px;
+      font-size: 11.5px; white-space: normal; line-height: 1.25; text-align: center; }
     .hud-top { font-size: 9.5px; gap: 6px; flex-wrap: wrap; }
     .est-num { font-size: 27px; }
     .final-cta-btns { width: 100%; flex-direction: column; }
@@ -2714,10 +2722,10 @@
       </div>
       <div class="mood-hint-bar">
         <small>Переключите стиль всей этой страницы прямо сейчас:</small>
-        <button class="mood-btn active" data-set-mood="cyber">⚡ Кибер</button>
-        <button class="mood-btn" data-set-mood="sport">🔥 Спорт</button>
-        <button class="mood-btn" data-set-mood="eco">🌿 Эко</button>
-        <button class="mood-btn" data-set-mood="swiss">📐 Инженер</button>
+        <button class="mood-btn active" data-set-mood="cyber" title="Тёмный неон · техно">⚡ Кибер · неон</button>
+        <button class="mood-btn" data-set-mood="sport" title="Драйв и авто">🔥 Спорт · авто</button>
+        <button class="mood-btn" data-set-mood="eco" title="Эко и уют">🌿 Эко · уют</button>
+        <button class="mood-btn" data-set-mood="swiss" title="Швейцарский минимализм">📐 Инженер · швейцарский</button>
       </div>
     </div>
 
@@ -2777,6 +2785,7 @@
     <div class="g-pill"><b>24 ч</b> До первого рабочего превью</div>
     <div class="g-pill"><b>100%</b> Исходный код ваш навсегда</div>
     <div class="g-pill"><b>7 дн</b> Правок текстов и фото после запуска</div>
+    <div class="g-pill"><b>Чек</b> Самозанятый · чек по закону</div>
   </div>
 </section>
 
@@ -2839,7 +2848,7 @@
             </div>
             <div class="mc-grid" id="mcGrid"></div>
             <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;">
-              <span id="mcDiscLabel">Выберите 3 услуги для скидки −15%</span>
+              <span id="mcDiscLabel">Выберите 3 позиции — скидка за комплект −15%</span>
               <span id="mcCount">2 / 3</span>
             </div>
             <div class="mc-bar"><div class="mc-fill" id="mcFill"></div></div>
@@ -3078,9 +3087,10 @@
         <div class="cmp-price">от 3 000 ₽ <small style="font-size:13px; color:var(--muted); font-weight:600;">разово · 0 ₽/мес</small></div>
         <ul class="cmp-list">
           <li><i class="ok">✓</i> 0 ₽ предоплаты — сначала живой черновик с телефона</li>
-          <li><i class="ok">✓</i> Черновик за 24 часа, запуск от 1 дня</li>
-          <li><i class="ok">✓</i> Индивидуальный дизайн + калькулятор, До/После или бот</li>
+          <li><i class="ok">✓</i> Черновик за 24 часа, запуск за 1 день</li>
+          <li><i class="ok">✓</i> Индивидуальный дизайн; любой модуль на выбор — от 1 000 ₽</li>
           <li><i class="ok">✓</i> Исходный код ваш навсегда + 0 ₽/мес хостинг</li>
+          <li><i class="ok">✓</i> Официальный чек самозанятого после оплаты</li>
         </ul>
         <a class="btn-main" href="#configurator" style="width:100%;">Собрать расчёт ниже →</a>
       </div>
@@ -3154,15 +3164,18 @@
             <strong>⚡ Хит продаж · 1–2 дня</strong>
             <small>Сайт + Кальк. + До/После + Онлайн-запись + Настройка .ru</small>
             <b>6 375 ₽ <s style="font-size:11px; color:var(--muted); font-weight:600;">7 500</s></b>
+            <span style="display:block; margin-top:3px; font-size:11px; font-weight:800; color:var(--accent); letter-spacing:.01em;">−15% уже в цене</span>
           </button>
           <button class="preset-btn" type="button" data-preset="max">
             <strong>🚀 Максимум заявок · 3–5 дней</strong>
             <small>Всё из «Хита» + Квиз/смета + Фото/лого + Бот 24/7</small>
             <b>10 625 ₽ <s style="font-size:11px; color:var(--muted); font-weight:600;">12 500</s></b>
+            <span style="display:block; margin-top:3px; font-size:11px; font-weight:800; color:var(--accent); letter-spacing:.01em;">−15% уже в цене</span>
           </button>
         </div>
 
-        <div style="font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase; margin-bottom:10px;">Или настройте вручную — отметьте нужные блоки:</div>
+        <div style="font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase; margin-bottom:4px;">Или настройте вручную — отметьте нужные блоки:</div>
+        <div style="font-size:12px; font-weight:600; color:var(--muted); margin-bottom:10px; line-height:1.5;">Скидка −15% одна на заказ и начисляется на всю сумму: собирайте любой набор — калькулятор посчитает сам.</div>
         <div class="scope-list" id="scopeList">
           <button class="scope-item active" type="button" data-key="site" data-price="3000" data-days="1" data-title="Одностраничный сайт (5–6 блоков, ПК + смартфон)">
             <div class="scope-top">
@@ -3911,25 +3924,25 @@ const MOOD_META = {
   cyber: {
     hud: "NEURAL CORE // 60 FPS",
     label: "СТИЛЬ: ТЁМНЫЙ НЕОН",
-    toast: "⚡ Кибер — голографический реактор, живые нейроимпульсы и стекло",
+    toast: "⚡ Кибер · тёмный неон — голографический реактор, живые нейроимпульсы и стекло",
     c1: "6,229,255", c2: "255,159,28", calcNiche: null
   },
   sport: {
     hud: "F1 TELEMETRY // TURBO",
     label: "СТИЛЬ: АВТО СПОРТ",
-    toast: "🔥 Спорт — карбон F1, тахометр-турбо, пит-лейн акценты и форсаж",
+    toast: "🔥 Спорт · драйв и авто — карбон F1, тахометр-турбо, пит-лейн акценты и форсаж",
     c1: "255,42,60", c2: "255,176,32", calcNiche: "auto"
   },
   eco: {
     hud: "BOTANICAL ATELIER // ECO",
     label: "СТИЛЬ: СВЕТЛЫЙ УЮТ",
-    toast: "🌿 Эко — дизайнерская антиква, шёлковая бумага, листья и тёплое боке",
+    toast: "🌿 Эко · уют — дизайнерская антиква, шёлковая бумага, листья и тёплое боке",
     c1: "44,88,76", c2: "201,109,75", calcNiche: "furniture"
   },
   swiss: {
     hud: "CAD GRID 28PX // ISO-90°",
     label: "СТИЛЬ: ЧЁТКИЙ ИНЖЕНЕР",
-    toast: "📐 Инженер — швейцарская CAD-сетка, линейки, 90°-сигналы и тактильные кнопки",
+    toast: "📐 Инженер · швейцарский — CAD-сетка, линейки, 90°-сигналы и тактильные кнопки",
     c1: "22,82,240", c2: "245,158,11", calcNiche: "repair"
   }
 };
@@ -4607,10 +4620,10 @@ function updateMiniCalc() {
   const active = [...document.querySelectorAll("#mcGrid .mc-opt.active")];
   const raw = active.reduce((s, el) => s + Number(el.dataset.p), 0);
   const disc = active.length >= 3;
-  const total = disc ? Math.round(raw * 0.85 / 100) * 100 : raw;
+  const total = disc ? raw - Math.round(raw * 0.15) : raw;
   document.getElementById("mcCount").textContent = `${Math.min(active.length, 3)} / 3`;
   document.getElementById("mcFill").style.width = Math.min(100, (active.length / 3) * 100) + "%";
-  document.getElementById("mcDiscLabel").textContent = disc ? "Скидка комплекса −15% активна ✓" : `Добавьте ещё ${3 - active.length} до скидки −15%`;
+  document.getElementById("mcDiscLabel").textContent = disc ? "Скидка за комплект −15%, одна на заказ ✓" : `Добавьте ещё ${3 - active.length} до скидки −15%`;
   animateMoney(document.getElementById("mcTotal"), total);
 }
 document.querySelectorAll("#mcNicheRow .mc-niche-btn").forEach(btn => {
@@ -5179,7 +5192,7 @@ document.querySelectorAll("#ledChips .led-chip").forEach(btn => {
       });
     } else if (low.includes("скидк") || low.includes("акци")) {
       botReply({
-        text: "При заказе от 2 услуг через бота действует скидка −15% 🎁 Выберем удобное время?",
+        text: "При заказе от 3 позиций действует скидка −15% 🎁 Выберем удобное время?",
         buttons: [
           { label: "💰 Выбрать услугу", act: "services" },
           { label: "📸 Примеры работ", act: "photo" }
@@ -5328,8 +5341,8 @@ function updateConfig() {
   document.getElementById("cfgBundleCount").textContent = `${Math.min(chosen.length, 3)} / 3`;
   document.getElementById("cfgBundleFill").style.width = Math.min(100, (chosen.length / 3) * 100) + "%";
   document.getElementById("cfgBundleLabel").textContent = hasBundle
-    ? `Скидка за комплект −15% активна (−${discount.toLocaleString("ru-RU")} ₽) ✓`
-    : `Ещё ${need} ${need === 1 ? "модуль" : "модуля"} — скидка за комплект −15%`;
+    ? `Скидка за комплект −15% активна (−${discount.toLocaleString("ru-RU")} ₽), одна на заказ ✓`
+    : `Ещё ${need} ${need === 1 ? "модуль" : "модуля"} — скидка за комплект −15% (одна на заказ)`;
 
   // Market studio anchor
   const anchorRow = document.getElementById("cfgAnchorRow");
@@ -5350,7 +5363,7 @@ function updateConfig() {
     : (days <= 3.5 ? "2–3 дня" : "3–5 дней")));
   document.getElementById("cfgDays").textContent = daysText;
 
-  const discNote = hasBundle ? ` (со скидкой комплекта −15%)` : "";
+  const discNote = hasBundle ? ` (со скидкой комплекта −15%, одна на заказ)` : "";
   const msg = titles.length
     ? `Привет! Был на сайте zinsikatsu, хочу обсудить проект:\n• Модули: ${titles.join(", ")}\n• Ориентир: ${sum.toLocaleString("ru-RU")} ₽${discNote}\n• Срок запуска: ${daysText}\nГотов обсудить бесплатный черновик за 24ч!`
     : `Привет! Был на сайте zinsikatsu, хочу обсудить создание сайта или бота под мой бизнес.`;
@@ -5518,5 +5531,5 @@ document.querySelectorAll(".faq-q").forEach(q => {
 updateMiniCalc();
 updateConfig();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62cf8435ae7eb4f',t:'MTc5NjA3NDM5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62cf8435ae7eb4f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6333d60fb23d151',t:'MTc5NjE0MDE0NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6333d60fb23d151',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
