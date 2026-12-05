@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>404 — страница не найдена · zinsikatsu</title>
+<link rel="icon" type="image/jpeg" href="/avatar.jpg">
+<style>
+  @font-face { font-family:'Manrope'; font-style:normal; font-weight:700; font-display:swap; src:url(fonts/manrope-700-normal-cyrillic.woff2) format('woff2'); unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+  @font-face { font-family:'Manrope'; font-style:normal; font-weight:800; font-display:swap; src:url(fonts/manrope-800-normal-cyrillic.woff2) format('woff2'); unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+  @font-face { font-family:'Manrope'; font-style:normal; font-weight:700; font-display:swap; src:url(fonts/manrope-700-normal-latin.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family:'Manrope'; font-style:normal; font-weight:800; font-display:swap; src:url(fonts/manrope-800-normal-latin.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:#05070d; color:#e2e8f0; font-family:'Manrope',system-ui,sans-serif;
+    background-image:radial-gradient(ellipse 80% 60% at 50% -10%, rgba(6,229,255,.10), transparent 60%);
+    padding:24px; text-align:center;
+  }
+  .code {
+    font-size:clamp(96px,22vw,200px); font-weight:800; line-height:1; letter-spacing:-.04em;
+    background:linear-gradient(120deg,#06e5ff,#7c6cff 55%,#ff7a45);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.72} }
+  h1 { font-size:clamp(20px,4vw,30px); font-weight:800; margin:14px 0 10px; }
+  p { max-width:520px; margin:0 auto; color:#94a3b8; font-size:15px; line-height:1.6; }
+  .btns { margin-top:28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  a.btn {
+    display:inline-block; padding:13px 26px; border-radius:12px; text-decoration:none;
+    font-weight:700; font-size:15px; transition:transform .15s, box-shadow .15s;
+  }
+  a.btn:hover { transform:translateY(-2px); }
+  a.main { background:linear-gradient(120deg,#06e5ff,#38bdf8); color:#041018; box-shadow:0 8px 28px rgba(6,229,255,.28); }
+  a.ghost { border:1px solid rgba(148,163,184,.35); color:#cbd5e1; }
+  a.ghost:hover { border-color:#06e5ff; color:#06e5ff; }
+  .note { margin-top:22px; font-size:12.5px; color:#64748b; }
+  .note a { color:#06e5ff; text-decoration:none; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="code">404</div>
+    <h1>Страница не найдена</h1>
+    <p>Возможно, ссылка устарела или адрес набран с ошибкой. Зато на главной всё живое: 4 режима стиля, калькулятор и черновик сайта за 24 часа без предоплаты.</p>
+    <div class="btns">
+      <a class="btn main" href="/">→ На главную</a>
+      <a class="btn ghost" href="https://t.me/fonys123">Написать в Telegram</a>
+    </div>
+    <div class="note">zinsikatsu.ru · разработка сайтов, калькуляторов и Telegram-ботов · <a href="https://vk.ru/zinsikatsu">ВКонтакте</a></div>
+  </main>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Разработка сайтов, калькуляторов и Telegram-ботов по России — zinsikatsu</title>
+<title>Разработка сайтов, калькуляторов и Telegram-ботов — zinsikatsu</title>
 <meta name="description" content="Заказать разработку сайта, интерактивного калькулятора или Telegram-бота. Живой черновик за 24 часа, 0 ₽ предоплаты, хостинг 0 ₽/мес. Работаем по всей России.">
 <meta name="keywords" content="разработка сайтов, заказать сайт, сайт под ключ, калькулятор на сайт, telegram бот на заказ, лендинг для малого бизнеса">
 <meta name="theme-color" id="themeColorMeta" content="#06e5ff">
@@ -118,9 +118,394 @@
 </script>
 <link rel="icon" type="image/jpeg" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=JetBrains+Mono:wght@700;800&family=Manrope:wght@500;600;700;800&family=Montserrat:ital,wght@1,900&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="avatar.jpg" fetchpriority="high">
+<style>
+/* Self-hosted Google Fonts (local copies) */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/cormorantgaramond-700-italic-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/cormorantgaramond-700-italic-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/cormorantgaramond-700-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/cormorantgaramond-700-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/cormorantgaramond-700-normal-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/cormorantgaramond-700-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/cormorantgaramond-700-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/cormorantgaramond-700-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-700-normal-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-700-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-700-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-700-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-800-normal-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-800-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-800-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-800-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/manrope-500-normal-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/manrope-500-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/manrope-500-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/manrope-500-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/manrope-600-normal-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/manrope-600-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/manrope-600-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/manrope-600-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/manrope-700-normal-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/manrope-700-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/manrope-700-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/manrope-700-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/manrope-800-normal-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/manrope-800-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/manrope-800-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/manrope-800-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/montserrat-900-italic-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/montserrat-900-italic-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/montserrat-900-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/montserrat-900-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/unbounded-700-normal-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/unbounded-700-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/unbounded-700-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/unbounded-700-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/unbounded-800-normal-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/unbounded-800-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/unbounded-800-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/unbounded-800-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/unbounded-900-normal-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/unbounded-900-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/unbounded-900-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/unbounded-900-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
 <style>
   :root {
     --bg: #05070d;
@@ -2847,7 +3232,7 @@
           <div class="orbit-1"><i class="orbit-spark" aria-hidden="true"></i></div>
           <div class="orbit-2"><i class="orbit-spark s2" aria-hidden="true"></i></div>
           <div class="avatar-shell">
-            <img class="avatar-pic" data-media="avatar" alt="zinsikatsu">
+            <img class="avatar-pic" data-media="avatar" src="avatar.jpg" fetchpriority="high" alt="zinsikatsu">
           </div>
         </div>
         <div class="hud-stats">
@@ -2924,8 +3309,8 @@
       <div class="lab-stage">
         <div class="facet-pane active" id="pane-visual">
           <div class="ba-box" id="baBox">
-            <img data-media="auto_before" alt="До работы">
-            <div class="ba-after" id="baAfter"><img data-media="auto_after" alt="После работы"></div>
+            <img data-media="auto_before" src="auto-before.jpg" loading="lazy" alt="До работы">
+            <div class="ba-after" id="baAfter"><img data-media="auto_after" src="auto-after.jpg" loading="lazy" alt="После работы"></div>
             <span class="ba-badge l">ДО</span>
             <span class="ba-badge r">ПОСЛЕ</span>
             <div class="ba-line" id="baLine"></div>
@@ -3052,7 +3437,7 @@
             </div>
             <div class="tg-top">
               <div class="tg-top-l">
-                <img class="tg-ava" data-media="avatar" alt="bot">
+                <img class="tg-ava" data-media="avatar" src="avatar.jpg" loading="lazy" alt="bot">
                 <div>
                   <div style="font-weight:800; font-size:13px;" id="tgBotTitle">Авто-Бот 24/7 <span class="tg-vbadge">✓</span></div>
                   <div style="font-size:11px; color:#64b5f6;" id="botStatus">бот · отвечает за 1 сек</div>
@@ -3105,15 +3490,15 @@
         <p>Нажмите на любое фото ниже — и вся эта страница мгновенно сменит стиль под выбранную нишу: от дерзкого авто-карбона до светлой домашней эстетики.</p>
         <div class="bento-photo-strip">
           <button class="bento-shot" type="button" data-set-mood="sport" title="Применить стиль «Спорт»">
-            <img data-media="auto_hero" alt="Авто стиль">
+            <img data-media="auto_hero" src="auto-hero.jpg" loading="lazy" alt="Авто стиль">
             <span>🔥 Стиль «Спорт»</span>
           </button>
           <button class="bento-shot" type="button" data-set-mood="eco" title="Применить стиль «Эко»">
-            <img data-media="furniture_hero" alt="Интерьерный стиль">
+            <img data-media="furniture_hero" src="furniture-hero.jpg" loading="lazy" alt="Интерьерный стиль">
             <span>🌿 Стиль «Эко»</span>
           </button>
           <button class="bento-shot" type="button" data-set-mood="swiss" title="Применить стиль «Инженер»">
-            <img data-media="repair_hero" alt="Инженерный стиль">
+            <img data-media="repair_hero" src="repair-hero.jpg" loading="lazy" alt="Инженерный стиль">
             <span>📐 «Инженер»</span>
           </button>
         </div>
@@ -3151,11 +3536,60 @@
     </div>
   </section>
 
+
+  <!-- SERVICES -->
+  <section class="sec" id="services">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">03 // Услуги простыми словами</div>
+        <h2>Сайты, калькуляторы, Telegram-боты и CRM для малого бизнеса</h2>
+      </div>
+      <p class="sec-sub">Каждый инструмент решает свою задачу: сайт — доверие и заявки, калькулятор — понятную цену, бот — ответы 24/7, CRM — порядок в клиентах. Соберите свой набор — черновик будет готов за 24 часа.</p>
+    </div>
+
+    <div class="bento-grid">
+      <div class="bento-card span-7 reveal">
+        <div class="b-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/><circle cx="9.8" cy="6.5" r=".9" fill="currentColor" stroke="none"/><path d="M7 13h10M7 16.5h6"/></svg></div>
+        <h3>Разработка сайтов и лендингов под ключ</h3>
+        <p>Продающие одностраничные сайты для автосервисов, детейлинга, ремонта, мебели и бьюти-мастеров: главный экран, услуги с ценами, преимущества, частые вопросы и контакты. Дизайн с нуля под вашу нишу, версия под телефон и компьютер, кнопки заявки в мессенджеры и звонок. Черновик за 24 часа, запуск за 1 день, хостинг 0 ₽/мес, исходный код навсегда ваш.</p>
+        <div class="b-tags">
+          <span class="b-tag">От 3 000 ₽</span>
+          <span class="b-tag">Черновик за 24 часа</span>
+          <span class="b-tag">0 ₽/мес</span>
+        </div>
+      </div>
+
+      <div class="bento-card span-5 reveal">
+        <div class="b-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></div>
+        <h3>Интерактивный калькулятор цены</h3>
+        <p>Клиент сам выбирает услуги, зону или объём работ и за 20 секунд видит итоговую стоимость — ещё до звонка. Калькулятор на сайт снижает «просто посмотреть» и приводит заявки с уже понятным бюджетом. Ваши тарифы, скидки за комплекс и шкала бесплатного выезда — внутри.</p>
+      </div>
+
+      <div class="bento-card span-5 reveal">
+        <div class="b-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v3"/><rect x="4" y="6.5" width="16" height="13" rx="3.5"/><circle cx="9.2" cy="12.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.5" r="1.5" fill="currentColor" stroke="none"/><path d="M9.5 16.2h5"/></svg></div>
+        <h3>Telegram-бот 24/7 для записей и заявок</h3>
+        <p>Бот отвечает на вопросы о услугах и ценах, ведёт квиз-подбор, записывает на удобное время и мгновенно пересылает заявку вам в Telegram — даже ночью. Исходный код бота остаётся у вас, помощь с запуском включена.</p>
+      </div>
+
+      <div class="bento-card span-7 reveal">
+        <div class="b-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.2h18"/><path d="M9.2 9.2V20M14.8 9.2V20M3 14.6h18"/></svg></div>
+        <h3>CRM-таблица, квизы и упаковка под трафик</h3>
+        <p>Таблица учёта клиентов и выручки в Excel, квиз-расчёт сметы, слайдер «До / После», онлайн-запись и QR-код для визиток. Всё ложится в шапку ВКонтакте, карточку 2ГИС и Яндекс Карт, объявление на Авито и в Telegram — любая точка касания ведёт на живой сайт с кнопкой заявки.</p>
+        <div class="b-tags">
+          <span class="b-tag">ВК</span>
+          <span class="b-tag">2ГИС</span>
+          <span class="b-tag">Авито</span>
+          <span class="b-tag">QR-код</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- COMPARISON: TILDA vs STUDIOS vs ZINSIKATSU -->
   <section class="sec" id="compare">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker">03 // Честное сравнение</div>
+        <div class="sec-kicker">04 // Честное сравнение</div>
         <h2>Почему это выгоднее Tilda и веб-студий</h2>
       </div>
       <p class="sec-sub">Малому бизнесу не нужен тяжёлый портал за десятки тысяч — нужен быстрый инструмент, который приносит готовые заявки.</p>
@@ -3246,7 +3680,7 @@
   <section class="sec" id="configurator">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker">04 // Конструктор вашего проекта</div>
+        <div class="sec-kicker">05 // Конструктор вашего проекта</div>
         <h2>Соберите нужный формат и получите черновик</h2>
       </div>
       <p class="sec-sub">Отметьте нужные модули — калькулятор посчитает стоимость и срок, а текст заявки соберётся сам.</p>
@@ -3511,7 +3945,7 @@
   <section class="sec" id="faq">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-kicker">05 // Ответы на главное</div>
+        <div class="sec-kicker">06 // Ответы на главное</div>
         <h2>Как строится работа</h2>
       </div>
     </div>
