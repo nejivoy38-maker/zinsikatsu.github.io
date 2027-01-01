@@ -392,11 +392,11 @@ function animateMoney(el, val) {
   if (!el) return;
   const from = Number(String(el.dataset.v || "0"));
   el.dataset.v = val;
-  if (RM) { el.textContent = val.toLocaleString("ru-RU") + " ₽"; return; }
+  if (RM) { el.textContent = val.toLocaleString("ru-RU").replace(" "," ") + " ₽"; return; }
   const t0 = performance.now(), dur = 420;
   const tick = now => {
     const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = Math.round(from + (val - from) * e).toLocaleString("ru-RU") + " ₽";
+    el.textContent = Math.round(from + (val - from) * e).toLocaleString("ru-RU").replace(" "," ") + " ₽";
     if (k < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -433,7 +433,7 @@ function updateMiniCalc() {
   $("#mcDiscLabel").textContent = disc ? "Скидка за комплект −15% применена ✓" : `Добавьте ещё ${3 - active.length} до скидки −15%`;
   const saveEl = $("#mcSave");
   if (saveEl) {
-    if (disc) { saveEl.hidden = false; $("#mcSaveVal").textContent = Math.round(raw * .15).toLocaleString("ru-RU") + " ₽"; }
+    if (disc) { saveEl.hidden = false; $("#mcSaveVal").textContent = Math.round(raw * .15).toLocaleString("ru-RU").replace(" "," ") + " ₽"; }
     else saveEl.hidden = true;
   }
   const mv = $("#mcTotal"); if (mv) mv.classList.toggle("hot", disc);
@@ -442,7 +442,7 @@ function updateMiniCalc() {
 function renderCalcNiche(key) {
   const list = CALC_PRESETS[key] || CALC_PRESETS.auto;
   $("#mcGrid").innerHTML = list.map((it, i) =>
-    `<button class="mc-opt${it.on ? " active" : ""}" type="button" data-p="${it.price}"><span class="mc-i">${String(i + 1).padStart(2, "0")}</span><strong>${it.name}</strong><small>${it.price.toLocaleString("ru-RU")} ₽</small></button>`).join("");
+    `<button class="mc-opt${it.on ? " active" : ""}" type="button" data-p="${it.price}"><span class="mc-i">${String(i + 1).padStart(2, "0")}</span><strong>${it.name}</strong><small>${it.price.toLocaleString("ru-RU").replace(" "," ")} ₽</small></button>`).join("");
   $$("#mcGrid .mc-opt").forEach(b => b.addEventListener("click", () => {
     b.classList.toggle("active");
     updateMiniCalc();
@@ -718,14 +718,14 @@ function updateConfig() {
   // bundle meter
   $("#cfgBundleFill").style.width = Math.min(100, (chosen.length / 3) * 100) + "%";
   $("#cfgBundleLabel").textContent = has
-    ? `Комплект собран: −${disc.toLocaleString("ru-RU")} ₽ ✓`
+    ? `Комплект собран: −${disc.toLocaleString("ru-RU").replace(" "," ")} ₽ ✓`
     : `Ещё ${3 - chosen.length} ${3 - chosen.length === 1 ? "модуль" : "модуля"} — скидка за комплект −15% (одна на заказ)`;
   $("#cfgDiscNote").textContent = has ? "−15% одна на заказ ✓" : "от 3 позиций";
   const daysText = sum === 0 ? "—" : days <= 1.2 ? "1 день" : days <= 2.5 ? "1–2 дня" : days <= 3.5 ? "2–3 дня" : "3–5 дней";
   $("#cfgDays").textContent = daysText;
   const note = has ? ` (со скидкой комплекта −15%, одна на заказ)` : "";
   const msg = titles.length
-    ? `Привет! Собрал проект в конструкторе на zinsikatsu.ru:\n• Модули: ${titles.join(", ")}\n• Ориентир: ${sum.toLocaleString("ru-RU")} ₽${note}\n• Срок запуска: ${daysText}\nОбсудим бесплатный черновик за 24ч!`
+    ? `Привет! Собрал проект в конструкторе на zinsikatsu.ru:\n• Модули: ${titles.join(", ")}\n• Ориентир: ${sum.toLocaleString("ru-RU").replace(" "," ")} ₽${note}\n• Срок запуска: ${daysText}\nОбсудим бесплатный черновик за 24ч!`
     : "Привет! Пришёл с zinsikatsu.ru — хочу сайт, калькулятор или бот под мой бизнес.";
   $("#cfgMsg").textContent = msg;
   const link = tgLink(msg);
@@ -1602,5 +1602,94 @@ $$("[data-count]").forEach(el => {
         } catch (e) {}
       }, 350);
     }
+  }
+})();
+
+/* ---------- WOW v2 (2027-01-01): h1 decode / cursor coords / ticker skew / hero text orbit — self-contained ---------- */
+(() => {
+  const RMK = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const q = s => document.querySelector(s), qa = s => document.querySelectorAll(s);
+
+  if (!RMK) {
+    const GL = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ01<>/{}#$&";
+    qa(".hero h1 .line > span").forEach((el, li) => {
+      const tgt = el.children.length ? el.firstElementChild : el;
+      const orig = tgt.textContent;
+      const t0 = performance.now() + 340 + li * 150, dur = 620;
+      const step = now => {
+        const k = (now - t0) / dur;
+        if (k >= 1) { tgt.textContent = orig; return; }
+        if (k > 0) {
+          const n = orig.length, s = Math.floor(k * n * 1.12);
+          let out = orig.slice(0, s);
+          for (let i = s; i < n; i++) out += orig[i] === " " ? " " : GL[(Math.random() * GL.length) | 0];
+          tgt.textContent = out;
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  if (!RMK) {
+    const tks = Array.from(qa(".ticker-track"));
+    if (tks.length) {
+      let lastY = scrollY, v = 0, raf = 0;
+      const loop = () => {
+        raf = 0;
+        const y = scrollY, dv = y - lastY;
+        lastY = y;
+        v += (dv - v) * .14;
+        const sk = Math.max(-6, Math.min(6, v * .5));
+        tks.forEach(el => el.style.setProperty("--sk", sk.toFixed(2) + "deg"));
+        if (Math.abs(v) > .06) raf = requestAnimationFrame(loop);
+        else tks.forEach(el => el.style.setProperty("--sk", "0deg"));
+      };
+      addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
+    }
+  }
+
+  const oc = document.getElementById("heroOrbit");
+  if (oc && oc.getContext && !RMK) {
+    const fx = oc.getContext("2d");
+    const CAP = "ЧЕРНОВИК ЗА 24Ч \u2022 0 \u20bd ПРЕДОПЛАТА \u2022 ОПЛАТА ПОСЛЕ ПРЕВЬЮ \u2022 ХОСТИНГ 0 \u20bd/МЕС \u2022 ";
+    let W = 0, H = 0, vis = false, raf = 0, t0 = 0, last = 0;
+    const rs = () => {
+      const dpr = Math.min(innerWidth < 900 ? 1.5 : 2, window.devicePixelRatio || 1);
+      const r = oc.getBoundingClientRect();
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      oc.width = Math.round(W * dpr); oc.height = Math.round(H * dpr);
+      fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const orbit = now => {
+      raf = 0;
+      if (!vis || document.hidden) return;
+      if (now - last < 33) { raf = requestAnimationFrame(orbit); return; }
+      last = now;
+      const tt = (now - t0) / 1000;
+      fx.clearRect(0, 0, W, H);
+      const mob = W < 760;
+      const R = Math.min(W, H) * (mob ? .21 : .22) * 1.32, cx = W * (mob ? .52 : .76), cy = H * (mob ? .3 : .4);
+      fx.font = "600 " + (mob ? 9 : 10) + "px ui-monospace, SFMono-Regular, Menlo, monospace";
+      fx.textAlign = "center"; fx.textBaseline = "middle";
+      const n = CAP.length, rot = tt * .12;
+      for (let i = 0; i < n; i++) {
+        const a = rot + (i / n) * 6.2832;
+        const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R * .84;
+        fx.save();
+        fx.translate(x, y); fx.rotate(a + 1.5708);
+        fx.fillStyle = "rgba(255,140,60," + (.3 + .26 * Math.sin(a * 2 + tt * 1.7)).toFixed(3) + ")";
+        fx.fillText(CAP[i], 0, 0);
+        fx.restore();
+      }
+      raf = requestAnimationFrame(orbit);
+    };
+    rs();
+    addEventListener("resize", rs, { passive: true });
+    new IntersectionObserver(es => {
+      vis = es[0].isIntersecting;
+      if (vis) { if (!t0) t0 = performance.now(); if (!raf) raf = requestAnimationFrame(orbit); }
+      else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    }, { rootMargin: "60px" }).observe(oc);
   }
 })();

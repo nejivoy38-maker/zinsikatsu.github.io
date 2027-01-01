@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Сайты под ключ от 3 000 ₽ с калькулятором и Telegram-ботом — zinsikatsu</title>
-<meta name="description" content="Сайт под ключ от 3 000 ₽: черновик за 24 часа, 0 ₽ предоплаты — оплата после превью. Калькуляторы, Telegram-боты, хостинг 0 ₽/мес. По всей России.">
+<title>Сайты под ключ от 3 000 ₽ с калькулятором и Telegram-ботом — zinsikatsu</title>
+<meta name="description" content="Сайт под ключ от 3 000 ₽: черновик за 24 часа, 0 ₽ предоплаты — оплата после превью. Калькуляторы, Telegram-боты, хостинг 0 ₽/мес. По всей России.">
 <meta name="theme-color" id="themeColorMeta" content="#0b0b0e">
-<meta property="og:title" content="zinsikatsu — сайты под ключ от 3 000 ₽, оплата после превью">
+<meta property="og:title" content="zinsikatsu — сайты под ключ от 3 000 ₽, оплата после превью">
 <meta property="og:description" content="Черновик за 24 часа · 0 ₽ предоплаты · калькуляторы и Telegram-боты · хостинг 0 ₽/мес.">
 <meta property="og:image" content="https://zinsikatsu.ru/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,8 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0e'/%3E%3Cpath d='M18 15h28L18 49h28' fill='none' stroke='%23ff7a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="canonical" href="https://zinsikatsu.ru/">
 <link rel="preload" href="fonts/unbounded-900-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,7 +50,7 @@
         {"@type": "Question", "name": "Как проходит запуск — нужно ли платить вперёд?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Кидаете в Telegram @fonys123 или ВК название и прайс — этого достаточно. Через 24 часа открываете черновик с телефона. Нравится — платите, не нравится — расходитесь без долгов."}},
         {"@type": "Question", "name": "Сколько стоит обслуживание сайта каждый месяц?", "acceptedAnswer": {"@type": "Answer", "text": "0 ₽ в месяц — хостинг бесплатный, без подписок. Свой домен .ru — около 250 ₽ в год у регистратора, на ваше имя."}},
         {"@type": "Question", "name": "Можете сделать стиль под мою конкретную нишу?", "acceptedAnswer": {"@type": "Answer", "text": "Да — в этом и суть: стиль и механики собираются под вашу нишу, а не из шаблона. Нужны только ссылка на ВК/Авито и прайс. Живые примеры — в лаборатории выше."}},
-        {"@type": "Question", "name": "Почему так дёшево по сравнению со студией?", "acceptedAnswer": {"@type": "Answer", "text": "Нет офиса, менеджеров и аренды — вы платите за работу, а не за стены студии. Поэтому от 3 000 ₽, а не от 35 000."}},
+        {"@type": "Question", "name": "Почему так дёшево по сравнению со студией?", "acceptedAnswer": {"@type": "Answer", "text": "Нет офиса, менеджеров и аренды — вы платите за работу, а не за стены студии. Поэтому от 3 000 ₽, а не от 35 000."}},
         {"@type": "Question", "name": "Кто будет делать работу?", "acceptedAnswer": {"@type": "Answer", "text": "Я — один и лично: от первого сообщения до запуска. Пишете — отвечает тот, кто делает сайт."}}
       ]
     }
@@ -138,7 +139,7 @@
     <a href="#faq">FAQ</a>
   </nav>
   <a class="btn btn--main magnet" href="#configurator">Черновик за 24ч →</a>
-  <div class="mn-note">Оплата после превью · от 3 000 ₽</div>
+  <div class="mn-note">Оплата после превью · от 3 000 ₽</div>
 </div>
 
 <main id="top">
@@ -148,9 +149,10 @@
   <div class="hero-floor" aria-hidden="true"></div>
   <div class="hero-spot" aria-hidden="true"></div>
   <canvas id="heroFx" aria-hidden="true"></canvas>
+  <canvas id="heroOrbit" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="trust-tape" data-reveal>
-      <span>Сайты под ключ <b>от 3 000 ₽</b></span><span>Черновик <b>за 24ч</b></span><span>Хостинг <b>0 ₽</b></span>
+      <span>Сайты под ключ <b>от 3 000 ₽</b></span><span>Черновик <b>за 24ч</b></span><span>Хостинг <b>0 ₽</b></span>
     </div>
     <div class="hero-grid">
       <div>
@@ -162,7 +164,7 @@
         </h1>
         <p class="lead" data-reveal style="--d:.45s">Клиент не любит звонить и спрашивать «сколько стоит» — и не должен: цена и срок видны прямо на сайте. Он пишет вам с готовой суммой в голове, а не листает дальше к тому, у кого цена тоже есть.</p>
         <div class="hero-cta" data-reveal style="--d:.55s">
-          <a class="btn btn--main magnet" href="#configurator">Собрать черновик — от 3 000 ₽ →</a>
+          <a class="btn btn--main magnet" href="#configurator">Собрать черновик — от 3 000 ₽ →</a>
           <a class="btn btn--ghost magnet" href="#lab">Потрогать 5 форматов ↓</a>
         </div>
         <div class="hero-trust" data-reveal style="--d:.65s">0 ₽ предоплаты · Черновик за 24 ч · Оплата после превью · Исходник ваш</div>
@@ -204,7 +206,7 @@
     <div class="sec-head">
       <div>
         <div class="kicker" data-reveal>Как это работает</div>
-        <h2 data-reveal>Три шага —<br>и <em class="ser">черновик</em> уже на телефоне</h2>
+        <h2 data-reveal data-t="Три шага —и черновик уже на телефоне">Три шага —<br>и <em class="ser">черновик</em> уже на телефоне</h2>
       </div>
       <p class="lead" data-reveal>Без брифов, анкет и созвонов: кидаете ссылку и прайс — через 24 часа открываете готовый черновик с телефона.</p>
     </div>
@@ -226,7 +228,7 @@
       </div>
     </div>
     
-    <div class="mt-34" data-reveal><a class="btn btn--ghost magnet" href="#lab">Испытать форматы ↓</a></div>
+    <div class="mt-34" data-reveal><a class="btn btn--ghost magnet" href="#lab">Потрогать 5 форматов ↓</a></div>
   </div>
 </section>
 
@@ -237,7 +239,7 @@
     <div class="sec-head">
       <div>
         <div class="kicker" data-reveal>Не верьте словам — потрогайте</div>
-        <h2 data-reveal>Пять форматов.<br><em class="ser">Прямо</em> в этом окне</h2>
+        <h2 data-reveal data-t="Пять форматов.Прямо в этом окне">Пять форматов.<br><em class="ser">Прямо</em> в этом окне</h2>
       </div>
       <p class="lead" data-reveal>Каждая механика ниже — живой код, не картинка: потрогайте — так же будет работать и ваш сайт.</p>
     </div>
@@ -264,7 +266,7 @@
             <li>Для авто, ремонта, клининга, бьюти и интерьеров.</li>
             <li>Фото сжаты: открываются даже на слабом интернете.</li>
           </ul>
-          <div class="pane-price">В конструкторе: модуль «Вау-анимации» <b>+1 000 ₽</b> · <b>0,5 дня</b></div>
+          <div class="pane-price">В конструкторе: модуль «Вау-анимации» <b>+1 000 ₽</b> · <b>0,5 дня</b></div>
           <div class="pane-cta"><a class="btn btn--main btn--sm magnet" href="#configurator">Хочу такой блок в свой сайт →</a></div>
         </div>
         <div class="demo">
@@ -300,7 +302,7 @@
             <li>Три позиции → скидка −15%: добивает комплект сам, без давления.</li>
             <li>Итог уходит в заявку — «уточню» больше не нужен.</li>
           </ul>
-          <div class="pane-price">В конструкторе: модуль «Калькулятор» <b>+1 000 ₽</b> · <b>0,5 дня</b></div>
+          <div class="pane-price">В конструкторе: модуль «Калькулятор» <b>+1 000 ₽</b> · <b>0,5 дня</b></div>
           <div class="pane-cta"><a class="btn btn--main btn--sm magnet" href="#configurator">Добавить калькулятор в проект →</a></div>
         </div>
         <div class="demo">
@@ -335,7 +337,7 @@
             <li>Пока вы на объекте, клиент не ждёт — он листает.</li>
             <li>Сделаю такой же маршрут под вашу нишу.</li>
           </ul>
-          <div class="pane-price">В конструкторе: модуль «Вау-анимации и симулятор» <b>+1 000 ₽</b> · <b>0,5 дня</b></div>
+          <div class="pane-price">В конструкторе: модуль «Вау-анимации и симулятор» <b>+1 000 ₽</b> · <b>0,5 дня</b></div>
           <div class="pane-cta"><a class="btn btn--main btn--sm magnet" href="#configurator">Хочу маршрут клиента →</a></div>
         </div>
         <div class="demo story" id="storyDemo">
@@ -361,7 +363,7 @@
             <li>Польза до звонка: снимает страх «накрутят» ещё до контакта.</li>
             <li>Коды и подсказки правятся в одном блоке — без программиста.</li>
           </ul>
-          <div class="pane-price">В конструкторе: модуль «Квиз / мини-сервис» <b>+1 500 ₽</b> · <b>1 день</b></div>
+          <div class="pane-price">В конструкторе: модуль «Квиз / мини-сервис» <b>+1 500 ₽</b> · <b>1 день</b></div>
           <div class="pane-cta"><a class="btn btn--main btn--sm magnet" href="#configurator">Заказать мини-сервис →</a></div>
         </div>
         <div class="demo dec2">
@@ -401,7 +403,7 @@
             <li>Карточка лида прилетает в Telegram — даже ночью.</li>
             <li>Помогаю запустить и обучить бота вашим ценам.</li>
           </ul>
-          <div class="pane-price">В конструкторе: модуль «Telegram-бот» <b>+2 500 ₽</b> · <b>1 день</b></div>
+          <div class="pane-price">В конструкторе: модуль «Telegram-бот» <b>+2 500 ₽</b> · <b>1 день</b></div>
           <div class="pane-cta"><a class="btn btn--main btn--sm magnet" href="#configurator">Добавить Telegram-бота →</a></div>
         </div>
         <div class="tg-layout">
@@ -444,32 +446,32 @@
     <div class="sec-head">
       <div>
         <div class="kicker" data-reveal>Услуги и возможности</div>
-        <h2 data-reveal>Четыре инструмента<br><em class="ser">под задачу</em> мастера</h2>
+        <h2 data-reveal data-t="Четыре инструментапод задачу мастера">Четыре инструмента<br><em class="ser">под задачу</em> мастера</h2>
       </div>
       <p class="lead" data-reveal>Сайт — доверие с первого экрана. Калькулятор — цена без звонков. Бот — заявки ночью. CRM — порядок в клиентах. И всё без наценки агентства.</p>
     </div>
 
     <div class="svc-grid">
       <div class="svc" data-reveal>
-        <span class="price">От 3 000 ₽ · Черновик за 24 ч</span>
+        <span class="price">От 3 000 ₽ · Черновик за 24 ч</span>
         <h3>Разработка сайтов и лендингов под ключ</h3>
         <p>Одностраничник под вашу нишу: цены, преимущества, вопросы и кнопки заявки. ПК и телефон. Черновик за 24 часа, запуск за 1 день, хостинг бесплатный (0 ₽/мес).</p>
         <div class="tags"><span>ПК + телефон</span><span>HTTPS</span></div>
       </div>
       <div class="svc" data-reveal style="--d:.08s">
-        <span class="price">Модуль от 1 000 ₽</span>
+        <span class="price">Модуль от 1 000 ₽</span>
         <h3>Интерактивный калькулятор цены</h3>
         <p>Клиент сам считает заказ ещё до звонка. Ваши тарифы, скидки и шкала выезда внутри. Заявка приходит с понятной суммой — «уточню» не нужен.</p>
         <div class="tags"><span>Скидки</span><span>Заявка в TG/ВК</span><span>20 секунд</span></div>
       </div>
       <div class="svc" data-reveal style="--d:.16s">
-        <span class="price">Модуль от 2 500 ₽</span>
+        <span class="price">Модуль от 2 500 ₽</span>
         <h3>Telegram-бот 24/7 для записей и заявок</h3>
         <p>Бот отвечает о ценах, ведёт квиз, записывает на время и кидает заявку вам в Telegram — даже ночью. Помогаю запустить.</p>
         <div class="tags"><span>Кнопки</span><span>Квиз</span><span>Лид в Telegram</span></div>
       </div>
       <div class="svc" data-reveal style="--d:.24s">
-        <span class="price">Модуль от 1 000 ₽</span>
+        <span class="price">Модуль от 1 000 ₽</span>
         <h3>CRM-таблица, квизы и упаковка под трафик</h3>
         <p>Таблица клиентов и выручки, квиз-расчёт, «До / После», онлайн-запись и QR. Всё в шапку ВК, 2ГИС и Авито — любая точка ведёт на сайт с кнопкой заявки.</p>
         <div class="tags"><span>ВК</span><span>2ГИС</span><span>Авито</span><span>QR-код</span></div>
@@ -486,7 +488,7 @@
     <div class="sec-head">
       <div>
         <div class="kicker" data-reveal>Что ещё можно встроить</div>
-        <h2 data-reveal>Шесть граней —<br><em class="ser">крутите</em> куб</h2>
+        <h2 data-reveal data-t="Шесть граней —крутите куб">Шесть граней —<br><em class="ser">крутите</em> куб</h2>
       </div>
       <p class="lead" data-reveal>Каждая грань — модуль, который встраивается в ваш сайт. Крутите и выбирайте.</p>
     </div>
@@ -522,7 +524,7 @@
     <div class="sec-head">
       <div>
         <div class="kicker" data-reveal>Честное сравнение</div>
-        <h2 data-reveal>Почему это выгоднее<br><em class="ser">Tilda</em> и веб-студий</h2>
+        <h2 data-reveal data-t="Почему это выгоднееTilda и веб-студий">Почему это выгоднее<br><em class="ser">Tilda</em> и веб-студий</h2>
       </div>
       <p class="lead" data-reveal>Мастеру не нужен портал за десятки тысяч — нужен инструмент, который приносит заявки. Смотрите сами:</p>
     </div>
@@ -530,7 +532,7 @@
       <div class="cmp" data-reveal>
         <span class="who">Конструкторы (Tilda и др.)</span>
         <div class="big">Аренда шаблона</div>
-        <div class="sub">750–1 250 ₽ каждый месяц</div>
+        <div class="sub">750–1 250 ₽ каждый месяц</div>
         <ul>
           <li>Перестали платить — сайт отключился</li>
           <li>Ваш сайт — копия чужого</li>
@@ -541,7 +543,7 @@
       <div class="cmp" data-reveal style="--d:.1s">
         <span class="who">Обычные веб-студии</span>
         <div class="big">Долго и с предоплатой</div>
-        <div class="sub">от 35 000 ₽ + поддержка</div>
+        <div class="sub">от 35 000 ₽ + поддержка</div>
         <ul>
           <li>Часто — предоплата ещё до показа макета</li>
           <li>Созвоны, брифы и ожидание — часто 2–4 недели</li>
@@ -552,11 +554,11 @@
       <div class="cmp cmp--win" data-reveal style="--d:.2s">
         <span class="who">zinsikatsu · Выгоднее</span>
         <div class="big">Под ключ без рисков</div>
-        <div class="sub">от 3 000 ₽ разово · 0 ₽/мес</div>
+        <div class="sub">от 3 000 ₽ разово · 0 ₽/мес</div>
         <ul>
           <li>0 ₽ предоплаты — сначала черновик с телефона</li>
           <li>Черновик за 24 часа, запуск за 1 день</li>
-          <li>Дизайн под вашу нишу; любой модуль — от 1 000 ₽</li>
+          <li>Дизайн под вашу нишу; любой модуль — от 1 000 ₽</li>
           <li>Исходный код ваш навсегда</li>
           <li>Официальный чек самозанятого после оплаты</li>
         </ul>
@@ -572,7 +574,7 @@
         <li><b>Кто делает?</b> Один автор — без подрядчиков и пересдач.</li>
         <li><b>Когда платить?</b> После превью — черновик за 24 часа.</li>
         <li><b>Кто владелец?</b> Исходный код и домен — ваши навсегда.</li>
-        <li><b>Сколько стоит?</b> От 3 000 ₽ — цена известна до старта.</li>
+        <li><b>Сколько стоит?</b> От 3 000 ₽ — цена известна до старта.</li>
         <li><b>Есть чек?</b> Самозанятый — законно и прозрачно.</li>
       </ol>
     </div>
@@ -585,7 +587,7 @@
     <div class="sec-head">
       <div>
         <div class="kicker" data-reveal>Посчитайте на своих цифрах</div>
-        <h2 data-reveal>Сколько денег вы теряете<br><em class="ser">каждый месяц</em> без сайта?</h2>
+        <h2 data-reveal data-t="Сколько денег вы теряетекаждый месяц без сайта?">Сколько денег вы теряете<br><em class="ser">каждый месяц</em> без сайта?</h2>
       </div>
       <p class="lead" data-reveal>Посетитель видит «цену в личку» — и листает дальше, к тому, кто написал цену прямо в карточке. Посчитайте, во сколько вам это обходится — калькулятор ниже считает по вашим цифрам.</p>
     </div>
@@ -603,8 +605,8 @@
       </div>
       <div class="loss-out" data-reveal style="--d:.1s">
         <div class="k">Упущено примерно в месяц</div>
-        <div class="big" id="lossMonth">63 000 ₽</div>
-        <p>Базовый сайт zinsikatsu — <b>3 000 ₽ разово</b>. При вашем чеке окупается <b id="lossPayback">уже с 1-го заказа</b>, а дальше работает в плюс.</p>
+        <div class="big" id="lossMonth">63 000 ₽</div>
+        <p>Базовый сайт zinsikatsu — <b>3 000 ₽ разово</b>. При вашем чеке окупается <b id="lossPayback">уже с 1-го заказа</b>, а дальше работает в плюс.</p>
         <div class="loss-cta"><a class="btn btn--main magnet" href="#configurator">Вернуть этих клиентов →</a></div>
       </div>
     </div>
@@ -629,15 +631,15 @@
     <div class="sec-head">
       <div>
         <div class="kicker" data-reveal>Конструктор вашего проекта</div>
-        <h2 data-reveal>Соберите формат —<br>увидите <em class="ser">цену и срок</em></h2>
+        <h2 data-reveal data-t="Соберите формат —увидите цену и срок">Соберите формат —<br>увидите <em class="ser">цену и срок</em></h2>
       </div>
       <p class="lead" data-reveal>Отметьте модули — цена, срок и текст заявки посчитаются сами.</p>
     </div>
 
     <div class="preset-bar" id="presetBar" data-reveal>
-      <button class="preset-btn" data-preset="start" type="button"><span>Старт · 1 день</span><strong>Одностраничный сайт</strong><i>3 000 ₽</i></button>
-      <button class="preset-btn active" data-preset="hit" type="button"><span>Хит продаж · 1–2 дня</span><strong>Сайт + Кальк. + До/После + Запись + QR</strong><i>6 375 ₽ <s class="muted-strike">7 500</s> · −15% в цене</i></button>
-      <button class="preset-btn" data-preset="max" type="button"><em class="pflag" aria-hidden="true">рекомендую</em><span>Максимум заявок · 3–5 дней</span><strong>Всё из «Хита» + Квиз + Фото/лого + Бот</strong><i>10 625 ₽ <s class="muted-strike">12 500</s></i></button>
+      <button class="preset-btn" data-preset="start" type="button"><span>Старт · 1 день</span><strong>Одностраничный сайт</strong><i>3 000 ₽</i></button>
+      <button class="preset-btn active" data-preset="hit" type="button"><span>Хит продаж · 1–2 дня</span><strong>Сайт + Кальк. + До/После + Запись + QR</strong><i>6 375 ₽ <s class="muted-strike">7 500</s> · −15% в цене</i></button>
+      <button class="preset-btn" data-preset="max" type="button"><em class="pflag" aria-hidden="true">рекомендую</em><span>Максимум заявок · 3–5 дней</span><strong>Всё из «Хита» + Квиз + Фото/лого + Бот</strong><i>10 625 ₽ <s class="muted-strike">12 500</s></i></button>
     </div>
     <p class="cfg-note" data-reveal>Расчёт бесплатный — и ни к чему не обязывает.</p>
 
@@ -645,47 +647,47 @@
 
     <div class="scope-list" id="scopeList">
       <button class="scope-item active" data-key="site" data-price="3000" data-days="1" data-title="Одностраничный сайт (5–6 блоков, ПК + смартфон)" type="button">
-        <div class="si-top"><strong>Одностраничный сайт (5–6 блоков, ПК + смартфон)</strong><span class="si-price">3 000 ₽</span></div>
+        <div class="si-top"><strong>Одностраничный сайт (5–6 блоков, ПК + смартфон)</strong><span class="si-price">3 000 ₽</span></div>
         <p>Основа: сайт под ПК и телефон, 5–6 блоков, кнопки в TG / ВК / звонок. Хостинг 0 ₽/мес, правки 7 дней.</p>
         <span class="si-days">Срок: 1 день</span>
       </button>
       <button class="scope-item active" data-key="calc" data-price="1000" data-days="0.5" data-title="Интерактивный калькулятор цены" type="button">
-        <div class="si-top"><strong>Интерактивный калькулятор цены</strong><span class="si-price">+1 000 ₽</span></div>
+        <div class="si-top"><strong>Интерактивный калькулятор цены</strong><span class="si-price">+1 000 ₽</span></div>
         <p>Клиент выбирает услуги, зоны и объёмы, видит итог и отправляет готовую заявку в Telegram или ВК.</p>
         <span class="si-days">Срок: 0,5 дня</span>
       </button>
       <button class="scope-item active" data-key="wow" data-price="1000" data-days="0.5" data-title="Вау-анимации, До/После и интерактив" type="button">
-        <div class="si-top"><strong>Вау-анимации, слайдер «До / После» и симулятор</strong><span class="si-price">+1 000 ₽</span></div>
+        <div class="si-top"><strong>Вау-анимации, слайдер «До / После» и симулятор</strong><span class="si-price">+1 000 ₽</span></div>
         <p>Слайдер «До / После», анимации и фоновые эффекты: весят немного и не тормозят телефон.</p>
         <span class="si-days">Срок: 0,5 дня</span>
       </button>
       <button class="scope-item" data-key="service" data-price="1500" data-days="1" data-title="Квиз / расчёт сметы и подбор услуги под задачу" type="button">
-        <div class="si-top"><strong>Квиз / расчёт сметы и подбор услуги</strong><span class="si-price">+1 500 ₽</span></div>
+        <div class="si-top"><strong>Квиз / расчёт сметы и подбор услуги</strong><span class="si-price">+1 500 ₽</span></div>
         <p>Расшифровщик кодов, справочник, подбор тарифа, заказ-наряд. Поиск по базе, правки в одном блоке.</p>
         <span class="si-days">Срок: 1 день</span>
       </button>
       <button class="scope-item active" data-key="booking" data-price="1500" data-days="0.5" data-title="Онлайн-запись с выбором даты и времени" type="button">
-        <div class="si-top"><strong>Онлайн-запись: выбор даты, времени и слотов</strong><span class="si-meta"><span class="si-hit">Хит</span><span class="si-price">+1 500 ₽</span></span></div>
+        <div class="si-top"><strong>Онлайн-запись: выбор даты, времени и слотов</strong><span class="si-meta"><span class="si-hit">Хит</span><span class="si-price">+1 500 ₽</span></span></div>
         <p>Выбор дня и времени, автоподсчёт длительности, заявка улетает в Telegram, кнопка «в календарь телефона».</p>
         <span class="si-days">Срок: 0,5 дня</span>
       </button>
       <button class="scope-item" data-key="visual" data-price="1000" data-days="0.5" data-title="Фирменные фото, аватар и логотип" type="button">
-        <div class="si-top"><strong>Фирменные фото, аватар и логотип под бренд</strong><span class="si-price">+1 000 ₽</span></div>
+        <div class="si-top"><strong>Фирменные фото, аватар и логотип под бренд</strong><span class="si-price">+1 000 ₽</span></div>
         <p>Если фото нет — сделаю: 3–5 изображений в единой эстетике, логотип, сжатие. Никаких заезженных стоков.</p>
         <span class="si-days">Срок: 0,5 дня</span>
       </button>
       <button class="scope-item" data-key="bot" data-price="2500" data-days="1" data-title="Telegram-бот для приёма заявок 24/7" type="button">
-        <div class="si-top"><strong>Telegram-бот с меню и приёмом заявок 24/7</strong><span class="si-price">+2 500 ₽</span></div>
+        <div class="si-top"><strong>Telegram-бот с меню и приёмом заявок 24/7</strong><span class="si-price">+2 500 ₽</span></div>
         <p>Приветствие, меню, прайс и FAQ, опрос клиента, карточка лида вам в личку. Помогаю запустить.</p>
         <span class="si-days">Срок: 1 день</span>
       </button>
       <button class="scope-item" data-key="crm" data-price="1000" data-days="0.5" data-title="CRM-таблица учёта клиентов и выручки (Excel)" type="button">
-        <div class="si-top"><strong>CRM-таблица учёта клиентов и выручки (Excel)</strong><span class="si-price">+1 000 ₽</span></div>
+        <div class="si-top"><strong>CRM-таблица учёта клиентов и выручки (Excel)</strong><span class="si-price">+1 000 ₽</span></div>
         <p>Excel с формулами: выручка, средний чек, конверсия, база клиентов, шаблоны для дожима.</p>
         <span class="si-days">Срок: 0,5 дня</span>
       </button>
       <button class="scope-item active" data-key="pack" data-price="1000" data-days="0" data-title="Помощь с доменом .ru, QR-код и превью ссылок" type="button">
-        <div class="si-top"><strong>Помощь с доменом .ru, QR-код и упаковка ссылок</strong><span class="si-price">+1 000 ₽</span></div>
+        <div class="si-top"><strong>Помощь с доменом .ru, QR-код и упаковка ссылок</strong><span class="si-price">+1 000 ₽</span></div>
         <p>Помощь с регистрацией домена (~250 ₽/год, домен ваш), превью в ВК и Telegram, QR для визиток, тексты для шапки ВК, 2ГИС и Авито.</p>
         <span class="si-days">Срок: в день запуска</span>
       </button>
@@ -693,7 +695,7 @@
 
     <div class="cfg-summary" data-reveal>
       <div>
-        <div class="cfg-line"><span>Итого разово</span><b id="cfgTotal">6 375 ₽</b></div>
+        <div class="cfg-line"><span>Итого разово</span><b id="cfgTotal">6 375 ₽</b></div>
         <div class="cfg-line"><span>Срок запуска</span><b id="cfgDays">1–2 дня</b></div>
         <div class="cfg-line"><span>Скидка за комплект</span><b id="cfgDiscNote">−15% одна на заказ ✓</b></div>
         <div class="meter cfg-meter"><i id="cfgBundleFill" style="width:100%"></i></div>
@@ -730,7 +732,7 @@
     <div class="sec-head">
       <div>
         <div class="kicker" data-reveal>Ответы на главное</div>
-        <h2 data-reveal>Как строится <em class="ser">работа</em></h2>
+        <h2 data-reveal data-t="Как строится работа">Как строится <em class="ser">работа</em></h2>
       </div>
     </div>
     <div class="faq-list">
@@ -748,7 +750,7 @@
       </details>
       <details class="faq" data-reveal style="--d:.24s">
         <summary>Почему так дёшево по сравнению со студией?</summary>
-        <div class="a">Нет офиса, менеджеров и аренды — вы платите за работу, а не за стены студии. Поэтому от 3 000 ₽, а не от 35 000.</div>
+        <div class="a">Нет офиса, менеджеров и аренды — вы платите за работу, а не за стены студии. Поэтому от 3 000 ₽, а не от 35 000.</div>
       </details>
       <details class="faq" data-reveal style="--d:.32s">
         <summary>Кто будет делать работу?</summary>
@@ -785,7 +787,7 @@
   <div class="final-beams" aria-hidden="true"><i class="fb fb1"></i><i class="fb fb2"></i><i class="fb fb3"></i></div>
   <div class="wrap">
     <div class="kicker center" data-reveal>Финальный шаг · 0 ₽ предоплаты</div>
-    <h2 data-reveal>Есть группа ВК или профиль<br>на Авито? Просто <em class="ser">киньте ссылку</em></h2>
+    <h2 data-reveal data-t="Есть группа ВК или профильна Авито? Просто киньте ссылку">Есть группа ВК или профиль<br>на Авито? Просто <em class="ser">киньте ссылку</em></h2>
     <p class="lead" data-reveal>Киньте ссылку на ВК или Авито — через 24 часа откроете черновик на своём телефоне. Не понравится — просто скажете «нет».</p>
     <div class="final-hand" data-reveal>нажимайте — отвечаю лично
       <svg class="fh-arrow draw" viewBox="0 0 96 56" aria-hidden="true"><path d="M8 8 C 34 12, 56 26, 78 46 M78 46 l-17 -4 M78 46 l-4 -16" fill="none"/></svg>
@@ -794,8 +796,8 @@
       <a class="btn btn--main magnet" id="finalTgBtn" href="https://t.me/fonys123" target="_blank" rel="noopener">Написать в Telegram →</a>
       <a class="btn btn--ghost magnet" id="finalVkBtn" href="https://vk.ru/zinsikatsu" target="_blank" rel="noopener">ВКонтакте</a>
     </div>
-    <p class="final-note" data-reveal>Ответ в течение рабочего дня</p>
-    <p class="final-ref" data-reveal>Приведите мастера-друга — модуль на 1 000 ₽ в подарок к вашему следующему заказу</p>
+    <p class="final-note" data-reveal>Ответ в течение рабочего дня · достаточно одного «привет» — вопросы задам сам</p>
+    <p class="final-ref" data-reveal>Приведите мастера-друга — модуль на 1 000 ₽ в подарок к вашему следующему заказу</p>
     <div class="final-trust" data-reveal>Оплата после превью · 7 дней правок · Исходный код ваш навсегда</div>
   </div>
 </section>
@@ -826,7 +828,7 @@
 </footer>
 
 <div id="stickyCta">
-  <span class="sc-t"><span class="sc-mods">9 модулей · </span>от <b>3 000 ₽</b> · <b>0 ₽</b> предоплата</span>
+  <span class="sc-t"><span class="sc-mods">9 модулей · </span>от <b>3 000 ₽</b> · <b>0 ₽</b> предоплата</span>
   <a class="btn btn--main btn--sm magnet" href="#configurator">Собрать черновик →</a>
 </div>
 
