@@ -744,8 +744,8 @@ function updateConfig() {
   $("#cfgDays").textContent = daysText;
   const note = has ? ` (со скидкой комплекта −15%, одна на заказ)` : "";
   const msg = titles.length
-    ? `Привет! Был на сайте zinsikatsu, хочу обсудить проект:\n• Модули: ${titles.join(", ")}\n• Ориентир: ${sum.toLocaleString("ru-RU")} ₽${note}\n• Срок запуска: ${daysText}\nГотов обсудить бесплатный черновик за 24ч!`
-    : "Привет! Был на сайте zinsikatsu, хочу обсудить создание сайта или бота под мой бизнес.";
+    ? `Привет! Собрал проект в конструкторе на zinsikatsu.ru:\n• Модули: ${titles.join(", ")}\n• Ориентир: ${sum.toLocaleString("ru-RU")} ₽${note}\n• Срок запуска: ${daysText}\nОбсудим бесплатный черновик за 24ч!`
+    : "Привет! Пришёл с zinsikatsu.ru — хочу сайт, калькулятор или бот под мой бизнес.";
   $("#cfgMsg").textContent = msg;
   const link = tgLink(msg);
   $("#sendCfgBtn").href = link;
@@ -1547,4 +1547,79 @@ $$("[data-count]").forEach(el => {
     else im.addEventListener("error", () => { broken++; check(); }, { once: true });
   });
   if (done >= imgs.length && broken === imgs.length) { ba.classList.add("has-fallback"); paint(); }
+})();
+
+/* ---------- FUNNEL v1 (2027-01-01): event bus + draft persistence — self-contained ---------- */
+(() => {
+  const q = s => document.querySelector(s), qa = s => document.querySelectorAll(s);
+  const track = (name, data) => {
+    try {
+      const e = { n: name, d: data || {}, t: Date.now() };
+      (window.zxEvents = window.zxEvents || []).push(e);
+      if (window.zxEvents.length > 80) window.zxEvents.shift();
+      window.dispatchEvent(new CustomEvent("zx:track", { detail: e }));
+    } catch (err) {}
+  };
+  window.zxTrack = track;
+  const on = (sel, ev, fn, opt) => { const el = typeof sel === "string" ? q(sel) : sel; el && el.addEventListener(ev, fn, opt || { passive: true }); };
+
+  /* CTA wiring */
+  on(".hero .btn--main", "click", () => track("cta_hero_main"));
+  on(".hero .btn--ghost", "click", () => track("cta_hero_second"));
+  on("#hdr .btn--main", "click", () => track("cta_header"));
+  on("#stickyCta .btn", "click", () => track("cta_sticky_click"));
+  on(".mob-nav .btn--main", "click", () => track("cta_mobnav"));
+  on("#sendCfgBtn", "click", () => track("cfg_send", { total: (q("#cfgTotal") || {}).textContent, days: (q("#cfgDays") || {}).textContent }));
+  on("#copyCfgBtn", "click", () => track("cfg_copy"));
+  on("#finalTgBtn", "click", () => track("final_tg"));
+  on("#finalVkBtn", "click", () => track("final_vk"));
+  on("#ftrTg", "click", () => track("ftr_tg"));
+  on("#introSkip", "click", () => track("intro_skip"));
+  qa(".lab-tab").forEach(t => on(t, "click", () => track("lab_tab", { pane: t.dataset.pane })));
+  qa("#presetBar .preset-btn").forEach(b => on(b, "click", () => track("cfg_preset", { preset: b.dataset.preset })));
+  qa("#scopeList .scope-item").forEach(it => on(it, "click", () => setTimeout(() => track("cfg_toggle", { key: it.dataset.key, total: (q("#cfgTotal") || {}).textContent }), 80)));
+  qa(".mc-opt").forEach(b => on(b, "click", () => track("calc_option")));
+  let baT = 0;
+  on("#baBox", "pointerdown", () => { const n = Date.now(); if (n - baT > 4000) { baT = n; track("ba_drag"); } });
+
+  /* state observers */
+  let stickyShown = false;
+  new MutationObserver(() => {
+    const s = q("#stickyCta");
+    if (s && s.classList.contains("show") && !stickyShown) { stickyShown = true; track("cta_sticky_show"); }
+    if (s && !s.classList.contains("show")) stickyShown = false;
+  }).observe(q("#stickyCta") || document.body, { attributes: true, attributeFilter: ["class"] });
+  let introOut = false;
+  new MutationObserver(() => {
+    const i = q("#intro");
+    if (i && i.classList.contains("out") && !introOut) { introOut = true; track("intro_done"); }
+  }).observe(q("#intro") || document.body, { attributes: true, attributeFilter: ["class"] });
+  let popShown = false;
+  new MutationObserver(() => {
+    const p = q("#exitPop");
+    if (p && p.classList.contains("show") && !popShown) { popShown = true; track("exit_show"); }
+  }).observe(q("#exitPop") || document.body, { attributes: true, attributeFilter: ["class"] });
+  ["#exitCfg", "#exitClose", "#exitClose2"].forEach((id, i) => on(id, "click", () => track(i ? "exit_close" : "exit_click_cfg")));
+
+  /* configurator draft persistence (Zeigarnik): returning visitor sees own build */
+  const KEY = "zxCfgDraft";
+  const items = () => Array.from(qa("#scopeList .scope-item"));
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items().filter(i => i.classList.contains("active")).map(i => i.dataset.key))); } catch (e) {} };
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#scopeList .scope-item")) setTimeout(save, 80); }, { passive: true });
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  if (Array.isArray(saved) && saved.length) {
+    const want = new Set(saved.filter(k => items().some(i => i.dataset.key === k)));
+    const diff = items().filter(i => want.has(i.dataset.key) !== i.classList.contains("active"));
+    if (diff.length) {
+      diff.forEach(i => i.click());
+      setTimeout(() => {
+        try {
+          const t = q("#toast");
+          if (t) { t.textContent = "Ваш черновик восстановлен ✓"; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); }
+          track("cfg_restore", { n: want.size });
+        } catch (e) {}
+      }, 350);
+    }
+  }
 })();
