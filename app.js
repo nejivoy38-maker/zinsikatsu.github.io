@@ -1378,11 +1378,11 @@ $$("[data-count]").forEach(el => {
       c2.clearRect(0, 0, W2, H2);
       const R = Math.min(W2, H2) * .58, cx = W2 * .84, cy = H2 * .5, sq = .34;
       c2.lineWidth = 1;
-      c2.strokeStyle = "rgba(205,88,25,.22)";
+      c2.strokeStyle = "rgba(205,88,25,.36)";
       c2.beginPath(); c2.arc(cx, cy, R, 0, 6.2832); c2.stroke();
       for (let k = 1; k <= 4; k++) {
         const lat = k * Math.PI / 7;
-        c2.strokeStyle = "rgba(205,88,25," + (.13 + .05 * Math.sin(t * .8 + k)).toFixed(3) + ")";
+        c2.strokeStyle = "rgba(205,88,25," + (.21 + .07 * Math.sin(t * .8 + k)).toFixed(3) + ")";
         const lr = Math.abs(R * Math.cos(lat));
         c2.beginPath();
         c2.ellipse(cx, cy + R * Math.sin(lat) * sq, lr, lr * sq, 0, 0, 6.2832);
@@ -1393,7 +1393,7 @@ $$("[data-count]").forEach(el => {
       }
       for (let k = 0; k < 6; k++) {
         const rx = Math.abs(Math.cos(t * .16 + k * Math.PI / 6));
-        c2.strokeStyle = "rgba(205,88,25," + (.1 + rx * .16).toFixed(3) + ")";
+        c2.strokeStyle = "rgba(205,88,25," + (.17 + rx * .24).toFixed(3) + ")";
         c2.beginPath();
         c2.ellipse(cx, cy, Math.max(.01, R * rx), R, 0, 0, 6.2832);
         c2.stroke();
@@ -1482,4 +1482,69 @@ $$("[data-count]").forEach(el => {
       }, { passive: true });
     });
   }
+})();
+
+/* ---------- SLIDER FALLBACK v1 (2027-01-01): programmatic before/after sketch if photos 404 — self-contained ---------- */
+(() => {
+  const draw = (cv, mode) => {
+    if (!cv || !cv.getContext) return;
+    const c = cv.getContext("2d");
+    const r = cv.getBoundingClientRect();
+    const W = Math.max(2, r.width), H = Math.max(2, r.height);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    if (mode === "before") {
+      c.fillStyle = "#232329"; c.fillRect(0, 0, W, H);
+      c.strokeStyle = "rgba(242,239,232,.09)"; c.lineWidth = 1;
+      for (let x = 0; x < W; x += 34) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+      for (let y = 0; y < H; y += 34) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      c.strokeStyle = "rgba(242,239,232,.30)"; c.lineWidth = 2;
+      c.strokeRect(W * .22, H * .30, W * .56, H * .40);
+      c.beginPath(); c.moveTo(W * .22, H * .30); c.lineTo(W * .78, H * .70); c.stroke();
+      c.beginPath(); c.moveTo(W * .78, H * .30); c.lineTo(W * .22, H * .70); c.stroke();
+      c.fillStyle = "rgba(242,239,232,.42)";
+      c.font = "700 11px JBMono,monospace"; c.letterSpacing = "2px";
+      c.fillText("Ф О Т О   П О Д Г Р У Ж А Е Т С Я", W * .27 - 92, H * .5 - 34);
+    } else {
+      const g = c.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, "#17171b"); g.addColorStop(1, "#241407");
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      for (let k = 0; k < 5; k++) {
+        c.strokeStyle = "rgba(255,122,26," + (.38 - k * .06).toFixed(2) + ")"; c.lineWidth = 1.5;
+        c.beginPath();
+        c.ellipse(W * .5, H * .52, W * (.10 + k * .075), H * (.10 + k * .075), 0, 0, 6.2832);
+        c.stroke();
+      }
+      const gg = c.createRadialGradient(W * .5, H * .52, 0, W * .5, H * .52, W * .22);
+      gg.addColorStop(0, "rgba(255,122,26,.30)"); gg.addColorStop(1, "rgba(255,122,26,0)");
+      c.fillStyle = gg; c.beginPath(); c.arc(W * .5, H * .52, W * .22, 0, 6.2832); c.fill();
+      c.fillStyle = "rgba(255,122,26,.85)";
+      c.font = "800 11px JBMono,monospace";
+      c.fillText("П О С Л Е   Р А Б О Т Ы", W * .73 - 62, H * .5 - 34);
+    }
+  };
+  const ba = document.querySelector(".ba");
+  if (!ba) return;
+  const imgs = ba.querySelectorAll("img");
+  if (!imgs.length) return;
+  let broken = 0, done = 0;
+  const paint = () => {
+    const cvs = ba.querySelectorAll(".ba-fallback");
+    draw(cvs[0], "before"); draw(cvs[1], "after");
+  };
+  const check = () => {
+    done++;
+    if (done === imgs.length && broken === imgs.length) {
+      ba.classList.add("has-fallback");
+      paint();
+      addEventListener("resize", paint, { passive: true });
+    }
+  };
+  imgs.forEach(im => {
+    if (im.complete) { if (im.naturalWidth === 0) broken++; done++; }
+    else im.addEventListener("error", () => { broken++; check(); }, { once: true });
+  });
+  if (done >= imgs.length && broken === imgs.length) { ba.classList.add("has-fallback"); paint(); }
 })();

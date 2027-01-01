@@ -286,4 +286,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .tiltcard:hover .card-glare{opacity:1}
 @media(prefers-reduced-motion:reduce){.circuit .pulse{display:none}.cube-orb,.topo{animation:none}.cube-orb{transform:translate(-50%,-50%) rotateX(74deg)}.topo{transform:none}}
 @media(max-width:760px){.circuit{padding:0 14px}.cube-orb{width:min(88%,300px)}.cube-orb.co2{width:min(106%,360px)}#asciiWave{height:42px}}
-@media print{.circuit,.topo,#finWire,#asciiWave,.cube-orb,.card-glare{display:none!important}
+@media print{.circuit,.topo,#finWire,#asciiWave,.cube-orb,.card-glare{display:none!important}}
+/* ================= SLIDER FALLBACK (2027-01-01): сайт не выглядит сломанным, пока img/ не залит ================= */
+.ba-fallback{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+.ba.has-fallback .ba-fallback{display:block}
+.ba.has-fallback img{display:none}
+@media print{.ba-fallback{display:none!important}}
