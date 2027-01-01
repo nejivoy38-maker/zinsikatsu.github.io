@@ -263,25 +263,6 @@ $$("[data-reveal]").forEach(el => io.observe(el));
 
 /* режимов стилей больше нет — один фирменный ink+voltage */
 
-/* ---------- tilt card ---------- */
-const tilt = $("#tiltCard");
-if (tilt && !RM) {
-  const move = (x, y) => {
-    const r = tilt.getBoundingClientRect();
-    const px = (x - r.left) / r.width, py = (y - r.top) / r.height;
-    tilt.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-    tilt.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-    tilt.style.transform = `perspective(900px) rotateY(${(px - .5) * 6.5}deg) rotateX(${(.5 - py) * 5.5}deg)`;
-  };
-  let tRaf = 0;
-  tilt.addEventListener("pointerenter", () => tilt.classList.add("tilt-live"));
-  tilt.addEventListener("pointermove", e => {
-    if (tRaf) return;
-    const cx = e.clientX, cy = e.clientY;
-    tRaf = requestAnimationFrame(() => { tRaf = 0; move(cx, cy); });
-  }, { passive: true });
-  tilt.addEventListener("pointerleave", () => { tilt.classList.remove("tilt-live"); tilt.style.transform = ""; });
-}
 
 /* ---------- magnetic buttons ---------- */
 if (!RM && matchMedia("(hover:hover)").matches) {
